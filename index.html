@@ -565,7 +565,7 @@ async function render(){const W=1200,H=900,c=document.createElement('canvas');c.
   x.fillStyle='rgba(0,0,0,.45)';x.font='20px sans-serif';x.fillText('Concept staging board, not a photograph',20,H-18);return c;}
 q('st-save').addEventListener('click',async()=>{const st=q('st-status');st.textContent='Preparing…';
   try{const c=await render(),url=c.toDataURL('image/png');
-    if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads').catch(()=>null);if(dl){try{await dl.save({filename:'staging-board.png',data:await (await fetch(url)).blob()});st.textContent='Saved.';return;}catch(e){if(e&&e.code==='declined'){st.textContent='';return;}}}}
+    if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads').catch(()=>null);if(dl){try{await dl.save({filename:'staging-board.png',data:await new Promise(r=>c.toBlob(r,'image/png'))});st.textContent='Saved.';return;}catch(e){if(e&&e.code==='declined'){st.textContent='';return;}}}}
     const a=document.createElement('a');a.href=url;a.download='staging-board.png';document.body.appendChild(a);a.click();a.remove();st.textContent='Saved.';
   }catch(e){st.textContent='The picture could not be saved here. If a piece came from another site, try dropping a file instead.';}});
 /* ----- init ----- */
