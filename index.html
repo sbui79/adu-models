@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
     <div class="top">
       <span class="eyebrow">Backyard homes · Remodel and interior design</span>
       <nav aria-label="Sections">
-        <a href="#models">Models</a><a href="#blueprint">Plan</a><a href="#custom">Make it yours</a><a href="#shop">Shop the look</a><a href="#shop" id="nav-kids">Kids’ room</a><a href="#services">Services</a><a href="ideas/">Layout ideas</a>
+        <a href="#models">Models</a><a href="#blueprint">Plan</a><a href="#custom">Make it yours</a><a href="#stager">Stager studio</a><a href="#shop">Shop the look</a><a href="#shop" id="nav-kids">Kids’ room</a><a href="#services">Services</a><a href="ideas/">Layout ideas</a>
       </nav>
     </div>
     <h1>ADU models you can furnish from one list</h1>
@@ -323,6 +323,256 @@ footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
       </div>
     </div>
   </section>
+
+<!-- STAGER-START: inserted before <section id="shop">. Self-contained: own CSS (prefixed st-), own IIFE. -->
+<style>
+#stager .st-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start;margin-top:12px}
+#stager .st-room{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#e9e4da;touch-action:none;user-select:none}
+#stager .st-layer{position:absolute;inset:0;pointer-events:none}
+#stager .st-item{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none;max-width:none}
+#stager .st-item.sel{outline:2px dashed var(--accent);outline-offset:2px}
+#stager .st-handle{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #fff;cursor:nwse-resize;touch-action:none;transform:translate(-50%,-50%);display:none;z-index:999}
+#stager .st-drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:.9rem;background:var(--surface)}
+#stager .st-drop.over{border-color:var(--accent);background:var(--soft)}
+#stager .st-side{display:grid;gap:12px}
+#stager .st-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+#stager .st-box h3{margin:0;font-size:.95rem}
+#stager .st-sw{display:flex;flex-wrap:wrap;gap:6px}
+#stager .st-sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+#stager .st-sw button[aria-pressed="true"]{border-color:var(--ink)}
+#stager select,#stager input[type=text]{font:inherit;font-size:.88rem;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+#stager .st-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#stager .st-notes{margin:0;padding-left:18px;font-size:.88rem}
+#stager .st-prompt{width:100%;min-height:110px;font:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+@media (max-width:820px){#stager .st-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="stager" aria-labelledby="h-stager">
+  <div class="sec-head"><div style="display:grid;gap:4px"><h2 id="h-stager">Stager studio</h2><span class="muted" style="font-size:.88rem">Drop pictures of furniture, appliances and decor, pick a paint color, then let the stager arrange the room.</span></div></div>
+  <div class="st-grid">
+    <div style="display:grid;gap:10px;min-width:0">
+      <div class="st-drop" id="st-drop"><strong>Drag and drop pictures here</strong>, or <button class="btn ghost" type="button" id="st-pick" style="padding:6px 12px">choose pictures</button>. You can also paste an image. <div style="font-size:.8rem;margin-top:4px">Pictures stay on your device; nothing is uploaded. Use pictures you own or have the right to use.</div><input type="file" id="st-file" accept="image/*" multiple hidden></div>
+      <div class="st-room" id="st-room" aria-label="Staging canvas">
+        <div class="st-layer" id="st-bg"></div>
+        <div class="st-layer" id="st-items" style="pointer-events:auto"></div>
+        <div class="st-handle" id="st-handle"></div>
+      </div>
+      <div class="st-row" id="st-sel" hidden>
+        <span class="muted" style="font-size:.85rem">Selected:</span>
+        <select id="st-cat" style="width:auto"></select>
+        <button class="chip" type="button" id="st-mult" aria-pressed="false" title="Makes a white picture background see-through">Hide white background</button>
+        <button class="chip" type="button" id="st-flip">Flip</button>
+        <button class="chip" type="button" id="st-front">Bring forward</button>
+        <button class="chip" type="button" id="st-back">Send back</button>
+        <button class="chip" type="button" id="st-del">Remove</button>
+      </div>
+      <div class="st-row">
+        <button class="btn" type="button" id="st-auto">Stage it for me</button>
+        <button class="btn ghost" type="button" id="st-ask" hidden>Ask Claude to stage it</button>
+        <button class="btn ghost" type="button" id="st-save">Save picture</button>
+        <button class="btn ghost" type="button" id="st-clear">Clear pieces</button>
+        <span class="muted" id="st-status" style="font-size:.85rem" role="status"></span>
+      </div>
+    </div>
+    <div class="st-side">
+      <div class="st-box"><h3>Space</h3>
+        <select id="st-bgsel" aria-label="Background"></select>
+        <select id="st-style" aria-label="Style"></select>
+      </div>
+      <div class="st-box"><h3>Paint color</h3>
+        <div class="st-sw" id="st-paint"></div>
+        <div class="st-row"><input type="color" id="st-color" value="#e9e4da" aria-label="Custom paint color" style="width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px"><span class="muted" id="st-cname" style="font-size:.85rem"></span></div>
+        <select id="st-floor" aria-label="Floor"></select>
+        <div id="st-fromimg" style="display:none"><div class="muted" style="font-size:.82rem;margin-bottom:4px">Colors from your pieces</div><div class="st-sw" id="st-fromsw"></div></div>
+      </div>
+      <div class="st-box"><h3>Stager notes</h3><ul class="st-notes" id="st-notes"><li class="muted">Add a few pieces, then press Stage it for me.</li></ul></div>
+      <div class="st-box"><h3>Photoreal version</h3>
+        <div class="muted" style="font-size:.82rem">This board is a concept layout, not a photograph. For a photoreal render, copy this prompt into your own image tool (for example ChatGPT) and attach your piece pictures.</div>
+        <textarea class="st-prompt" id="st-prompt" readonly></textarea>
+        <div class="st-row"><button class="btn ghost" type="button" id="st-copy">Copy prompt</button><span class="muted" id="st-cstatus" style="font-size:.85rem"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+const q=id=>document.getElementById(id);
+const PAINTS=[['Warm white','#efeae0'],['Greige','#d6cfc3'],['Sage','#b7c4a9'],['Soft blue','#c9dbe3'],['Navy','#2f405c'],['Terracotta','#c4705a'],['Butter','#efdc9a'],['Charcoal','#3a3d3f'],['Blush','#e8cfc8'],['Olive','#7d8a56'],['Forest','#2f5446'],['Clay','#b98a6d']];
+const FLOORS={oak:['Light oak floor','#c9a878'],walnut:['Walnut floor','#7a5535'],bleached:['Bleached wood floor','#dcc9a6'],dark:['Dark wood floor','#3b342c'],concrete:['Concrete floor','#a9a8a3'],tile:['Gray tile floor','#cfd2d3']};
+const STYLES={modern:['Modern neutral','#e9e4da','oak'],japandi:['Japandi','#d9d2c3','oak'],coastal:['Coastal','#dfe9ee','bleached'],farmhouse:['Farmhouse','#ece7dc','walnut'],midcentury:['Mid-century','#cfd8c4','walnut'],bold:['Bold and moody','#2f4f4f','dark']};
+const CATS={sofa:['Sofa',46],bed:['Bed',48],chair:['Chair',18],table:['Table or desk',24],rug:['Rug',60],lamp:['Lamp or light',9],tv:['TV',26],art:['Art or mirror',20],plant:['Plant',12],storage:['Shelf or storage',28],appliance:['Appliance',16],other:['Other',16]};
+const GUESS=[[/sofa|couch|loveseat|sectional/,'sofa'],[/bed|mattress/,'bed'],[/chair|stool|armchair|bench/,'chair'],[/rug|carpet/,'rug'],[/lamp|light|chandelier|pendant|sconce/,'lamp'],[/tv|television/,'tv'],[/fridge|refrigerator|oven|range|stove|washer|dryer|microwave|dishwasher|appliance/,'appliance'],[/art|print|frame|poster|painting|mirror/,'art'],[/plant|ficus|tree|fern|monstera/,'plant'],[/shelf|bookcase|dresser|cabinet|console|storage|credenza/,'storage'],[/table|desk|nightstand/,'table']];
+const S={bg:'room',style:'modern',paint:'#e9e4da',floor:'oak',items:[],sel:null,nid:1,notes:[]};
+let sample=null;
+const room=q('st-room'), layer=q('st-items'), handle=q('st-handle');
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}return[h,s,l];}
+function hsl2hex(h,s,l){const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return rgb2hex(f(0)*255,f(8)*255,f(4)*255);}
+function colorName(hx){const[r,g,b]=hex2rgb(hx);const[h,s,l]=rgb2hsl(r,g,b);if(l>.9)return'warm white';if(s<.28&&l>.78)return'warm neutral';if(l<.16)return'near black';if(s<.12)return l>.65?'light gray':l>.4?'gray':'charcoal';const hue=h*360;const base=hue<15||hue>=345?'red':hue<40?'orange':hue<65?'yellow':hue<160?'green':hue<200?'teal':hue<255?'blue':hue<290?'purple':'pink';return(l>.75?'pale ':l<.35?'deep ':s<.35?'muted ':'')+base;}
+function isInterior(){return S.bg!=='yard'&&!/^photo-ext/.test(S.bg);}
+function floorTop(){return S.bg==='yard'?66:62;}
+/* ----- background ----- */
+function drawBg(){
+  const bg=q('st-bg'), ph=S.bg.startsWith('photo-');
+  if(ph){const u=S.bg.slice(6);bg.innerHTML='<img alt="" src="img/'+u+'.jpg" style="width:100%;height:100%;object-fit:cover">';return;}
+  const ft=floorTop(), fl=FLOORS[S.floor][1];
+  if(S.bg==='yard'){
+    bg.innerHTML='<div style="position:absolute;inset:0 0 '+(100-ft)+'% 0;background:linear-gradient(#bfdcee,#eaf3f7)"></div><div style="position:absolute;left:0;right:0;top:'+ft+'%;bottom:0;background:linear-gradient(#86b573,#6f9f5d)"></div>'
+    +'<div style="position:absolute;left:14%;right:14%;top:24%;height:'+(ft-24)+'%;background:'+S.paint+'"></div>'
+    +'<div style="position:absolute;left:12%;right:12%;top:17%;height:8%;background:#3b342c;clip-path:polygon(4% 100%,0 100%,12% 0,88% 0,100% 100%,96% 100%)"></div>'
+    +'<div style="position:absolute;left:44%;width:12%;top:'+(ft-30)+'%;height:30%;background:#fff;opacity:.85;border:2px solid rgba(0,0,0,.25)"></div>'
+    +'<div style="position:absolute;left:20%;width:16%;top:36%;height:16%;background:#cfe3ec;border:3px solid rgba(255,255,255,.9)"></div><div style="position:absolute;right:20%;width:16%;top:36%;height:16%;background:#cfe3ec;border:3px solid rgba(255,255,255,.9)"></div>';
+  } else {
+    bg.innerHTML='<div style="position:absolute;inset:0 0 '+(100-ft)+'% 0;background:'+S.paint+'"></div><div style="position:absolute;left:0;right:0;top:'+ft+'%;bottom:0;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 22%),'+fl+'"></div>'
+    +'<div style="position:absolute;left:0;right:0;top:calc('+ft+'% - 7px);height:7px;background:rgba(255,255,255,.75)"></div>'
+    +'<div style="position:absolute;left:70%;width:20%;top:10%;height:26%;background:#dbe9ee;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.15)"></div>';
+  }
+}
+/* ----- items ----- */
+function hOf(it){return it.w*it.ratio*(it.cat==='rug'?0.38:1)*(room.clientWidth/room.clientHeight||1.333);} // height as % of box height
+function place(it){let e=it.el;e.style.left=it.x+'%';e.style.top=it.y+'%';e.style.width=it.w+'%';e.style.zIndex=it.z;e.style.transformOrigin='50% 100%';e.style.transform='translate(-50%,-100%)'+(it.flip?' scaleX(-1)':'')+(it.cat==='rug'?' scaleY(.38)':'');e.style.mixBlendMode=it.mult?'multiply':'normal';}
+function placeHandle(){const it=S.items.find(i=>i.id===S.sel);if(!it){handle.style.display='none';return;}
+  const e=it.el.getBoundingClientRect(), r=room.getBoundingClientRect();handle.style.display='block';handle.style.left=(e.right-r.left)+'px';handle.style.top=(e.bottom-r.top)+'px';}
+function select(id){S.sel=id;S.items.forEach(i=>i.el.classList.toggle('sel',i.id===id));const it=S.items.find(i=>i.id===id);q('st-sel').hidden=!it;
+  if(it){q('st-cat').value=it.cat;q('st-mult').setAttribute('aria-pressed',it.mult?'true':'false');}placeHandle();}
+function addItem(src,name){
+  const img=new Image();img.onload=()=>{
+    const cat=(GUESS.find(([re])=>re.test(name.toLowerCase()))||[0,'other'])[1];
+    const el=document.createElement('img');el.src=src;el.alt=name;el.className='st-item';el.draggable=false;
+    const it={id:S.nid++,src,name:name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ').trim()||'piece',cat,x:50,y:90,w:CATS[cat][1],ratio:img.naturalHeight/img.naturalWidth,z:10+S.items.length,flip:false,mult:/jpe?g$/i.test(name),el,col:null};
+    layer.appendChild(el);S.items.push(it);fit(it);place(it);bindItem(it);palette();select(it.id);prompt_();};
+  img.src=src;}
+function fit(it){const cap=58,h=hOf(it);if(h>cap)it.w=it.w*cap/h;}
+function bindItem(it){
+  it.el.addEventListener('pointerdown',e=>{e.preventDefault();select(it.id);it.el.setPointerCapture(e.pointerId);const r=room.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=it.x,oy=it.y;
+    const mv=ev=>{it.x=Math.max(0,Math.min(100,ox+(ev.clientX-sx)/r.width*100));it.y=Math.max(8,Math.min(110,oy+(ev.clientY-sy)/r.height*100));place(it);placeHandle();};
+    const up=()=>{it.el.removeEventListener('pointermove',mv);it.el.removeEventListener('pointerup',up);prompt_();};
+    it.el.addEventListener('pointermove',mv);it.el.addEventListener('pointerup',up);});
+}
+handle.addEventListener('pointerdown',e=>{e.preventDefault();const it=S.items.find(i=>i.id===S.sel);if(!it)return;handle.setPointerCapture(e.pointerId);const r=room.getBoundingClientRect(),sx=e.clientX,ow=it.w;
+  const mv=ev=>{it.w=Math.max(4,Math.min(95,ow+(ev.clientX-sx)/r.width*100*2));place(it);placeHandle();};
+  const up=()=>{handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);prompt_();};
+  handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);});
+room.addEventListener('pointerdown',e=>{if(e.target===room||e.target.closest('#st-bg'))select(null);});
+window.addEventListener('resize',placeHandle);
+function selItem(){return S.items.find(i=>i.id===S.sel);}
+q('st-cat').innerHTML=Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
+q('st-cat').addEventListener('change',e=>{const it=selItem();if(it){it.cat=e.target.value;place(it);placeHandle();prompt_();}});
+q('st-mult').addEventListener('click',()=>{const it=selItem();if(!it)return;it.mult=!it.mult;q('st-mult').setAttribute('aria-pressed',it.mult?'true':'false');place(it);});
+q('st-flip').addEventListener('click',()=>{const it=selItem();if(it){it.flip=!it.flip;place(it);}});
+q('st-front').addEventListener('click',()=>{const it=selItem();if(it){it.z=Math.max(...S.items.map(i=>i.z))+1;place(it);}});
+q('st-back').addEventListener('click',()=>{const it=selItem();if(it){it.z=Math.min(...S.items.map(i=>i.z))-1;place(it);}});
+q('st-del').addEventListener('click',()=>{const it=selItem();if(!it)return;it.el.remove();S.items=S.items.filter(i=>i!==it);select(null);palette();prompt_();});
+q('st-clear').addEventListener('click',()=>{S.items.forEach(i=>i.el.remove());S.items=[];select(null);S.notes=[];notes();palette();prompt_();q('st-status').textContent='';});
+document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&S.sel&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){q('st-del').click();}});
+/* ----- intake ----- */
+function files(list){[...list].filter(f=>/^image\//.test(f.type)).slice(0,24).forEach(f=>{const r=new FileReader();r.onload=()=>addItem(r.result,f.name||'pasted piece');r.readAsDataURL(f);});}
+const drop=q('st-drop');
+['dragenter','dragover'].forEach(t=>{drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');});room.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(t=>{drop.addEventListener(t,()=>drop.classList.remove('over'));room.addEventListener(t,()=>drop.classList.remove('over'));});
+[drop,room].forEach(z=>z.addEventListener('drop',e=>{e.preventDefault();files(e.dataTransfer.files);}));
+q('st-pick').addEventListener('click',()=>q('st-file').click());
+q('st-file').addEventListener('change',e=>{files(e.target.files);e.target.value='';});
+document.addEventListener('paste',e=>{if(!document.getElementById('stager'))return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))files(fs);});
+/* ----- colors from pieces ----- */
+function dominant(it){if(it.col!==null)return it.col;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');let out=false;
+  try{x.drawImage(it.el,0,0,24,24);const d=x.getImageData(0,0,24,24).data,b={};for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],bl=d[i+2],a=d[i+3];if(a<200||(r>228&&g>228&&bl>228))continue;const k=(r>>4)+','+(g>>4)+','+(bl>>4);(b[k]=b[k]||[0,0,0,0]);b[k][0]++;b[k][1]+=r;b[k][2]+=g;b[k][3]+=bl;}
+    const top=Object.values(b).sort((p,q2)=>q2[0]-p[0])[0];if(top)out=rgb2hex(top[1]/top[0],top[2]/top[0],top[3]/top[0]);}catch(e){}
+  it.col=out;return out;}
+function palette(){const cols=[...new Set(S.items.map(dominant).filter(Boolean))].slice(0,4),sw=[];
+  cols.forEach(c=>{const[h,s,l]=rgb2hsl(...hex2rgb(c));sw.push(['Soft '+colorName(c),hsl2hex(h,Math.min(s,.22),.86)]);sw.push(['Deep '+colorName(c),hsl2hex(h,Math.min(s,.4),.32)]);});
+  q('st-fromimg').style.display=sw.length?'block':'none';q('st-fromsw').innerHTML='';
+  sw.slice(0,8).forEach(([n,c])=>{const b=document.createElement('button');b.type='button';b.title=n+' ('+c+')';b.style.background=c;b.addEventListener('click',()=>setPaint(c));q('st-fromsw').appendChild(b);});}
+/* ----- controls ----- */
+function setPaint(c){S.paint=c;q('st-color').value=c;q('st-cname').textContent=colorName(c)+' · '+c;[...q('st-paint').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false'));drawBg();prompt_();}
+PAINTS.forEach(([n,c])=>{const b=document.createElement('button');b.type='button';b.title=n;b.dataset.c=c;b.style.background=c;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setPaint(c));q('st-paint').appendChild(b);});
+q('st-color').addEventListener('input',e=>setPaint(e.target.value));
+q('st-floor').innerHTML=Object.entries(FLOORS).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
+q('st-floor').addEventListener('change',e=>{S.floor=e.target.value;drawBg();prompt_();});
+q('st-style').innerHTML=Object.entries(STYLES).map(([k,v])=>'<option value="'+k+'">Style: '+v[0]+'</option>').join('');
+q('st-style').addEventListener('change',e=>{S.style=e.target.value;const[,w,f]=STYLES[S.style];S.floor=f;q('st-floor').value=f;setPaint(w);});
+function bgOptions(){let o='<option value="room">Empty room</option><option value="yard">Empty backyard (exterior)</option>';
+  let m=null;try{m=typeof model==='function'?model():null;}catch(e){}
+  if(m){o+='<option value="photo-'+m.id+'-ext">Photo: '+m.n+' exterior</option>';(m.pics||[]).forEach(p=>{o+='<option value="photo-'+m.id+'-'+p+'">Photo: '+m.n+' '+p+'</option>';});}
+  q('st-bgsel').innerHTML=o;q('st-bgsel').value=S.bg;}
+q('st-bgsel').addEventListener('change',e=>{S.bg=e.target.value;drawBg();S.items.forEach(place);placeHandle();prompt_();q('st-status').textContent=S.bg.startsWith('photo-')?'Paint and floor apply to the empty room and backyard only.':'';});
+q('st-bgsel').addEventListener('focus',bgOptions);q('st-bgsel').addEventListener('mousedown',bgOptions);
+/* ----- auto stage ----- */
+function bycat(c){return S.items.filter(i=>i.cat===c);}
+function autoStage(){
+  const yard=S.bg==='yard'||/^photo-.*-ext$/.test(S.bg);
+  S.items.forEach(i=>{i.w=CATS[i.cat][1];fit(i);i.flip=false;});
+  const sofas=[...bycat('sofa'),...bycat('bed')],main=sofas[0],mw=main?main.w:30;
+  bycat('rug').forEach((i,n)=>{i.x=50;i.y=97-n*2;i.z=1+n;});
+  if(main){main.x=50;main.y=88;main.z=30;sofas.slice(1).forEach((i,n)=>{i.x=n%2?84:16;i.y=90;i.z=30;});}
+  const mainTop=main?88-hOf(main):62;
+  bycat('art').forEach((i,n)=>{const k=bycat('art').length;i.x=50+(n-(k-1)/2)*(i.w+2);i.y=Math.max(hOf(i)+6,main?mainTop-4:46);i.z=5;});
+  bycat('tv').forEach((i,n)=>{i.x=50;i.y=Math.max(hOf(i)+8,48);i.z=6;});
+  bycat('storage').forEach((i,n)=>{i.x=main?(n%2?14:84):50-(n?1:0)*30;i.y=82;i.z=20;});
+  bycat('lamp').forEach((i,n)=>{i.x=n%2?50+mw/2+6:50-mw/2-6;i.x=Math.max(5,Math.min(95,i.x));i.y=86;i.z=35;});
+  bycat('table').forEach((i,n)=>{i.x=main?50:35+n*30;i.y=main?96:90;i.z=40;});
+  bycat('chair').forEach((i,n)=>{i.x=[18,82,32,68][n%4];i.y=93;i.z=38;});
+  bycat('plant').forEach((i,n)=>{i.x=n%2?8:92;i.y=88;i.z=25;});
+  bycat('appliance').forEach((i,n)=>{i.x=84-n*18;i.y=84;i.z=22;});
+  bycat('other').forEach((i,n)=>{i.x=30+(n%3)*20;i.y=92;i.z=33;});
+  S.items.forEach(place);
+  const present=new Set(S.items.map(i=>i.cat)),N=[];
+  if(main)N.push('The '+CATS[main.cat][0].toLowerCase()+' anchors the wall; lamps flank it so the eye settles on the center.');
+  if(present.has('rug'))N.push('Rug sits under the front legs of the seating so the group reads as one zone.');
+  if(present.has('art'))N.push('Art is hung 6 to 12 in above the furniture and centered on it.');
+  if(present.has('plant'))N.push('Plants in the corners soften the hard edges of the room.');
+  if(yard)N.push('Outdoors, keep a clear path to the door and group seating on one patch of ground.');
+  if(!N.length)N.push('Add a sofa or bed, a rug and some art for a fuller stage.');
+  const n2=colorName(S.paint);N.push('Walls: '+n2+'. Repeat one color from the paint in a pillow or vase to tie the room together.');
+  S.notes=N.slice(0,5);notes();placeHandle();prompt_();
+}
+function notes(){q('st-notes').innerHTML=S.notes.length?S.notes.map(n=>'<li>'+n.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</li>').join(''):'<li class="muted">Add a few pieces, then press Stage it for me.</li>';}
+q('st-auto').addEventListener('click',()=>{if(!S.items.length){q('st-status').textContent='Drop at least one picture first.';return;}q('st-status').textContent='';
+  // a little creativity: if the paint is still the default, pick a color drawn from the pieces
+  autoStage();});
+/* ----- Claude ----- */
+function askPrompt(){return 'You are a professional home stager. Place these pieces in a front-view room picture. The picture is 100 wide by 100 tall in percent units; the floor line is at y='+floorTop()+'. Each placement gives x (center, 0-100), y (bottom edge of the piece, 0-110) and w (width, 3-90), and z (stacking order, bigger is in front). Rugs are low z, art is hung on the wall above furniture.\n'
+ +'Space: '+(isInterior()?'interior room':'backyard exterior of a small house')+'. Style: '+STYLES[S.style][0]+'. Current wall/siding color: '+S.paint+'.\n'
+ +'Pieces: '+JSON.stringify(S.items.map(i=>({id:i.id,name:i.name.slice(0,40),type:CATS[i.cat][0],aspect_h_over_w:+i.ratio.toFixed(2)})))+'\n'
+ +'Return ONLY JSON: {"wall":"#rrggbb","floor":"oak|walnut|bleached|dark|concrete|tile","placements":[{"id":number,"x":number,"y":number,"w":number,"z":number}],"notes":["up to 4 short specific styling tips"]}. Choose a wall color that suits the style and the pieces.';}
+function applyAnswer(a){if(!a||!Array.isArray(a.placements))throw new Error('bad');
+  if(typeof a.wall==='string'&&/^#[0-9a-fA-F]{6}$/.test(a.wall))setPaint(a.wall.toLowerCase());
+  if(FLOORS[a.floor]){S.floor=a.floor;q('st-floor').value=a.floor;drawBg();}
+  a.placements.forEach(p=>{const it=S.items.find(i=>i.id===p.id);if(!it)return;const n=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):d;it.x=n(p.x,0,100,it.x);it.y=n(p.y,8,110,it.y);it.w=n(p.w,3,90,it.w);it.z=n(p.z,0,99,it.z);fit(it);place(it);});
+  S.notes=(Array.isArray(a.notes)?a.notes:[]).filter(s=>typeof s==='string').slice(0,4).map(s=>s.slice(0,160));if(!S.notes.length)S.notes=['Arranged by Claude.'];notes();placeHandle();prompt_();}
+if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{if(s){sample=s;q('st-ask').hidden=false;}}).catch(()=>{});
+let busy=false;
+q('st-ask').addEventListener('click',async()=>{if(busy||!sample)return;if(!S.items.length){q('st-status').textContent='Drop at least one picture first.';return;}
+  busy=true;q('st-ask').disabled=true;q('st-status').textContent='The stager is working…';
+  try{applyAnswer(await sample.json(askPrompt(),{cache:false}));q('st-status').textContent='';}
+  catch(e){autoStage();q('st-status').textContent='Claude could not answer just now, so the built-in stager arranged it.';}
+  busy=false;q('st-ask').disabled=false;});
+/* ----- prompt + save ----- */
+const POS=i=>{const x=i.x<35?'on the left':i.x>65?'on the right':'in the center';return x;};
+function prompt_(){const yard=isInterior()?false:true,list=S.items.map(i=>i.name+' ('+CATS[i.cat][0].toLowerCase()+', '+POS(i)+')').join('; ')||'(add pieces)';
+  q('st-prompt').value='Photorealistic, professionally staged '+(yard?'exterior photo of a small backyard ADU with a landscaped patio':'interior photo of a small room in a backyard ADU')+'. Style: '+STYLES[S.style][0]+'. '+(yard?'Siding':'Walls')+' painted '+colorName(S.paint)+' ('+S.paint+'). '+(yard?'':FLOORS[S.floor][0]+'. ')+'Include these pieces, matching the attached reference pictures: '+list+'. Natural light, eye-level wide-angle view, magazine quality, no people, no text.';}
+q('st-copy').addEventListener('click',async()=>{const t=q('st-prompt').value;try{await navigator.clipboard.writeText(t);q('st-cstatus').textContent='Copied.';}catch(e){q('st-prompt').select();q('st-cstatus').textContent='Press Ctrl+C to copy.';}});
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+async function render(){const W=1200,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft=floorTop()/100*H;
+  if(S.bg.startsWith('photo-')){const im=await loadImg('img/'+S.bg.slice(6)+'.jpg');if(im){const k=Math.max(W/im.width,H/im.height);x.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);}}
+  else if(S.bg==='yard'){let g=x.createLinearGradient(0,0,0,ft);g.addColorStop(0,'#bfdcee');g.addColorStop(1,'#eaf3f7');x.fillStyle=g;x.fillRect(0,0,W,ft);x.fillStyle='#78a866';x.fillRect(0,ft,W,H-ft);
+    x.fillStyle=S.paint;x.fillRect(W*.14,H*.24,W*.72,ft-H*.24);x.fillStyle='#3b342c';x.beginPath();x.moveTo(W*.12,H*.25);x.lineTo(W*.17,H*.17);x.lineTo(W*.83,H*.17);x.lineTo(W*.88,H*.25);x.fill();
+    x.fillStyle='rgba(255,255,255,.85)';x.fillRect(W*.44,ft-H*.3,W*.12,H*.3);x.fillStyle='#cfe3ec';x.fillRect(W*.2,H*.36,W*.16,H*.16);x.fillRect(W*.64,H*.36,W*.16,H*.16);}
+  else{x.fillStyle=S.paint;x.fillRect(0,0,W,ft);x.fillStyle=FLOORS[S.floor][1];x.fillRect(0,ft,W,H-ft);let g=x.createLinearGradient(0,ft,0,ft+H*.14);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,ft,W,H*.14);
+    x.fillStyle='rgba(255,255,255,.8)';x.fillRect(0,ft-8,W,8);x.fillStyle='#dbe9ee';x.fillRect(W*.7,H*.1,W*.2,H*.26);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=6;x.strokeRect(W*.7,H*.1,W*.2,H*.26);}
+  const list=[...S.items].sort((a,b)=>a.z-b.z);
+  for(const it of list){const im=await loadImg(it.src);if(!im)continue;const w=it.w/100*W,h=w*it.ratio;x.save();x.translate(it.x/100*W,it.y/100*H);if(it.flip)x.scale(-1,1);if(it.cat==='rug')x.scale(1,.38);x.globalCompositeOperation=it.mult?'multiply':'source-over';x.drawImage(im,-w/2,-h,w,h);x.restore();}
+  x.fillStyle='rgba(0,0,0,.45)';x.font='20px sans-serif';x.fillText('Concept staging board, not a photograph',20,H-18);return c;}
+q('st-save').addEventListener('click',async()=>{const st=q('st-status');st.textContent='Preparing…';
+  try{const c=await render(),url=c.toDataURL('image/png');
+    if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads').catch(()=>null);if(dl){try{await dl.save({filename:'staging-board.png',data:await (await fetch(url)).blob()});st.textContent='Saved.';return;}catch(e){if(e&&e.code==='declined'){st.textContent='';return;}}}}
+    const a=document.createElement('a');a.href=url;a.download='staging-board.png';document.body.appendChild(a);a.click();a.remove();st.textContent='Saved.';
+  }catch(e){st.textContent='The picture could not be saved here. If a piece came from another site, try dropping a file instead.';}});
+/* ----- init ----- */
+bgOptions();setPaint(S.paint);drawBg();prompt_();
+})();
+</script>
+<!-- STAGER-END -->
 
   <section id="shop" aria-labelledby="h-shop">
     <div class="sec-head">
