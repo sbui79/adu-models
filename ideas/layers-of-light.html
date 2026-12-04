@@ -9,6 +9,8 @@ h1{font:700 2rem/1.15 Georgia,serif;margin:0 0 8px}.lead{font-size:1.08rem}.dia{
 !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
 pintrk('load', '2614464505743');
 pintrk('page');
+pintrk('track', 'pagevisit');
+document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(a&&/(amazon|amzn|target|wayfair|homedepot|bestbuy)\./i.test(a.hostname)){pintrk('track','lead',{lead_type:'store_click'});}}, true);
 </script>
 <noscript><img height="1" width="1" style="display:none;" alt="" src="https://ct.pinterest.com/v3/?event=init&tid=2614464505743&noscript=1" /></noscript>
 <!-- end Pinterest Tag -->
