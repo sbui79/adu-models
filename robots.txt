@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sbui79.github.io/adu-models/sitemap.xml
