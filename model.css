@@ -65,3 +65,4 @@ a.idea{text-decoration:none;color:inherit}a.idea:hover{border-color:var(--accent
 .hc-x{border:0;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}.hc-place{font-size:.85rem;border-left:2px solid var(--accent);padding-left:8px;margin:0}
 .hc-lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hc-note{font-size:.75rem;color:var(--muted);margin:0}
 @media (max-width:640px){.hot{width:34px;height:34px}}
+.gal{align-items:start}
