@@ -66,3 +66,11 @@ a.idea{text-decoration:none;color:inherit}a.idea:hover{border-color:var(--accent
 .hc-lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hc-note{font-size:.75rem;color:var(--muted);margin:0}
 @media (max-width:640px){.hot{width:34px;height:34px}}
 .gal{align-items:start}
+
+/* Linda review 2026-12-18: tap targets, disclosure line, see-in-list */
+.hot::before{content:"";position:absolute;inset:-8px}
+@media (pointer:coarse){.hot{width:44px;height:44px}}
+.hotcard .ln a,.hotcard .hc-see{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;box-sizing:border-box}
+.hotcard .hc-see{border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:600;justify-self:start}
+.hc-x{min-width:44px;min-height:44px}
+.disc1{margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--soft);border-radius:4px}

@@ -232,6 +232,15 @@ footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
 .bcard span{font-size:.82rem;color:var(--muted)}
 .bcard:hover,.bcard:focus-visible{border-color:var(--accent)}
 .pagelink{font-weight:600;color:var(--accent)}
+
+/* Linda review 2026-12-18 */
+.hot::before{content:"";position:absolute;inset:-9px}
+@media (pointer:coarse){.hot{width:44px;height:44px}}
+.hc-act .btn{min-height:44px;font-size:.9rem;padding:10px 14px}
+.hc-x{min-width:44px;min-height:44px}
+.hotcard .links a{min-height:44px;display:inline-flex;align-items:center}
+.models .mcard img{display:none}
+.models .mcard{padding:10px 14px}
 </style>
 <!-- Pinterest Tag -->
 <script>
@@ -250,7 +259,7 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     <div class="top">
       <span class="eyebrow">Backyard homes · Remodel and interior design</span>
       <nav aria-label="Sections">
-        <a href="#models">Models</a><a href="#blueprint">Plan</a><a href="#custom">Make it yours</a><a href="#stager">Stager studio</a><a href="#shop">Shop the look</a><a href="#shop" id="nav-kids">Kids’ room</a><a href="#services">Services</a><a href="ideas/">Layout ideas</a>
+        <a href="#models">Models</a><a href="#blueprint">Plan</a><a href="#custom">Make it yours</a><a href="#stager">Stager studio</a><a href="#shop">Shop the look</a><a href="#shop" id="nav-kids">Kids’ room</a><a href="#services">Services</a><a href="compare.html">Compare</a><a href="quiz.html">Quiz</a><a href="guides/">Shopping guides</a><a href="ideas/">Layout ideas</a>
       </nav>
     </div>
     <h1>ADU models you can furnish from one list</h1>
@@ -265,7 +274,7 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
   </section>
 
   <section id="models" aria-labelledby="h-models">
-    <div class="sec-head"><h2 id="h-models">Customize a model</h2><span class="muted" style="font-size:.88rem">420 to 650 sq ft · 1 bedroom · 1 bath</span></div>
+    <div class="sec-head"><h2 id="h-models">Pick a model to customize and shop</h2><span class="muted" style="font-size:.88rem">Same 12 homes as above · jump to <a href="#shop">the shop list</a></span></div>
     <div class="models" id="model-list"></div>
   </section>
 
