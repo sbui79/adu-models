@@ -30,7 +30,7 @@ cities:
       source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; San Jose publishes none that we could read)
       source_url: https://adu.acgov.org/construct
       checked_on: "2026-12-17"
-      note: "Not specific to San Jose. San Jose's own pages blocked our automated reader (HTTP 403), so a San Jose figure may exist and was not checked."
+      note: "Not specific to San Jose. We could not open San Jose's own pages automatically, so a San Jose figure may exist and was not checked."
     design_pct: not_needed
     city_fees_pct: not_needed
     fees:
@@ -38,7 +38,7 @@ cities:
         amount_or_rule: use_default
         ref: state_impact_fee_rule
       - name: San Jose city fee page
-        amount_or_rule: "unknown (page not readable by our tool; a search result says San Jose exempts ADUs under 750 sq ft from school and parkland impact fees, unverified)"
+        amount_or_rule: "unknown (we could not open this page; other sources suggest San Jose exempts ADUs under 750 sq ft from school and parkland impact fees, but we have not confirmed it)"
         applies_if: unknown
         source_url: https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus/fees
         checked_on: "2026-12-17"
@@ -56,7 +56,7 @@ cities:
     permit_steps: unknown
     pre_approved_plans_url: unknown
     adu_page_url: https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus
-    adu_page_status: "URL seen in search results; automated fetch blocked (HTTP 403), not read"
+    adu_page_status: "We could not open this city page automatically, so its details are not confirmed. Please read it yourself"
     notes: "HUD lists this area as requiring Small Area FMRs (ZIP-level rents), so rents in a given ZIP can differ from the area figure."
 
   - city: Oakland
@@ -86,7 +86,7 @@ cities:
         checked_on: "2026-12-17"
       - name: School district fee (OUSD)
         amount_or_rule: unknown
-        applies_if: "unknown (a search result says ADUs under 500 sq ft are not subject to OUSD school impact fees; unverified)"
+        applies_if: "unknown (other sources suggest ADUs under 500 sq ft are not subject to OUSD school impact fees, but we have not confirmed it)"
         source_url: unknown
         checked_on: "2026-12-17"
       - name: Utility connection fees
@@ -98,7 +98,7 @@ cities:
     permit_steps: unknown
     pre_approved_plans_url: https://www.oaklandca.gov/My-Household/Building-and-Remodeling/Homeowner-Projects-Permits/Accessory-Dwelling-Units-ADUs/Apply-for-ADUs-with-Pre-Approved-Plans
     adu_page_url: https://www.oaklandca.gov/ADUs
-    adu_page_status: "URLs seen in search results; automated fetch blocked (HTTP 403), not read"
+    adu_page_status: "We could not open this city page automatically, so its details are not confirmed. Please read it yourself"
     notes: "HUD area covers Alameda and Contra Costa counties."
 
   - city: Fremont
@@ -140,7 +140,7 @@ cities:
     permit_steps: unknown
     pre_approved_plans_url: https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/accessory-dwelling-units-adus/preapproved-accessory-dwelling-units-adus
     adu_page_url: https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/accessory-dwelling-units-adus
-    adu_page_status: "URLs seen in search results; automated fetch blocked (HTTP 403), not read"
+    adu_page_status: "We could not open this city page automatically, so its details are not confirmed. Please read it yourself"
     notes: "HUD area covers Alameda and Contra Costa counties."
 
   - city: Sunnyvale
@@ -156,7 +156,7 @@ cities:
       source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; Sunnyvale publishes its own ADU calculator that we could not read)
       source_url: https://adu.acgov.org/construct
       checked_on: "2026-12-17"
-      note: "Not specific to Sunnyvale. Sunnyvale's own pages blocked our automated reader (HTTP 403)."
+      note: "Not specific to Sunnyvale. We could not open Sunnyvale's own pages automatically, so a Sunnyvale figure may exist and was not checked."
     design_pct: not_needed
     city_fees_pct: not_needed
     fees:
@@ -182,7 +182,7 @@ cities:
     permit_steps: unknown
     pre_approved_plans_url: unknown
     adu_page_url: https://www.sunnyvale.ca.gov/business-and-development/planning-and-building/permit-center/accessory-dwelling-units
-    adu_page_status: "URL seen in search results; automated fetch blocked (HTTP 403), not read"
+    adu_page_status: "We could not open this city page automatically, so its details are not confirmed. Please read it yourself"
     notes: "HUD lists this area as requiring Small Area FMRs (ZIP-level rents), so rents in a given ZIP can differ from the area figure."
 
   - city: San Francisco
@@ -234,5 +234,5 @@ cities:
     permit_steps: unknown
     pre_approved_plans_url: unknown
     adu_page_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
-    adu_page_status: "fetched OK 2026-12-17"
+    adu_page_status: "We read this page on 2026-12-17"
     notes: "HUD area covers Marin, San Francisco and San Mateo counties. SF.gov: 'It typically costs at least $125,000 in material and labor to add a new unit on your property.'"

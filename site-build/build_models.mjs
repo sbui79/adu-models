@@ -3,7 +3,7 @@
 import fs from 'fs'; import vm from 'vm'; import path from 'path'; import {execSync} from 'child_process';
 const SITE=path.resolve(process.argv[2]||'../adu-models');
 const BASE='https://sbui79.github.io/adu-models/';
-const TODAY=new Date().toISOString().slice(0,10);
+const TODAY=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
 const src=fs.readFileSync(path.join(SITE,'index.html'),'utf8').split('\n');
 const s0=src.findIndex(l=>l.startsWith('const $=id=>document.getElementById'));
 const s1=src.findIndex(l=>l.startsWith('/* ---------- item pictures'));
@@ -103,7 +103,7 @@ ${PTAG}</head><body>
     <p class="chips"><span>${m.sqft} sq ft</span><span>${esc(m.dim)}</span><span>1 bed</span><span>1 bath</span><span>${esc(L.n)} look</span></p>
     <p class="lead">${esc(m.d)}</p>
     <p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Wayfair, Target and Home Depot buttons are plain search links.</p>
-    <p class="cta"><a class="btn" href="../index.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">What would it cost to build?</a></p>
+    <p class="cta"><a class="btn" href="../index.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">Bay Area build cost estimate</a></p>
     <p class="mut small">Estimated to furnish: about ${usd(lo)}–${usd(hi)} for the standard list below (the same list is used for every model; a smaller home may need fewer pieces).</p>
   </div>
 </section>

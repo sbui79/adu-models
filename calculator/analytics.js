@@ -11,7 +11,32 @@
   var pending = [];
   var debug = /[?&]adudebug=1/.test(w.location.search);
   w.goatcounter = w.goatcounter || {};
+  w.goatcounter.no_onload = true; // we send the pageview ourselves, below, so we control what is sent
   if (/[?&]gclocal=1/.test(w.location.search)) w.goatcounter.allow_local = true;
+
+  // count.js sends location.search as "q" with every hit. Our URLs can hold the visitor's choices (city, model, sqft, finish),
+  // so we only pass campaign parameters through (utm_*, ref, src, source, campaign) and drop everything else.
+  var KEEP = /^(utm_source|utm_medium|utm_campaign|utm_content|utm_term|ref|src|source|campaign)$/i;
+  function safeSearch(search) {
+    var out = [];
+    String(search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return; var k = kv.split('=')[0]; try { k = decodeURIComponent(k); } catch (e) { return; }
+      if (KEEP.test(k)) out.push(kv);
+    });
+    return out.length ? '?' + out.join('&') : '';
+  }
+  w.__aduSafeSearch = safeSearch;
+  var booted = false;
+  function boot() {
+    var gc = w.goatcounter;
+    if (booted) return true;
+    if (!gc || typeof gc.count !== 'function' || typeof gc.get_data !== 'function') return false;
+    booted = true;
+    var orig = gc.get_data;
+    gc.get_data = function (v) { var d = orig.call(gc, v); d.q = safeSearch(w.location.search); return d; };
+    gc.count({ path: w.location.pathname }); // the pageview: explicit path, no query string
+    return true;
+  }
 
   function pagePart() {
     // "/adu-models/calculator/san-jose.html" -> "calculator-san-jose" ; hub -> "calculator"
@@ -21,13 +46,16 @@
   }
   function send(name) {
     var gc = w.goatcounter;
+    if (!booted && !boot()) return false;
     if (!gc || typeof gc.count !== 'function') return false;
     try { gc.count({ path: name + '-' + pagePart(), title: name, event: true }); return true; } catch (e) { return true; }
   }
-  function flush() { var left = []; pending.forEach(function (n) { if (!send(n)) left.push(n); }); pending = left; return !left.length; }
+  function flush() { if (!boot()) return false; var left = []; pending.forEach(function (n) { if (!send(n)) left.push(n); }); pending = left; return !left.length; }
   function schedule() {
     var tries = 0, t = w.setInterval(function () { tries++; if (flush() || tries > 12) w.clearInterval(t); }, 500);
   }
+
+  schedule();
 
   w.aduTrack = function (name, props) {
     var ev = { name: name, props: props || {}, t: Date.now() };

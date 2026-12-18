@@ -72,3 +72,15 @@ test('range always has low <= high and rent range is conservative-labelled', () 
 test('display helpers', () => {
   assert.equal(core.usd(231000),'$231,000'); assert.equal(core.roundK(249900),250000); assert.equal(core.roundK(207060),207000);
 });
+test('prototype keys are not valid finish levels', () => {
+  for (const k of ['constructor','__proto__','toString','hasOwnProperty']) assert.throws(()=>core.estimate(city('oakland'),500,k));
+});
+test('sqft bounds: 150 and 1200 accepted, 149 and 1201 rejected, NaN rejected', () => {
+  assert.equal(core.MIN_SQFT,150); assert.equal(core.MAX_SQFT,1200);
+  assert.ok(core.estimate(city('oakland'),150,'any').cost); assert.ok(core.estimate(city('oakland'),1200,'any').cost);
+  assert.throws(()=>core.estimate(city('oakland'),149,'any')); assert.throws(()=>core.estimate(city('oakland'),1201,'any')); assert.throws(()=>core.estimate(city('oakland'),NaN,'any'));
+});
+test('expense allowance is clamped to 0..60 (never Infinity or NaN)', () => {
+  for (const e of [100,-5,'abc',Infinity]) { const r=core.estimate(city('oakland'),600,'any',e); assert.ok(isFinite(r.payback.yearsBest)&&isFinite(r.payback.yearsWorst),String(e)); }
+  assert.equal(core.estimate(city('oakland'),600,'any',100).expensePct,60);
+});

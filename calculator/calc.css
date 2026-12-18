@@ -1,5 +1,6 @@
 /* ADU cost calculator styles. System fonts only: no network calls. Print rules at the bottom (task 4). */
 :root{--bg:#eef1ef;--surface:#fff;--ink:#17201d;--muted:#55615c;--line:#cdd5d1;--accent:#2a6659;--soft:#e1ebe7;--warn:#7a4b00;--warnbg:#fff4de}
+[hidden]{display:none!important}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
@@ -43,8 +44,10 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:9px 10p
 .cities a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;font-weight:600}
 .thanks{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:500}
 details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+footer a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--muted);font-size:.88rem}
-.printonly{display:none}
+.printonly{display:none}.printtitle{font-size:1.3rem;font-weight:700;margin:0 0 6px}
 @media(min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---- Print: the estimate only, with the disclaimer and the sources ---- */

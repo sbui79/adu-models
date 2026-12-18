@@ -6,7 +6,8 @@ import fs from 'fs'; import path from 'path'; import {createRequire} from 'modul
 const require=createRequire(import.meta.url);
 const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const BASE='https://sbui79.github.io/adu-models/';
-const TODAY=process.env.BUILD_DATE||new Date().toISOString().slice(0,10);
+const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const TODAY=process.env.BUILD_DATE||localDate(); // local date, not UTC
 const core=require(path.join(ROOT,'calculator/calc-core.js'));
 const data=JSON.parse(fs.readFileSync(path.join(ROOT,'data/cities.json'),'utf8'));
 const PTAG=fs.readFileSync(path.join(ROOT,'site-build/ptag.html'),'utf8');
@@ -41,8 +42,8 @@ const head=(o)=>`<!doctype html>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="stylesheet" href="calc.css">
 <script type="application/ld+json">${JSON.stringify(o.ld)}</script>
-${PTAG}</head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="./">Cost calculator</a><a href="../compare.html">Compare</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a></nav></header>`;
+</head><body>
+<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a></nav></header>`;
 
 function staticTable(c){
   const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',0);
@@ -55,19 +56,19 @@ function controls(c){
   const cityStep=c?'':`<div class="step"><span class="lab" id="city-lab">1. Pick a city</span><div class="opts" role="radiogroup" aria-labelledby="city-lab" id="city-group">${data.cities.map(x=>`<button type="button" class="opt" role="radio" aria-checked="false" data-v="${x.slug}">${esc(x.city)}</button>`).join('')}</div></div>`;
   return `<div class="panel controls">${cityStep}
 <div class="step"><label class="lab" for="model">${c?'1':'2'}. Pick a model, or enter your own size</label><select id="model"><option value="">Choose a model</option></select>
-<div id="customwrap" hidden><label class="lab" for="custom">Square feet (150 to 1,200)</label><input id="custom" type="number" inputmode="numeric" min="150" max="1200" step="10" placeholder="for example 600"><p id="customerr" class="small mut" hidden>Enter a size between 150 and 1,200 sq ft.</p></div></div>
-<div class="step"><span class="lab" id="finish-lab">${c?'2':'3'}. Finish level (optional)</span><div class="opts" role="radiogroup" aria-labelledby="finish-lab" id="finish-group">
-<button type="button" class="opt" role="radio" aria-checked="true" data-v="any">Any</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="basic">Basic</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="standard">Standard</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="higher">Higher-end</button></div>
-<p class="small mut">Finish level splits the sourced cost range into thirds: lower, middle and upper.</p></div>
+<div id="customwrap" hidden><label class="lab" for="custom">Square feet (${core.MIN_SQFT} to ${core.MAX_SQFT.toLocaleString("en-US")})</label><input id="custom" type="number" inputmode="numeric" min="${core.MIN_SQFT}" max="${core.MAX_SQFT}" step="10" placeholder="for example 600"><p id="customerr" class="small mut" hidden>Enter a whole number between ${core.MIN_SQFT} and ${core.MAX_SQFT.toLocaleString("en-US")} sq ft.</p></div></div>
+<div class="step"><span class="lab" id="finish-lab">${c?'2':'3'}. Finish level (optional; our assumption, not data)</span><div class="opts" role="radiogroup" aria-labelledby="finish-lab" id="finish-group">
+<button type="button" class="opt" role="radio" aria-checked="true" data-v="any">Not sure (full range)</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="basic">Basic</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="standard">Standard</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="higher">Higher-end</button></div>
+<p class="small mut">Our own assumption, not data: we split the sourced cost range into thirds (lower, middle, upper). Rent does not change with size or finish.</p></div>
 <div class="step"><label class="lab" for="expense">Allowance for vacancy and costs (your assumption, not data)</label><select id="expense"><option value="0">None: show rent before costs</option><option value="10">10% of rent</option><option value="20">20% of rent</option><option value="30">30% of rent</option></select></div></div>`;
 }
 
 function ctas(){
   return `<div id="ctas" class="ctas" hidden><h2>Next steps</h2>
 <div class="btns"><button type="button" class="btn" id="btn-print">Print or save this estimate</button><a class="btn ghost" id="cta-model" href="#" hidden>See the plan</a><a class="btn ghost" id="cta-checklist" href="#" hidden>Free printable furnishing checklist (PDF)</a></div>
-<div class="btns"><button type="button" class="btn ghost" id="btn-kit">Planning Kit, not available yet. Click if you'd want it</button><button type="button" class="btn ghost" id="btn-builder">I'd like a builder intro</button></div>
-<p id="kit-thanks" class="thanks" hidden>Noted, thank you. The kit does not exist yet, nothing was charged and nothing was collected.</p>
-<p id="builder-thanks" class="thanks" hidden>Noted, thank you. We are not connecting builders yet, and nothing was sent or collected. Your click is counted only.</p>
+<div class="btns"><button type="button" class="btn ghost" id="btn-kit">Planning Kit (coming later): tap if you'd want one</button><button type="button" class="btn ghost" id="btn-builder">Builder intros: not offered yet. Tap if you'd want one</button></div>
+<p id="kit-thanks" class="thanks" hidden>Your click is counted only. Nothing else was sent or collected.</p>
+<p id="builder-thanks" class="thanks" hidden>Your click is counted only. Nothing else was sent or collected.</p>
 <p class="small mut">These two buttons only count a click. They do not take payment, send a form or store your details.</p></div>`;
 }
 
@@ -84,13 +85,13 @@ function pageHtml(c){
   const ld=[{"@context":"https://schema.org","@type":"WebApplication","name":title,"description":desc,"url":canon,"applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"ADU Models","url":BASE}},
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ADU Models","item":BASE},{"@type":"ListItem","position":2,"name":"Cost calculator","item":BASE+'calculator/'},...(c?[{"@type":"ListItem","position":3,"name":city,"item":canon}]:[])]}];
   const h1=c?`ADU cost calculator for ${esc(city)}`:'Bay Area ADU cost calculator';
-  const lead=c?`Pick a backyard ADU model and see what it might cost to build in ${esc(city)}, what it might rent for, and how long payback might take. Every number links to its source.`
-    :'Pick a city and one of the 12 backyard ADU models. See a build cost range, a conservative rent range and a simple payback. Every number links to its source.';
+  const lead=c?`Pick a backyard ADU model and see what it might cost to build in ${esc(city)}, what it might rent for, and how long payback might take. Every number links to its source. Outside the Bay Area? These costs are among the highest in the US and will not match your area.`
+    :'Pick a city and one of the 12 backyard ADU models. See a build cost range, a conservative rent range and a simple payback. Every number links to its source. Outside the Bay Area? These costs are among the highest in the US and will not match your area.';
   const others=data.cities.filter(x=>!c||x.slug!==c.slug).map(x=>`<li><a href="${x.slug}.html">ADU cost calculator ${esc(x.city)}</a></li>`).join('');
   const about=c?`<section id="about"><h2>About the ${esc(city)} numbers</h2><ul class="src">
-<li><b>Cost:</b> ${c.cost_per_sqft.scope==='regional_reference'?`we could not find an official ${esc(city)} cost per square foot, so this page uses the nearest official Bay Area figure (not specific to ${esc(city)}). `:'a county-level guide, not specific to this city. '}<a href="${c.cost_per_sqft.source_url}" rel="noopener">${esc(c.cost_per_sqft.source_name)}</a>, checked ${c.cost_per_sqft.checked_on}.</li>
-<li><b>Rent:</b> <a href="${c.rent.source_url}" rel="noopener">HUD FY2026 Fair Market Rents</a> for ${esc(c.rent.area)} (${esc(c.rent.counties)}), checked ${c.rent.checked_on}. ${esc(c.rent.conservative_note)}</li>
-<li><b>City ADU rules:</b> ${/^https?:/.test(c.adu_page_url)?`<a href="${c.adu_page_url}" rel="noopener">${esc(city)} ADU page</a>`:'no page found'}${/^https?:/.test(c.pre_approved_plans_url)?` · <a href="${c.pre_approved_plans_url}" rel="noopener">pre-approved plans</a>`:''}. ${esc(c.adu_page_status)}.</li>
+<li><b>Cost:</b> ${c.cost_per_sqft.scope==='regional_reference'?`we could not find an official ${esc(city)} cost per square foot, so this page uses the nearest official Bay Area figure (not specific to ${esc(city)}). `:'a county-level guide, not specific to this city. '}<a href="${c.cost_per_sqft.source_url}" rel="noopener noreferrer">${esc(c.cost_per_sqft.source_name)}</a>, checked ${c.cost_per_sqft.checked_on}.</li>
+<li><b>Rent:</b> <a href="${c.rent.source_url}" rel="noopener noreferrer">HUD FY2026 Fair Market Rents</a> for ${esc(c.rent.area)} (${esc(c.rent.counties)}), checked ${c.rent.checked_on}. ${esc(c.rent.conservative_note)}</li>
+<li><b>City ADU rules:</b> ${/^https?:/.test(c.adu_page_url)?`<a href="${c.adu_page_url}" rel="noopener noreferrer">${esc(city)} ADU page</a>`:'no page found'}${/^https?:/.test(c.pre_approved_plans_url)?` · <a href="${c.pre_approved_plans_url}" rel="noopener noreferrer">pre-approved plans</a>`:''}. ${esc(c.adu_page_status)}.</li>
 <li><b>Fees we could not confirm:</b> ${c.fees.filter(f=>/^unknown/i.test(f.amount_or_rule)).map(f=>esc(f.name)).join(', ')||'none'}. These are not in the numbers above. Ask your city and school district.</li>
 <li><b>Note:</b> ${esc(c.notes)}</li></ul></section>`:'';
   return `${head({title,desc,canon,ld})}
@@ -99,8 +100,8 @@ function pageHtml(c){
 <h1>${h1}</h1>
 <p class="lead">${lead}</p>
 ${controls(c)}
-<section class="panel" id="resultwrap" aria-labelledby="result-h"><h2 id="result-h" class="noprint">Your estimate</h2><div id="result" aria-live="polite"><p class="empty">Pick ${c?'a model':'a city and a model'} to see the numbers.</p></div></section>
-<noscript><p class="disclaimer">This calculator needs JavaScript. The table further down shows the same ranges without it.</p></noscript>
+<section class="panel" id="resultwrap" aria-labelledby="result-h"><h2 id="result-h" class="noprint">Your estimate</h2><p id="live" class="sr-only" role="status" aria-live="polite"></p><div id="result"><p class="empty">Pick ${c?'a model':'a city and a model'} to see the numbers.</p></div></section>
+<noscript><p class="disclaimer">This calculator needs JavaScript.${c?' The table further down shows the same ranges without it.':' Open a city page (links below) for a table of ranges that works without it.'}</p></noscript>
 ${ctas()}
 ${about}
 ${c?staticTable(c):''}
@@ -120,7 +121,8 @@ fs.writeFileSync(path.join(ROOT,'calculator/index.html'),pageHtml(null));
 for(const c of data.cities){fs.writeFileSync(path.join(ROOT,`calculator/${c.slug}.html`),pageHtml(c)); urls.push(BASE+`calculator/${c.slug}.html`);}
 // sitemap: add the calculator URLs once (idempotent)
 const sm=path.join(ROOT,'sitemap.xml'); let x=fs.readFileSync(sm,'utf8'); let added=0;
-for(const u of urls){ if(!x.includes(`<loc>${u}</loc>`)){ x=x.replace('</urlset>',`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>\n</urlset>`); added++; } }
+for(const u of urls){ x=x.replace(new RegExp(`<url><loc>${u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}</loc>.*?</url>\n?`),''); } // drop old entries so lastmod is refreshed
+for(const u of urls){ x=x.replace('</urlset>',`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>\n</urlset>`); added++; }
 fs.writeFileSync(sm,x);
 fs.writeFileSync(path.join(ROOT,'data/calculator_urls.json'),JSON.stringify(urls,null,1)+'\n');
 console.log('built',urls.length,'calculator pages;',models.length,'models; sitemap urls added:',added);

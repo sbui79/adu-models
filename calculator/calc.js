@@ -1,10 +1,10 @@
-/* ADU cost calculator UI. Needs calc-core.js and analytics.js. All math runs in the browser; the only network call is GoatCounter via analytics.js. */
+/* ADU cost calculator UI. Needs calc-core.js and analytics.js. All math runs in the browser. This file makes no network calls; analytics.js talks to GoatCounter (counts only, no inputs). */
 (function () {
   'use strict';
   var D = JSON.parse(document.getElementById('adu-data').textContent);
   var core = window.AduCalc, track = window.aduTrack || function () {};
   var $ = function (id) { return document.getElementById(id); };
-  var cityBy = {}, modelBy = {};
+  var cityBy = Object.create(null), modelBy = Object.create(null); // no prototype keys like 'constructor'
   D.cities.forEach(function (c) { cityBy[c.slug] = c; });
   D.models.forEach(function (m) { modelBy[m.key] = m; });
   var q = new URLSearchParams(location.search);
@@ -12,7 +12,9 @@
   var started = false, completed = false;
 
   function el(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
-  function link(text, href) { var a = el('a', text); a.href = href; a.rel = 'noopener'; a.target = '_blank'; return a; }
+  function link(text, href) { var a = el('a', text); a.href = href; a.rel = 'noopener noreferrer'; a.target = '_blank'; return a; }
+  // strict whole-number parse for square feet: digits only, inside the allowed range, else null
+  function parseSqft(v) { v = String(v == null ? '' : v).trim(); if (!/^\d{1,4}$/.test(v)) return null; var n = parseInt(v, 10); return (n >= core.MIN_SQFT && n <= core.MAX_SQFT) ? n : null; }
   function money(v) { return core.usd(core.roundK(v)); }
   function props() {
     var s = sqft();
@@ -40,9 +42,11 @@
   }
 
   function syncUrl() {
-    var p = new URLSearchParams();
+    // keep every other parameter (utm_*, ref) so GoatCounter and other tools still see the campaign
+    var p = new URLSearchParams(location.search);
+    ['city', 'model', 'sqft', 'finish'].forEach(function (k) { p.delete(k); });
     if (!D.defaultCity && st.city) p.set('city', st.city);
-    if (st.model) p.set('model', st.model === 'custom' && st.custom ? 'custom' : st.model);
+    if (st.model) p.set('model', st.model);
     if (st.model === 'custom' && st.custom) p.set('sqft', st.custom);
     if (st.finish !== 'any') p.set('finish', st.finish);
     var s = p.toString();
@@ -50,7 +54,7 @@
   }
 
   function render() {
-    var out = $('result'); out.textContent = '';
+    var out = $('result'); out.textContent = ''; $('live').textContent = '';
     var c = cityBy[st.city], s = sqft();
     if (!c || !s) {
       out.appendChild(el('p', !c ? 'Step 1: pick a city to see its numbers.' : 'Step 2: pick a model (or enter your own size) to see the numbers.', 'empty'));
@@ -58,7 +62,7 @@
     }
     var r = core.estimate(c, s, st.finish, st.expense);
     var name = st.model === 'custom' ? 'Custom ' + s + ' sq ft ADU' : modelBy[st.model].name + ', ' + s + ' sq ft';
-    out.appendChild(el('h2', 'ADU planning estimate', 'printtitle'));
+    out.appendChild(el('p', 'ADU planning estimate', 'printtitle printonly'));
     out.appendChild(el('p', name + ' in ' + c.city + (st.finish !== 'any' ? ' · finish level: ' + st.finish : '') + ' · data checked ' + D.dataAsOf, 'who'));
     var cards = el('div', null, 'cards');
     function card(lab, big, sub) { var d = el('div', null, 'card'); d.appendChild(el('p', lab, 'lab')); d.appendChild(el('b', big, 'big')); d.appendChild(el('span', sub, 'sub')); cards.appendChild(d); }
@@ -75,6 +79,7 @@
         'Build cost divided by yearly rent' + (st.expense ? ', after a ' + st.expense + '% allowance for vacancy and costs (your assumption).' : ', before vacancy, taxes, insurance and upkeep.'));
     }
     out.appendChild(cards);
+    $('live').textContent = r.cost ? ('Estimate for ' + name + ' in ' + c.city + ': build cost ' + money(r.cost.low) + ' to ' + money(r.cost.high) + (r.rent ? ', rent ' + core.usd(r.rent.monthlyLow) + ' to ' + core.usd(r.rent.monthlyHigh) + ' a month, payback ' + r.payback.yearsBestRounded + ' to ' + r.payback.yearsWorstRounded + ' years.' : '.')) : '';
     out.appendChild(el('p', 'Planning estimate, not a quote. Building an ADU needs permit drawings from a licensed professional. Check with your city before you plan. Ranges, not promises.', 'disclaimer'));
 
     out.appendChild(el('h3', 'Where these numbers come from'));
@@ -92,8 +97,9 @@
       if (/^https?:/.test(f.source_url || '')) { l.appendChild(link('source', f.source_url)); l.appendChild(document.createTextNode(', checked ' + f.checked_on + '.')); } else { l.appendChild(document.createTextNode('No source found, checked ' + f.checked_on + '.')); }
       ul.appendChild(l);
     });
+    if (s >= 750) { var big = el('li', 'Size warning: this size is 750 sq ft or more. The state rule that bars impact fees applies only below 750 sq ft, so impact fees may apply and are NOT included in these numbers. Ask your city.'); big.className = 'disclaimer'; ul.appendChild(big); }
     out.appendChild(ul);
-    var pr = el('p', 'Printed or saved ' + new Date().toISOString().slice(0, 10) + ' from ' + location.origin + location.pathname + '. AI-generated concept images and plans on this site are for design inspiration, not for construction.', 'printonly small');
+    var pr = el('p', 'Printed or saved ' + new Date().toISOString().slice(0, 10) + ' from ' + location.href.split('#')[0] + '. AI-generated concept images and plans on this site are for design inspiration, not for construction.', 'printonly small');
     out.appendChild(pr);
 
     // CTAs
@@ -105,13 +111,22 @@
     if (!completed) { completed = true; track('calc_complete', props()); }
   }
 
-  function setCity(v) { start(); st.city = v; pressed($('city-group'), v); render(); }
-  function setFinish(v) { start(); st.finish = v; pressed($('finish-group'), v); render(); }
+  var scrolled = false;
+  function scrollToResult() {
+    if (scrolled || !$('ctas') || $('ctas').hidden) return;
+    var box = $('resultwrap'); if (!box) return;
+    if (box.getBoundingClientRect().top < window.innerHeight * 0.6) { scrolled = true; return; } // already in view
+    scrolled = true;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+  function setCity(v) { start(); st.city = v; pressed($('city-group'), v); render(); scrollToResult(); }
+  function setFinish(v) { start(); st.finish = v; pressed($('finish-group'), v); render(); scrollToResult(); }
   function setModel(v, fromUser) {
     if (fromUser) start();
     st.model = v || null; $('customwrap').hidden = v !== 'custom';
-    if (v === 'custom') { var n = parseInt($('custom').value, 10); st.custom = (n >= 150 && n <= 1200) ? n : null; }
-    render();
+    if (v === 'custom') { st.custom = parseSqft($('custom').value); }
+    render(); if (fromUser) scrollToResult();
   }
 
   // build model select
@@ -119,8 +134,8 @@
   D.models.forEach(function (m) { var o = el('option', m.name + ', ' + m.sqft + ' sq ft'); o.value = m.key; sel.appendChild(o); });
   var oc = el('option', 'Custom size (enter square feet)'); oc.value = 'custom'; sel.appendChild(oc);
   sel.addEventListener('change', function () { setModel(sel.value, true); });
-  $('custom').addEventListener('input', function () { start(); var n = parseInt(this.value, 10); st.custom = (n >= 150 && n <= 1200) ? n : null; $('customerr').hidden = !!st.custom || !this.value; render(); });
-  $('expense').addEventListener('change', function () { start(); st.expense = parseInt(this.value, 10) || 0; render(); });
+  $('custom').addEventListener('input', function () { start(); st.custom = parseSqft(this.value); $('customerr').hidden = !!st.custom || !this.value; render(); });
+  $('expense').addEventListener('change', function () { start(); st.expense = Math.min(60, Math.max(0, parseInt(this.value, 10) || 0)); render(); });
   wireRadios('city-group', setCity);
   wireRadios('finish-group', setFinish);
 
@@ -132,11 +147,11 @@
   // initial state from the page and the URL (?city=&model=&sqft=&finish=)
   var qc = q.get('city'); if (!D.defaultCity && qc && cityBy[qc]) st.city = qc;
   var qm = q.get('model'); var qf = q.get('finish');
-  if (qf && core.FINISH[qf]) st.finish = qf;
-  if (qm === 'custom') { var qs = parseInt(q.get('sqft'), 10); if (qs >= 150 && qs <= 1200) { st.model = 'custom'; st.custom = qs; $('custom').value = qs; $('customwrap').hidden = false; sel.value = 'custom'; } }
+  if (qf && Object.prototype.hasOwnProperty.call(core.FINISH, qf)) st.finish = qf;
+  if (qm === 'custom') { var qs = parseSqft(q.get('sqft')); if (qs) { st.model = 'custom'; st.custom = qs; $('custom').value = qs; $('customwrap').hidden = false; sel.value = 'custom'; } }
   else if (qm && modelBy[qm]) { st.model = qm; sel.value = qm; }
   if (st.city) pressed($('city-group'), st.city); else pressed($('city-group'), null);
   pressed($('finish-group'), st.finish);
   if (st.city && st.model) { started = true; track('calc_start', Object.assign(props(), { source: 'link' })); }
-  render();
+  try { render(); } catch (e) { $('result').textContent = 'Something went wrong with this link. Pick a city and a model above.'; }
 })();

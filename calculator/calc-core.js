@@ -2,6 +2,7 @@
    All inputs come from data/cities.json (built from data/cities.yaml). Anything marked "unknown" is never turned into a number. */
 (function (root) {
   'use strict';
+  var MIN_SQFT = 150, MAX_SQFT = 1200;
   var FINISH = { any: [0, 1], basic: [0, 1 / 3], standard: [1 / 3, 2 / 3], higher: [2 / 3, 1] };
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
@@ -9,10 +10,12 @@
   /* city: one entry of cities.json. sqft: number. finish: any|basic|standard|higher. expensePct: 0-60 (user assumption). */
   function estimate(city, sqft, finish, expensePct) {
     finish = finish || 'any';
-    expensePct = expensePct || 0;
-    var span = FINISH[finish];
+    expensePct = Number(expensePct) || 0;
+    if (expensePct < 0) expensePct = 0;
+    if (expensePct > 60) expensePct = 60;
+    var span = Object.prototype.hasOwnProperty.call(FINISH, finish) ? FINISH[finish] : null;
     if (!span) throw new Error('unknown finish: ' + finish);
-    if (!isNum(sqft) || sqft < 100 || sqft > 1200) throw new Error('sqft must be between 100 and 1200');
+    if (!isNum(sqft) || sqft < MIN_SQFT || sqft > MAX_SQFT) throw new Error('sqft must be between ' + MIN_SQFT + ' and ' + MAX_SQFT);
     var cp = city.cost_per_sqft;
     if (!cp || !isNum(cp.low)) return { cost: null, reason: 'cost per square foot is unknown for this city' };
     var rateLow = cp.low + (cp.high - cp.low) * span[0];
@@ -44,6 +47,6 @@
   function roundK(v) { return Math.round(v / 1000) * 1000; }
   function usd(v) { return '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
-  var api = { estimate: estimate, roundK: roundK, usd: usd, FINISH: FINISH };
+  var api = { MIN_SQFT: MIN_SQFT, MAX_SQFT: MAX_SQFT, estimate: estimate, roundK: roundK, usd: usd, FINISH: FINISH };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AduCalc = api;
 })(typeof window !== 'undefined' ? window : this);

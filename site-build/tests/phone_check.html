@@ -28,11 +28,11 @@ f.onload=()=>{ try{
   d.getElementById('cta-model').addEventListener('click',e=>e.preventDefault()); d.getElementById('cta-model').click();
   const names=w.__aduEvents.map(e=>e.name);
   ok('events: calc_start, calc_complete, calc_print, cta_kit_click, cta_model_click', ['calc_start','calc_complete','calc_print','cta_kit_click','cta_model_click'].every(n=>names.includes(n)), names.join(','));
-  const kit=d.getElementById('btn-kit').textContent; ok('kit button wording', kit==="Planning Kit, not available yet. Click if you'd want it", kit);
+  const kit=d.getElementById('btn-kit').textContent; ok('kit button wording', kit==="Planning Kit (coming later): tap if you'd want one", kit);
   ok('events carry no personal data', w.__aduEvents.every(e=>Object.keys(e.props).every(k=>['city','model','sqft','finish','source'].includes(k))));
   ok('no external scripts except Pinterest tag', [...d.querySelectorAll('script[src]')].every(s=>!/^https?:/.test(s.getAttribute('src'))||/^(https:\/\/s\.pinimg\.com|\/\/gc\.zgo\.at)\//.test(s.getAttribute('src'))), [...d.querySelectorAll('script[src]')].map(s=>s.src).join(','));
   ok('canonical + JSON-LD WebApplication', !!d.querySelector('link[rel=canonical]') && /WebApplication/.test(d.querySelector('script[type="application/ld+json"]').textContent));
-  ok('pinterest tag + verification metas kept', /pintrk\('load'/.test(d.head.innerHTML) && !!d.querySelector('meta[name="p:domain_verify"]') && /impact-site-verification/.test(d.head.innerHTML));
+  ok('verification metas kept; no Pinterest tag on calculator pages (it would send the page URL)', !/pintrk/.test(d.head.innerHTML) && !!d.querySelector('meta[name="p:domain_verify"]') && /impact-site-verification/.test(d.head.innerHTML));
 }catch(e){ ok('script ran',false,String(e&&e.stack||e)); }
  R.pass=R.checks.every(c=>c.pass); document.getElementById('out').textContent=JSON.stringify(R,null,1); document.title='DONE';
 };
