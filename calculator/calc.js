@@ -8,7 +8,7 @@
   D.cities.forEach(function (c) { cityBy[c.slug] = c; });
   D.models.forEach(function (m) { modelBy[m.key] = m; });
   var q = new URLSearchParams(location.search);
-  var st = { city: D.defaultCity || null, model: null, custom: null, finish: 'any', expense: 0 };
+  var st = { city: D.defaultCity || null, model: null, custom: null, finish: 'any', expense: 20 };
   var started = false, completed = false;
 
   function el(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
@@ -73,13 +73,13 @@
         (cp.scope === 'regional_reference' ? 'Not specific to ' + c.city + '.' : 'County-level figure.'));
     }
     if (r.rent) {
-      card('Rent, conservative', core.usd(r.rent.monthlyLow) + ' to ' + core.usd(r.rent.monthlyHigh) + ' a month',
-        core.usd(r.rent.annualLow) + ' to ' + core.usd(r.rent.annualHigh) + ' a year. HUD Fair Market Rent (studio to 1 bedroom), about the 40th percentile of rents.');
-      card('Simple payback', r.payback.yearsBestRounded + ' to ' + r.payback.yearsWorstRounded + ' years',
-        'Build cost divided by yearly rent' + (st.expense ? ', after a ' + st.expense + '% allowance for vacancy and costs (your assumption).' : ', before vacancy, taxes, insurance and upkeep.'));
+      card('Rent, conservative', core.usd(r.rent.monthlyLow) + ' a month',
+        core.usd(r.rent.annualLow) + ' a year. HUD FY2026 Fair Market Rent for a 1-bedroom (about the 40th percentile of rents; includes utilities). Rent does not change with size or finish.');
+      card('Simple payback, before loan interest', r.payback.yearsBestRounded + ' to ' + r.payback.yearsWorstRounded + ' years',
+        'Build cost divided by yearly rent' + (st.expense ? ', after a ' + st.expense + '% allowance for vacancy and costs (a common planning assumption, not data; change it above).' : ', before vacancy, taxes, insurance and upkeep.'));
     }
     out.appendChild(cards);
-    $('live').textContent = r.cost ? ('Estimate for ' + name + ' in ' + c.city + ': build cost ' + money(r.cost.low) + ' to ' + money(r.cost.high) + (r.rent ? ', rent ' + core.usd(r.rent.monthlyLow) + ' to ' + core.usd(r.rent.monthlyHigh) + ' a month, payback ' + r.payback.yearsBestRounded + ' to ' + r.payback.yearsWorstRounded + ' years.' : '.')) : '';
+    $('live').textContent = r.cost ? ('Estimate for ' + name + ' in ' + c.city + ': build cost ' + money(r.cost.low) + ' to ' + money(r.cost.high) + (r.rent ? ', rent ' + core.usd(r.rent.monthlyLow) + ' a month, payback ' + r.payback.yearsBestRounded + ' to ' + r.payback.yearsWorstRounded + ' years.' : '.')) : '';
     out.appendChild(el('p', 'Planning estimate, not a quote. Building an ADU needs permit drawings from a licensed professional. Check with your city before you plan. Ranges, not promises.', 'disclaimer'));
 
     out.appendChild(el('h3', 'Where these numbers come from'));
@@ -90,7 +90,7 @@
       var p = c[k]; if (p && p.source_url) { var l = el('li'); l.appendChild(document.createTextNode((k === 'design_pct' ? 'Design and engineering ' : 'City fees ') + Math.round(p.low * 100) + (p.low !== p.high ? '% to ' + Math.round(p.high * 100) : '') + '% of construction: ')); l.appendChild(link(p.source_name, p.source_url)); l.appendChild(document.createTextNode(', checked ' + p.checked_on + '.')); ul.appendChild(l); }
     });
     li = el('li'); li.appendChild(document.createTextNode('Rent: ')); li.appendChild(link('HUD FY2026 Fair Market Rents, ' + c.rent.area, c.rent.source_url));
-    li.appendChild(document.createTextNode(', studio $' + c.rent.low.toLocaleString('en-US') + ' and 1 bedroom $' + c.rent.high.toLocaleString('en-US') + ' a month, checked ' + c.rent.checked_on + '. ' + c.rent.conservative_note)); ul.appendChild(li);
+    li.appendChild(document.createTextNode(', 1 bedroom $' + c.rent.low.toLocaleString('en-US') + ' a month, checked ' + c.rent.checked_on + '. ' + c.rent.conservative_note)); ul.appendChild(li);
     c.fees.forEach(function (f) {
       var l = el('li'); var unk = /^unknown/i.test(f.amount_or_rule);
       l.appendChild(document.createTextNode(f.name + ': ' + (unk ? 'unknown, not included in the numbers above. ' + (/^unknown \(/i.test(f.amount_or_rule) ? f.amount_or_rule.replace(/^unknown /i, '') + ' ' : '') : f.amount_or_rule + ' ')));

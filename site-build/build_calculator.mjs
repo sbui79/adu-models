@@ -43,13 +43,13 @@ const head=(o)=>`<!doctype html>
 <link rel="stylesheet" href="calc.css">
 <script type="application/ld+json">${JSON.stringify(o.ld)}</script>
 </head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a></nav></header>`;
+<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a></nav></header>`;
 
 function staticTable(c){
-  const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',0);
+  const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',20);
     return `<tr><td><a href="../${m.url}">${esc(m.name)}</a></td><td class="num">${m.sqft}</td><td class="num">${K(r.cost.low)} to ${K(r.cost.high)}</td><td class="num">${r.payback.yearsBestRounded} to ${r.payback.yearsWorstRounded}</td></tr>`;}).join('');
-  return `<section id="modelstable"><h2>All 12 models in ${esc(c.city)} at a glance</h2><div class="tablewrap"><table><thead><tr><th>Model</th><th class="num">Sq ft</th><th class="num">Build cost range</th><th class="num">Payback, years</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="mut small">Same math as the calculator above, finish level "any", no allowance for vacancy or costs. Planning estimates, not quotes. Rent range ${usd(c.rent.low)} to ${usd(c.rent.high)} a month (HUD FY2026 Fair Market Rent, conservative).</p></section>`;
+  return `<section id="modelstable"><h2>All 12 models in ${esc(c.city)} at a glance</h2><div class="tablewrap"><table><thead><tr><th>Model</th><th class="num">Sq ft</th><th class="num">Build cost range</th><th class="num">Payback, years (20% allowance)</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="mut small">Same math as the calculator above, full finish range, with a 20% allowance for vacancy and costs (a common planning assumption, not data). Planning estimates, not quotes. Rent ${usd(c.rent.low)} a month (HUD FY2026 Fair Market Rent for a 1-bedroom, conservative, includes utilities).</p></section>`;
 }
 
 function controls(c){
@@ -60,7 +60,7 @@ function controls(c){
 <div class="step"><span class="lab" id="finish-lab">${c?'2':'3'}. Finish level (optional; our assumption, not data)</span><div class="opts" role="radiogroup" aria-labelledby="finish-lab" id="finish-group">
 <button type="button" class="opt" role="radio" aria-checked="true" data-v="any">Not sure (full range)</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="basic">Basic</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="standard">Standard</button><button type="button" class="opt" role="radio" aria-checked="false" data-v="higher">Higher-end</button></div>
 <p class="small mut">Our own assumption, not data: we split the sourced cost range into thirds (lower, middle, upper). Rent does not change with size or finish.</p></div>
-<div class="step"><label class="lab" for="expense">Allowance for vacancy and costs (your assumption, not data)</label><select id="expense"><option value="0">None: show rent before costs</option><option value="10">10% of rent</option><option value="20">20% of rent</option><option value="30">30% of rent</option></select></div></div>`;
+<div class="step"><label class="lab" for="expense">Allowance for vacancy and costs (a common planning assumption, not data)</label><select id="expense"><option value="0">None: show rent before costs</option><option value="10">10% of rent</option><option value="20" selected>20% of rent</option><option value="30">30% of rent</option></select></div></div>`;
 }
 
 function ctas(){
@@ -78,7 +78,7 @@ function footer(){
 
 function pageHtml(c){
   const city=c?c.city:null;
-  const title=c?`ADU Cost Calculator ${city} (2027): Build Cost, Rent and Payback`:'Bay Area ADU Cost Calculator (2027): Build Cost, Rent and Payback';
+  const title=c?`ADU Cost Calculator ${city}: Build Cost, Rent and Payback`:'Bay Area ADU Cost Calculator: Build Cost, Rent and Payback';
   const desc=c?`Free ADU cost calculator for ${city}: pick one of 12 backyard ADU models, then see a build cost range, a conservative HUD-based rent range and payback. Planning estimate, not a quote.`
     :`Free ADU cost calculator for San Jose, Oakland, Fremont, Sunnyvale and San Francisco: pick one of 12 backyard ADU models and see a build cost range, rent range and payback. Planning estimate, not a quote.`;
   const canon=BASE+'calculator/'+(c?c.slug+'.html':'');

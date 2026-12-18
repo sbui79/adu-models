@@ -34,12 +34,12 @@ class RealData(unittest.TestCase):
     def test_hud_values_match_published_schedule(self):
         data, _, _ = B.build(YAML, HUD, TODAY)
         by = {c["slug"]: c["rent"] for c in data["cities"]}
-        # FY2026 FMR schedule rows (0BR, 1BR)
-        self.assertEqual((by["san-jose"]["low"], by["san-jose"]["high"]), (2621, 2982))
-        self.assertEqual((by["sunnyvale"]["low"], by["sunnyvale"]["high"]), (2621, 2982))
-        self.assertEqual((by["oakland"]["low"], by["oakland"]["high"]), (2142, 2385))
-        self.assertEqual((by["fremont"]["low"], by["fremont"]["high"]), (2142, 2385))
-        self.assertEqual((by["san-francisco"]["low"], by["san-francisco"]["high"]), (2485, 2977))
+        # FY2026 FMR schedule rows: the calculator uses the 1BR figure for both low and high
+        self.assertEqual((by["san-jose"]["low"], by["san-jose"]["high"]), (2982, 2982))
+        self.assertEqual((by["sunnyvale"]["low"], by["sunnyvale"]["high"]), (2982, 2982))
+        self.assertEqual((by["oakland"]["low"], by["oakland"]["high"]), (2385, 2385))
+        self.assertEqual((by["fremont"]["low"], by["fremont"]["high"]), (2385, 2385))
+        self.assertEqual((by["san-francisco"]["low"], by["san-francisco"]["high"]), (2977, 2977))
 
     def test_every_number_has_source_or_unknown(self):
         data, _, _ = B.build(YAML, HUD, TODAY)

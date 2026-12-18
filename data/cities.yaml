@@ -5,7 +5,7 @@
 #   basis "all_in"       -> cost = sqft * [low, high]                      (source already includes design + permits)
 #   basis "construction" -> cost = sqft * [low, high] * (1 + design_pct + city_fees_pct)  (percentages must be sourced)
 #   scope "city" | "county" | "regional_reference" (regional_reference = nearest official Bay Area figure, NOT specific to this city)
-# Rent = HUD FY2026 Fair Market Rent for the city's HUD area (data/hud_fmr_fy2026.csv): range = 0BR (low) to 1BR (high). Conservative.
+# Rent = HUD FY2026 Fair Market Rent for the city's HUD area (data/hud_fmr_fy2026.csv): the 1-bedroom figure (all 12 models are 1-bedroom). Conservative, and it includes utilities.
 
 defaults:
   state_impact_fee_rule:

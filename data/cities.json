@@ -23,15 +23,14 @@
    "design_pct": "not_needed",
    "city_fees_pct": "not_needed",
    "rent": {
-    "low": 2621,
+    "low": 2982,
     "high": 2982,
-    "low_label": "HUD FY2026 Fair Market Rent, studio (0 bedroom)",
-    "high_label": "HUD FY2026 Fair Market Rent, 1 bedroom",
+    "basis": "HUD FY2026 Fair Market Rent, 1 bedroom (all 12 models are 1-bedroom)",
     "area": "San Jose-Sunnyvale-Santa Clara, CA HMFA",
     "counties": "Santa Clara",
     "source_url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
     "checked_on": "2026-12-17",
-    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure. Real market rent may be higher or lower."
+    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure, and it includes utilities. Real market rent may be higher or lower."
    },
    "fees": [
     {
@@ -90,15 +89,14 @@
    "design_pct": "not_needed",
    "city_fees_pct": "not_needed",
    "rent": {
-    "low": 2142,
+    "low": 2385,
     "high": 2385,
-    "low_label": "HUD FY2026 Fair Market Rent, studio (0 bedroom)",
-    "high_label": "HUD FY2026 Fair Market Rent, 1 bedroom",
+    "basis": "HUD FY2026 Fair Market Rent, 1 bedroom (all 12 models are 1-bedroom)",
     "area": "Oakland-Fremont, CA HMFA",
     "counties": "Alameda, Contra Costa",
     "source_url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
     "checked_on": "2026-12-17",
-    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure. Real market rent may be higher or lower."
+    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure, and it includes utilities. Real market rent may be higher or lower."
    },
    "fees": [
     {
@@ -157,15 +155,14 @@
    "design_pct": "not_needed",
    "city_fees_pct": "not_needed",
    "rent": {
-    "low": 2142,
+    "low": 2385,
     "high": 2385,
-    "low_label": "HUD FY2026 Fair Market Rent, studio (0 bedroom)",
-    "high_label": "HUD FY2026 Fair Market Rent, 1 bedroom",
+    "basis": "HUD FY2026 Fair Market Rent, 1 bedroom (all 12 models are 1-bedroom)",
     "area": "Oakland-Fremont, CA HMFA",
     "counties": "Alameda, Contra Costa",
     "source_url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
     "checked_on": "2026-12-17",
-    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure. Real market rent may be higher or lower."
+    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure, and it includes utilities. Real market rent may be higher or lower."
    },
    "fees": [
     {
@@ -224,15 +221,14 @@
    "design_pct": "not_needed",
    "city_fees_pct": "not_needed",
    "rent": {
-    "low": 2621,
+    "low": 2982,
     "high": 2982,
-    "low_label": "HUD FY2026 Fair Market Rent, studio (0 bedroom)",
-    "high_label": "HUD FY2026 Fair Market Rent, 1 bedroom",
+    "basis": "HUD FY2026 Fair Market Rent, 1 bedroom (all 12 models are 1-bedroom)",
     "area": "San Jose-Sunnyvale-Santa Clara, CA HMFA",
     "counties": "Santa Clara",
     "source_url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
     "checked_on": "2026-12-17",
-    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure. Real market rent may be higher or lower."
+    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure, and it includes utilities. Real market rent may be higher or lower."
    },
    "fees": [
     {
@@ -303,15 +299,14 @@
     "checked_on": "2026-12-17"
    },
    "rent": {
-    "low": 2485,
+    "low": 2977,
     "high": 2977,
-    "low_label": "HUD FY2026 Fair Market Rent, studio (0 bedroom)",
-    "high_label": "HUD FY2026 Fair Market Rent, 1 bedroom",
+    "basis": "HUD FY2026 Fair Market Rent, 1 bedroom (all 12 models are 1-bedroom)",
     "area": "San Francisco, CA HMFA",
     "counties": "Marin, San Francisco, San Mateo",
     "source_url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
     "checked_on": "2026-12-17",
-    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure. Real market rent may be higher or lower."
+    "conservative_note": "HUD Fair Market Rent is about the 40th percentile of local rents, so it is a conservative figure, and it includes utilities. Real market rent may be higher or lower."
    },
    "fees": [
     {
