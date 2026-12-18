@@ -1,0 +1,238 @@
+# Bay Area ADU calculator: city data. HAND-CHECKED BY A HUMAN BEFORE RELEASE (Steven Bui to spot-check).
+# Rules: every value has a source URL and a checked_on date, or the word "unknown". Never guess.
+# Dates are YYYY-MM-DD. Money is whole US dollars.
+# Cost model (see site-build/build_city_data.py):
+#   basis "all_in"       -> cost = sqft * [low, high]                      (source already includes design + permits)
+#   basis "construction" -> cost = sqft * [low, high] * (1 + design_pct + city_fees_pct)  (percentages must be sourced)
+#   scope "city" | "county" | "regional_reference" (regional_reference = nearest official Bay Area figure, NOT specific to this city)
+# Rent = HUD FY2026 Fair Market Rent for the city's HUD area (data/hud_fmr_fy2026.csv): range = 0BR (low) to 1BR (high). Conservative.
+
+defaults:
+  state_impact_fee_rule:
+    name: State law on impact fees for small ADUs
+    amount_or_rule: "Cities may not charge impact fees on an ADU under 750 sq ft. Larger ADUs may be charged only in proportion to the main home's size. All 12 models are 650 sq ft or less."
+    applies_if: ADU under 750 sq ft
+    source_url: https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/adu.pdf
+    source_name: California HCD Housing Law Fact Sheet, Accessory Dwelling Unit, April 2026
+    checked_on: "2026-12-17"
+
+cities:
+  - city: San Jose
+    slug: san-jose
+    county: Santa Clara
+    hud_area: "San Jose-Sunnyvale-Santa Clara, CA HMFA"
+    hud_area_code: unknown
+    cost_per_sqft:
+      low: 450
+      high: 550
+      basis: all_in
+      scope: regional_reference
+      source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; San Jose publishes none that we could read)
+      source_url: https://adu.acgov.org/construct
+      checked_on: "2026-12-17"
+      note: "Not specific to San Jose. San Jose's own pages blocked our automated reader (HTTP 403), so a San Jose figure may exist and was not checked."
+    design_pct: not_needed
+    city_fees_pct: not_needed
+    fees:
+      - name: Impact fees (state law)
+        amount_or_rule: use_default
+        ref: state_impact_fee_rule
+      - name: San Jose city fee page
+        amount_or_rule: "unknown (page not readable by our tool; a search result says San Jose exempts ADUs under 750 sq ft from school and parkland impact fees, unverified)"
+        applies_if: unknown
+        source_url: https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus/fees
+        checked_on: "2026-12-17"
+      - name: School district fee
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+      - name: Utility connection fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+    school_fee_per_sqft: unknown
+    permit_steps: unknown
+    pre_approved_plans_url: unknown
+    adu_page_url: https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus
+    adu_page_status: "URL seen in search results; automated fetch blocked (HTTP 403), not read"
+    notes: "HUD lists this area as requiring Small Area FMRs (ZIP-level rents), so rents in a given ZIP can differ from the area figure."
+
+  - city: Oakland
+    slug: oakland
+    county: Alameda
+    hud_area: "Oakland-Fremont, CA HMFA"
+    hud_area_code: unknown
+    cost_per_sqft:
+      low: 450
+      high: 550
+      basis: all_in
+      scope: county
+      source_name: Alameda County ADU Resource Center, "Construct" page
+      source_url: https://adu.acgov.org/construct
+      checked_on: "2026-12-17"
+      note: "County-level guide, not Oakland-specific."
+    design_pct: not_needed
+    city_fees_pct: not_needed
+    fees:
+      - name: Impact fees (state law)
+        amount_or_rule: use_default
+        ref: state_impact_fee_rule
+      - name: Oakland impact fees
+        amount_or_rule: "unknown (Oakland says its impact fees have been charged per square foot since 2025-09-13; whether they apply to ADUs under 750 sq ft was not confirmed; page blocked our fetcher)"
+        applies_if: unknown
+        source_url: https://www.oaklandca.gov/Planning-Building/Building-Construction-Permits-Inspections/Impact-Fees
+        checked_on: "2026-12-17"
+      - name: School district fee (OUSD)
+        amount_or_rule: unknown
+        applies_if: "unknown (a search result says ADUs under 500 sq ft are not subject to OUSD school impact fees; unverified)"
+        source_url: unknown
+        checked_on: "2026-12-17"
+      - name: Utility connection fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+    school_fee_per_sqft: unknown
+    permit_steps: unknown
+    pre_approved_plans_url: https://www.oaklandca.gov/My-Household/Building-and-Remodeling/Homeowner-Projects-Permits/Accessory-Dwelling-Units-ADUs/Apply-for-ADUs-with-Pre-Approved-Plans
+    adu_page_url: https://www.oaklandca.gov/ADUs
+    adu_page_status: "URLs seen in search results; automated fetch blocked (HTTP 403), not read"
+    notes: "HUD area covers Alameda and Contra Costa counties."
+
+  - city: Fremont
+    slug: fremont
+    county: Alameda
+    hud_area: "Oakland-Fremont, CA HMFA"
+    hud_area_code: unknown
+    cost_per_sqft:
+      low: 450
+      high: 550
+      basis: all_in
+      scope: county
+      source_name: Alameda County ADU Resource Center, "Construct" page
+      source_url: https://adu.acgov.org/construct
+      checked_on: "2026-12-17"
+      note: "County-level guide, not Fremont-specific."
+    design_pct: not_needed
+    city_fees_pct: not_needed
+    fees:
+      - name: Impact fees (state law)
+        amount_or_rule: use_default
+        ref: state_impact_fee_rule
+      - name: Fremont city fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/accessory-dwelling-units-adus
+        checked_on: "2026-12-17"
+      - name: School district fee
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+      - name: Utility connection fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+    school_fee_per_sqft: unknown
+    permit_steps: unknown
+    pre_approved_plans_url: https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/accessory-dwelling-units-adus/preapproved-accessory-dwelling-units-adus
+    adu_page_url: https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/accessory-dwelling-units-adus
+    adu_page_status: "URLs seen in search results; automated fetch blocked (HTTP 403), not read"
+    notes: "HUD area covers Alameda and Contra Costa counties."
+
+  - city: Sunnyvale
+    slug: sunnyvale
+    county: Santa Clara
+    hud_area: "San Jose-Sunnyvale-Santa Clara, CA HMFA"
+    hud_area_code: unknown
+    cost_per_sqft:
+      low: 450
+      high: 550
+      basis: all_in
+      scope: regional_reference
+      source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; Sunnyvale publishes its own ADU calculator that we could not read)
+      source_url: https://adu.acgov.org/construct
+      checked_on: "2026-12-17"
+      note: "Not specific to Sunnyvale. Sunnyvale's own pages blocked our automated reader (HTTP 403)."
+    design_pct: not_needed
+    city_fees_pct: not_needed
+    fees:
+      - name: Impact fees (state law)
+        amount_or_rule: use_default
+        ref: state_impact_fee_rule
+      - name: Sunnyvale city fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: https://www.sunnyvale.ca.gov/business-and-development/planning-and-building/permit-center/accessory-dwelling-units
+        checked_on: "2026-12-17"
+      - name: School district fee
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+      - name: Utility connection fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+    school_fee_per_sqft: unknown
+    permit_steps: unknown
+    pre_approved_plans_url: unknown
+    adu_page_url: https://www.sunnyvale.ca.gov/business-and-development/planning-and-building/permit-center/accessory-dwelling-units
+    adu_page_status: "URL seen in search results; automated fetch blocked (HTTP 403), not read"
+    notes: "HUD lists this area as requiring Small Area FMRs (ZIP-level rents), so rents in a given ZIP can differ from the area figure."
+
+  - city: San Francisco
+    slug: san-francisco
+    county: San Francisco
+    hud_area: "San Francisco, CA HMFA"
+    hud_area_code: unknown
+    cost_per_sqft:
+      low: 425
+      high: 500
+      basis: construction
+      scope: regional_reference
+      source_name: Alameda County ADU Resource Center, "Construct" page, construction-only figure (SF Planning gives no per-square-foot number)
+      source_url: https://adu.acgov.org/construct
+      checked_on: "2026-12-17"
+      note: "Not specific to San Francisco. SF says a new unit 'typically costs at least $125,000 in material and labor'."
+    design_pct:
+      low: 0.10
+      high: 0.10
+      source_name: "SF.gov: 'Architects and engineers typically account for 10% of construction costs'"
+      source_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
+      checked_on: "2026-12-17"
+    city_fees_pct:
+      low: 0.06
+      high: 0.09
+      source_name: "SF.gov: 'City fees range from 6-9% of construction costs'"
+      source_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
+      checked_on: "2026-12-17"
+    fees:
+      - name: Impact fees (state law)
+        amount_or_rule: use_default
+        ref: state_impact_fee_rule
+      - name: SF city fees (included in the estimate above)
+        amount_or_rule: "6% to 9% of construction cost (included in the estimate)"
+        applies_if: all ADUs
+        source_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
+        checked_on: "2026-12-17"
+      - name: School district fee (SFUSD)
+        amount_or_rule: "unknown (SF.gov says to calculate SFUSD fees on the permit application)"
+        applies_if: unknown
+        source_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
+        checked_on: "2026-12-17"
+      - name: Utility connection fees
+        amount_or_rule: unknown
+        applies_if: unknown
+        source_url: unknown
+        checked_on: "2026-12-17"
+    school_fee_per_sqft: unknown
+    permit_steps: unknown
+    pre_approved_plans_url: unknown
+    adu_page_url: https://www.sf.gov/get-a-building-permit-for-an-accessory-dwelling-unit-adu
+    adu_page_status: "fetched OK 2026-12-17"
+    notes: "HUD area covers Marin, San Francisco and San Mateo counties. SF.gov: 'It typically costs at least $125,000 in material and labor to add a new unit on your property.'"

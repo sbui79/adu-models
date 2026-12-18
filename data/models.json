@@ -1,0 +1,98 @@
+[
+ {
+  "id": "m1",
+  "key": "modern-studio",
+  "name": "Modern Studio",
+  "sqft": 480,
+  "url": "models/modern-studio-480-sq-ft-adu.html",
+  "checklist": "modern-studio-480-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m2",
+  "key": "cottage",
+  "name": "Cottage",
+  "sqft": 600,
+  "url": "models/cottage-600-sq-ft-adu.html",
+  "checklist": "cottage-600-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m3",
+  "key": "l-shaped",
+  "name": "L-Shaped",
+  "sqft": 560,
+  "url": "models/l-shaped-560-sq-ft-adu.html",
+  "checklist": "l-shaped-560-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m4",
+  "key": "farmhouse",
+  "name": "Farmhouse",
+  "sqft": 650,
+  "url": "models/farmhouse-650-sq-ft-adu.html",
+  "checklist": "farmhouse-650-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m5",
+  "key": "contemporary",
+  "name": "Contemporary",
+  "sqft": 620,
+  "url": "models/contemporary-620-sq-ft-adu.html",
+  "checklist": "contemporary-620-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m6",
+  "key": "coastal",
+  "name": "Coastal",
+  "sqft": 540,
+  "url": "models/coastal-540-sq-ft-adu.html",
+  "checklist": "coastal-540-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m7",
+  "key": "craftsman",
+  "name": "Craftsman",
+  "sqft": 520,
+  "url": "models/craftsman-520-sq-ft-adu.html",
+  "checklist": "craftsman-520-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m8",
+  "key": "a-frame",
+  "name": "A-Frame",
+  "sqft": 480,
+  "url": "models/a-frame-480-sq-ft-adu.html",
+  "checklist": "a-frame-480-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m9",
+  "key": "duplex-style",
+  "name": "Duplex-Style",
+  "sqft": 600,
+  "url": "models/duplex-style-600-sq-ft-adu.html",
+  "checklist": "duplex-style-600-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m10",
+  "key": "barn-style",
+  "name": "Barn-Style",
+  "sqft": 560,
+  "url": "models/barn-style-560-sq-ft-adu.html",
+  "checklist": "barn-style-560-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m11",
+  "key": "mid-century-modern",
+  "name": "Mid-Century Modern",
+  "sqft": 540,
+  "url": "models/mid-century-modern-540-sq-ft-adu.html",
+  "checklist": "mid-century-modern-540-sq-ft-adu-furnishing-checklist.pdf"
+ },
+ {
+  "id": "m12",
+  "key": "tiny-house",
+  "name": "Tiny House",
+  "sqft": 420,
+  "url": "models/tiny-house-420-sq-ft-adu.html",
+  "checklist": "tiny-house-420-sq-ft-adu-furnishing-checklist.pdf"
+ }
+]

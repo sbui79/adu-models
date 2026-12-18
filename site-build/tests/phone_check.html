@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>running</title>
+<!-- Phone check for the calculator. Serve the repo root (python3 -m http.server 8765) and open
+     /site-build/tests/phone_check.html?page=calculator/&city=oakland ; results are written into #out and the title becomes DONE.
+     Headless: chrome --headless --virtual-time-budget=10000 --dump-dom <url> -->
+<pre id="out">pending</pre>
+<iframe id="f" style="width:375px;height:800px;border:0"></iframe>
+<script>
+const P=new URLSearchParams(location.search), page=P.get('page')||'calculator/', R={page, checks:[]};
+const ok=(n,v,d)=>R.checks.push({n,pass:!!v,detail:d===undefined?'':d});
+const f=document.getElementById('f');
+f.onload=()=>{ try{
+  const w=f.contentWindow, d=f.contentDocument, de=d.documentElement; w.print=()=>{ };
+  const sw=()=>Math.max(de.scrollWidth,d.body.scrollWidth);
+  ok('no sideways scroll before result (375px)', sw()<=375, sw());
+  let taps=0; const tap=el=>{taps++; el.click();};
+  const hasCity=!!d.getElementById('city-group');
+  if(hasCity) tap(d.querySelector('#city-group [data-v="'+(P.get('city')||'oakland')+'"]'));
+  const sel=d.getElementById('model'); sel.value='cottage'; taps++; sel.dispatchEvent(new w.Event('change'));
+  const res=d.getElementById('result').textContent;
+  ok('number shown within 3 taps', taps<=3 && /\$\d{3},\d{3} to \$\d{3},\d{3}/.test(res), 'taps='+taps+' :: '+res.slice(0,160));
+  ok('no gate: no form fields asking for contact details', !d.querySelector('input[type=email],input[type=tel],input[name*=name i]'));
+  ok('disclaimer on result', /Planning estimate, not a quote/.test(d.getElementById('result').textContent));
+  ok('sources with links and checked dates', d.querySelectorAll('#result ul.src a').length>=3 && /checked 2026-12-17/.test(res));
+  ok('no sideways scroll after result (375px)', sw()<=375, sw());
+  const small=[]; d.querySelectorAll('main button, main a.btn, main select, main input, main .cities a, .bar a, .bar .brand').forEach(e=>{const r=e.getBoundingClientRect(); if(r.width===0&&r.height===0) return; if(r.height<43.5||r.width<43.5) small.push((e.id||e.textContent.trim().slice(0,30))+' '+Math.round(r.width)+'x'+Math.round(r.height));});
+  ok('tap targets at least 44px', small.length===0, small.join(' | '));
+  d.getElementById('btn-print').click(); d.getElementById('btn-kit').click(); d.getElementById('btn-builder').click();
+  d.getElementById('cta-model').addEventListener('click',e=>e.preventDefault()); d.getElementById('cta-model').click();
+  const names=w.__aduEvents.map(e=>e.name);
+  ok('events: calc_start, calc_complete, calc_print, cta_kit_click, cta_model_click', ['calc_start','calc_complete','calc_print','cta_kit_click','cta_model_click'].every(n=>names.includes(n)), names.join(','));
+  const kit=d.getElementById('btn-kit').textContent; ok('kit button wording', kit==="Planning Kit, not available yet. Click if you'd want it", kit);
+  ok('events carry no personal data', w.__aduEvents.every(e=>Object.keys(e.props).every(k=>['city','model','sqft','finish','source'].includes(k))));
+  ok('no external scripts except Pinterest tag', [...d.querySelectorAll('script[src]')].every(s=>!/^https?:/.test(s.getAttribute('src'))||/^https:\/\/s\.pinimg\.com\//.test(s.getAttribute('src'))), [...d.querySelectorAll('script[src]')].map(s=>s.src).join(','));
+  ok('canonical + JSON-LD WebApplication', !!d.querySelector('link[rel=canonical]') && /WebApplication/.test(d.querySelector('script[type="application/ld+json"]').textContent));
+  ok('pinterest tag + verification metas kept', /pintrk\('load'/.test(d.head.innerHTML) && !!d.querySelector('meta[name="p:domain_verify"]') && /impact-site-verification/.test(d.head.innerHTML));
+}catch(e){ ok('script ran',false,String(e&&e.stack||e)); }
+ R.pass=R.checks.every(c=>c.pass); document.getElementById('out').textContent=JSON.stringify(R,null,1); document.title='DONE';
+};
+f.src='/'+page;
+</script>

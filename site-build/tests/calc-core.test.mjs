@@ -1,0 +1,74 @@
+// Run: node --test site-build/tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
+const core=require(path.join(ROOT,'calculator/calc-core.js'));
+const data=JSON.parse(fs.readFileSync(path.join(ROOT,'data/cities.json'),'utf8'));
+const city=s=>data.cities.find(c=>c.slug===s);
+
+/* Hand-worked examples (arithmetic written out so a person can check each line).
+   all_in cities: cost = sqft x $450 .. sqft x $550.   Rent: HUD FY2026 0BR x 12 .. 1BR x 12.
+   Payback best = cost low / annual rent high; worst = cost high / annual rent low (0% expenses).
+   San Francisco: cost = sqft x $425 x (1 + 10% + 6%) .. sqft x $500 x (1 + 10% + 9%) = x1.16 .. x1.19                 */
+const H={
+  'san-jose':{rent:[2621,2982],ex:[
+    [420,189000,231000,'420x450=189,000; 420x550=231,000',5.3,7.3],   // 189000/35784=5.28 ; 231000/31452=7.34
+    [560,252000,308000,'560x450; 560x550',7.0,9.8],                    // 252000/35784=7.04 ; 308000/31452=9.79
+    [650,292500,357500,'650x450; 650x550',8.2,11.4]]},                 // 292500/35784=8.17 ; 357500/31452=11.37
+  'sunnyvale':{rent:[2621,2982],ex:[
+    [420,189000,231000,'',5.3,7.3],[560,252000,308000,'',7.0,9.8],[650,292500,357500,'',8.2,11.4]]},
+  'oakland':{rent:[2142,2385],ex:[
+    [420,189000,231000,'',6.6,9.0],   // 189000/28620=6.60 ; 231000/25704=8.99
+    [560,252000,308000,'',8.8,12.0],  // 252000/28620=8.81 ; 308000/25704=11.98
+    [650,292500,357500,'',10.2,13.9]]}, // 292500/28620=10.22 ; 357500/25704=13.91
+  'fremont':{rent:[2142,2385],ex:[
+    [420,189000,231000,'',6.6,9.0],[560,252000,308000,'',8.8,12.0],[650,292500,357500,'',10.2,13.9]]},
+  'san-francisco':{rent:[2485,2977],ex:[
+    [420,207060,249900,'420x425=178,500 x1.16=207,060; 420x500=210,000 x1.19=249,900',5.8,8.4],   // 207060/35724=5.80 ; 249900/29820=8.38
+    [560,276080,333200,'238,000x1.16; 280,000x1.19',7.7,11.2],                                    // 276080/35724=7.73 ; 333200/29820=11.17
+    [650,320450,386750,'276,250x1.16; 325,000x1.19',9.0,13.0]]}                                   // 320450/35724=8.97 ; 386750/29820=12.97
+};
+for (const [slug,h] of Object.entries(H)) {
+  for (const [sqft,lo,hi,why,pb,pw] of h.ex) {
+    test(`${slug} ${sqft} sq ft matches hand calculation`, () => {
+      const r=core.estimate(city(slug),sqft,'any',0);
+      assert.equal(r.cost.low,lo,why); assert.equal(r.cost.high,hi,why);
+      assert.equal(r.rent.monthlyLow,h.rent[0]); assert.equal(r.rent.monthlyHigh,h.rent[1]);
+      assert.equal(r.rent.annualLow,h.rent[0]*12); assert.equal(r.rent.annualHigh,h.rent[1]*12);
+      assert.equal(r.payback.yearsBestRounded,pb); assert.equal(r.payback.yearsWorstRounded,pw);
+    });
+  }
+}
+test('finish thirds split the sourced range (San Jose 600 sq ft)', () => {
+  const c=city('san-jose');
+  // rate 450..550 split in thirds: 450-483.33, 483.33-516.67, 516.67-550
+  let r=core.estimate(c,600,'basic'); assert.deepEqual([r.cost.low,r.cost.high],[270000,290000]);
+  r=core.estimate(c,600,'standard'); assert.deepEqual([r.cost.low,r.cost.high],[290000,310000]);
+  r=core.estimate(c,600,'higher'); assert.deepEqual([r.cost.low,r.cost.high],[310000,330000]);
+});
+test('expense allowance reduces rent before payback (San Jose 560, 20%)', () => {
+  const r=core.estimate(city('san-jose'),560,'any',20);
+  // 252000/(35784x0.8)=8.80 ; 308000/(31452x0.8)=12.24
+  assert.equal(r.payback.yearsBestRounded,8.8); assert.equal(r.payback.yearsWorstRounded,12.2);
+});
+test('unknown cost never becomes a number', () => {
+  const r=core.estimate({cost_per_sqft:'unknown',rent:{low:1,high:2}},500,'any');
+  assert.equal(r.cost,null);
+});
+test('bad input is rejected', () => {
+  assert.throws(()=>core.estimate(city('oakland'),50,'any'));
+  assert.throws(()=>core.estimate(city('oakland'),500,'gold'));
+});
+test('range always has low <= high and rent range is conservative-labelled', () => {
+  for (const c of data.cities) for (const s of [420,480,540,560,600,620,650]) for (const f of ['any','basic','standard','higher']) {
+    const r=core.estimate(c,s,f); assert.ok(r.cost.low<=r.cost.high);
+  }
+  for (const c of data.cities) assert.match(c.rent.conservative_note,/conservative/);
+});
+test('display helpers', () => {
+  assert.equal(core.usd(231000),'$231,000'); assert.equal(core.roundK(249900),250000); assert.equal(core.roundK(207060),207000);
+});
