@@ -4,8 +4,8 @@ export function buildExtras(c){
   const {O,SITE,BASE,esc,usd,PTAG,pages,urlOf,slug,dimsOf,TODAY,ITEMS,fill}=c;
   const urls=[]; const CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const w=(rel,html)=>{const f=path.join(SITE,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);urls.push(BASE+rel);};
-  const NAV=p=>`<header class="bar"><a class="brand" href="${p}">ADU Models</a><nav aria-label="Site"><a href="${p}#browse">12 models</a><a href="${p}compare.html">Compare</a><a href="${p}quiz.html">Quiz</a><a href="${p}guides/">Shopping guides</a><a href="${p}ideas/">Layout ideas</a></nav></header>`;
-  const FOOT=p=>`<footer><p>ADU Models · concept images and plans for design inspiration · <a href="${p}about.html">About</a> · <a href="${p}contact.html">Contact</a> · <a href="${p}privacy.html">Privacy</a></p></footer>`;
+  const NAV=p=>`<header class="bar"><a class="brand" href="${p}">ADU Models</a><nav aria-label="Site"><a href="${p}#browse">12 models</a><a href="${p}compare.html">Compare</a><a href="${p}calculator/">Cost calculator</a><a href="${p}quiz.html">Quiz</a><a href="${p}guides/">Shopping guides</a><a href="${p}ideas/">Layout ideas</a></nav></header>`;
+  const FOOT=p=>`<footer><p>ADU Models · concept images and plans for design inspiration · <a href="${p}about.html">About</a> · <a href="${p}contact.html">Contact</a> · <a href="${p}privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>`;
   const shell=({title,desc,rel,depth,body,ld,og})=>{const p='../'.repeat(depth);const canon=BASE+rel;
     return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="p:domain_verify" content="556be4e3145e0a1281252e42b33db627"/><meta name='impact-site-verification' value='a941e5ab-d446-4764-b1ca-0a5f19848af3'>

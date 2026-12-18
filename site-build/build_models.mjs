@@ -109,7 +109,7 @@ ${PTAG}</head><body>
 </section>
 <section id="rooms"><h2>Room pictures</h2><div class="gal">${gallery}</div><p class="mut small">AI-generated concept images, not photos of a built home.</p></section>
 <section id="plan"><h2>Floor plan and room sizes</h2>
-  <div class="planrow"><figure class="planfig"><img src="../${img('plan')}" width="${pw}" height="${ph}" loading="lazy" alt="Floor plan of the ${esc(m.n)} model, ${esc(m.dim)}, AI-generated concept image"><figcaption>Concept floor plan</figcaption></figure>
+  <div class="planrow">
   <div class="tbl"><table><thead><tr><th>Room</th><th>Size</th><th class="num">Sq ft</th></tr></thead><tbody>${rooms}</tbody></table></div></div>
   <h3>Dimensioned concept plan</h3><div class="bp">${bp}</div>
   <p class="mut small">Concept plan for design inspiration and furniture planning, not for construction. Permit drawings need a licensed professional.</p>
@@ -124,7 +124,7 @@ ${PTAG}</head><body>
 <section id="faq"><h2>Questions</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section id="more"><h2>More backyard ADU models</h2><div class="mcs">${others}</div></section>
 </main>
-<footer><p>ADU Models · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p>ADU Models · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>
 ${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
   fs.writeFileSync(path.join(SITE,urlOf(m)),html);
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});
