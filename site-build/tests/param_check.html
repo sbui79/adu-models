@@ -1,0 +1,10 @@
+<!doctype html><title>running</title><!-- URL-parameter abuse check for the calculator: open with ?base=/calculator/ (or /adu-models/calculator/) --><pre id="out"></pre><iframe id="f" style="width:375px;height:800px"></iframe>
+<script>
+const base=new URLSearchParams(location.search).get('base')||'/calculator/';
+const cases=['?city=constructor&model=cottage','?city=oakland&model=constructor','?city=oakland&model=cottage&finish=constructor','?city=__proto__&model=__proto__','?city=oakland&model=custom&sqft=99999','?city=oakland&model=custom&sqft=%3Cimg%20src=x%20onerror=alert(1)%3E','?model=%3Cscript%3Ealert(1)%3C/script%3E&city=%22%3E','?city=oakland&model=cottage&utm_source=pinterest&utm_campaign=x'];
+const out=[]; let i=0; const f=document.getElementById('f');
+f.onload=()=>{ if(i>=cases.length) return; const w=f.contentWindow,d=f.contentDocument; const c=cases[i];
+  setTimeout(()=>{ out.push({c, err:(w.__err||[]), url:w.location.search, result:d.getElementById('result').textContent.slice(0,90), html_injected:!!d.querySelector('#result img,#result script')}); i++; if(i<cases.length) f.src=base+cases[i]; else {document.getElementById('out').textContent=JSON.stringify(out,null,1);document.title='DONE';}},100); };
+f.src=base+cases[0];
+window.addEventListener('error',()=>{});
+</script>

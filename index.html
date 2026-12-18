@@ -286,7 +286,7 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     <p class="hotnote" id="hotnote">Tap or hover a <b>+</b> on a room picture to see matching products for that piece.</p>
     <div class="gallery">
       <figure class="ext" id="fig-ext"><button class="picbtn" type="button" id="pic-ext" data-pic="ext"><img id="m-ext" alt=""></button><figcaption>Exterior · see items</figcaption><button class="zoombtn" type="button" id="zoom-ext">Zoom</button></figure>
-      <figure class="plan" id="fig-plan"><button class="picbtn" type="button" id="pic-plan" data-pic="plan"><img id="m-plan" alt=""></button><figcaption>Floor plan · all rooms</figcaption><button class="zoombtn" type="button" id="zoom-plan">Zoom</button></figure>
+      <figure class="plan" id="fig-plan"><button class="picbtn" type="button" id="pic-plan" data-pic="plan"><img id="m-plan" alt=""></button><figcaption>AI illustration of the plan. Its labels are not exact; the room table and dimensioned plan are.</figcaption><button class="zoombtn" type="button" id="zoom-plan">Zoom</button></figure>
       <div class="rooms" id="m-rooms"></div>
     </div>
     <div class="about">
@@ -1466,7 +1466,7 @@ $('ask-go').addEventListener('click',async()=>{
 const PRODUCTS={};
 const HOT={
   m1:{living:[['tv',7,30],['sofa',22,77],['lart',34,44],['fridge',49,61],['range',62,74],['stools',74,83]],bedroom:[['bed',50,68],['lamps',25,52],['nightstands',64,76],['bart',39,26]],bath:[['vanity',24,76],['vmirror',16,31]]},
-  m2:{living:[['tv',6,47],['shelf',58,49],['coffee',47,82],['sofa',77,68]],bedroom:[['bed',49,64],['lamps',20,50],['nightstands',73,66]],bath:[['vanity',49,79],['vmirror',59,29]]},
+  m2:{kitchen:[['fridge',9,55],['stools',52,82]],living:[['tv',6,47],['shelf',58,49],['coffee',47,82],['sofa',77,68]],bedroom:[['bed',49,64],['lamps',20,50],['nightstands',73,66]],bath:[['vanity',49,79],['vmirror',59,29]]},
   m3:{living:[['sofa',19,82],['micro',68,46],['range',68,63],['fridge',75,48],['tv',82,32],['stools',53,85]],bedroom:[['bed',47,68],['lamps',20,51],['nightstands',16,75]],bath:[['vanity',73,82],['sconce',73,10],['vmirror',94,29]]},
   m4:{living:[['tv',8,63],['sofa',31,93],['range',56,85]],bedroom:[['bed',50,73],['lamps',13,63],['bart',53,36]],bath:[['vanity',71,88],['vmirror',65,35]]},
   m5:{living:[['tv',10,37],['sofa',18,75],['hood',97,34],['rug',50,82]],bedroom:[['bed',43,74],['lamps',35,50],['bart',59,38],['nightstands',87,72]],bath:[['vanity',78,82],['vmirror',82,26]]},
