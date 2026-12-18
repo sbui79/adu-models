@@ -109,7 +109,7 @@ ${c?staticTable(c):''}
 </main>
 ${footer()}
 <script type="application/json" id="adu-data">${embed(c&&c.slug)}</script>
-<script src="calc-core.js"></script><script src="analytics.js"></script><script src="calc.js"></script>
+<script src="calc-core.js"></script><script src="analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="calc.js"></script>
 </body></html>
 `;
 }

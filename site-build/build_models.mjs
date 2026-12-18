@@ -103,7 +103,7 @@ ${PTAG}</head><body>
     <p class="chips"><span>${m.sqft} sq ft</span><span>${esc(m.dim)}</span><span>1 bed</span><span>1 bath</span><span>${esc(L.n)} look</span></p>
     <p class="lead">${esc(m.d)}</p>
     <p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Wayfair, Target and Home Depot buttons are plain search links.</p>
-    <p class="cta"><a class="btn" href="../index.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">What would it cost to build?</a></p>
+    <p class="cta"><a class="btn" href="../index.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">What would it cost to build?</a></p>
     <p class="mut small">Estimated to furnish: about ${usd(lo)}–${usd(hi)} for the standard list below (the same list is used for every model; a smaller home may need fewer pieces).</p>
   </div>
 </section>
@@ -125,7 +125,7 @@ ${PTAG}</head><body>
 <section id="more"><h2>More backyard ADU models</h2><div class="mcs">${others}</div></section>
 </main>
 <footer><p>ADU Models · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p></footer>
-${hotJs}</body></html>`;
+${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
   fs.writeFileSync(path.join(SITE,urlOf(m)),html);
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});
 }

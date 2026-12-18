@@ -1,4 +1,4 @@
-/* ADU cost calculator UI. Needs calc-core.js and analytics.js. All math runs in the browser; no network calls. */
+/* ADU cost calculator UI. Needs calc-core.js and analytics.js. All math runs in the browser; the only network call is GoatCounter via analytics.js. */
 (function () {
   'use strict';
   var D = JSON.parse(document.getElementById('adu-data').textContent);

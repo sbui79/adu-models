@@ -28,7 +28,7 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     <p class="chips"><span>480 sq ft</span><span>20' × 24'</span><span>1 bed</span><span>1 bath</span><span>Modern look</span></p>
     <p class="lead">One of the smaller models. A single-slope roof and tall front glazing make 480 square feet feel open, with the bedroom and bath tucked along the back wall and one room for cooking, eating and sitting.</p>
     <p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Wayfair, Target and Home Depot buttons are plain search links.</p>
-    <p class="cta"><a class="btn" href="../index.html#m1">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" href="../calculator/?model=modern-studio">What would it cost to build?</a></p>
+    <p class="cta"><a class="btn" href="../index.html#m1">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=modern-studio">What would it cost to build?</a></p>
     <p class="mut small">Estimated to furnish: about $8,940–$22,070 for the standard list below (the same list is used for every model; a smaller home may need fewer pieces).</p>
   </div>
 </section>
@@ -60,4 +60,4 @@ const later=()=>{clearTimeout(tm);tm=setTimeout(()=>hide(false),260)};
 document.querySelectorAll('.hot').forEach(b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onmouseleave=later;b.onblur=later;b.onclick=ev=>{ev.stopPropagation();(open===b&&pin)?hide(true):show(b,true)}});
 card.onmouseenter=()=>clearTimeout(tm);card.onmouseleave=later;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide(true)});document.addEventListener('click',ev=>{if(!card.hidden&&!card.contains(ev.target)&&!ev.target.closest('.hot'))hide(true)});addEventListener('scroll',()=>hide(true),{passive:true});
-</script></body></html>
+</script><script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
