@@ -1465,8 +1465,8 @@ $('ask-go').addEventListener('click',async()=>{
 // Only amazon.com / amzn.to links are shown; the picture appears only where the host page allows outside images.
 const PRODUCTS={};
 const HOT={
-  m1:{living:[['tv',7,30],['sofa',22,77],['lart',34,44],['fridge',49,61],['range',62,74],['stools',74,83]],bedroom:[['bed',50,68],['lamps',25,52],['nightstands',64,76],['bart',39,26]],bath:[['vanity',24,76],['vmirror',16,31]]},
-  m2:{kitchen:[['fridge',9,55],['stools',52,82]],living:[['tv',6,47],['shelf',58,49],['coffee',47,82],['sofa',77,68]],bedroom:[['bed',49,64],['lamps',20,50],['nightstands',73,66]],bath:[['vanity',49,79],['vmirror',59,29]]},
+  m1:{living:[['tv',7,30],['sofa',22,77],['lart',34,44],['fridge',49,61],['range',62,74],['stools',74,83]],bedroom:[['bed',50,68],['lamps',25,52],['nightstands',64,76],['bart',39,26]],bath:[['vanity',33,72],['vmirror',27,28]]},
+  m2:{kitchen:[['fridge',11,59],['stools',51,67],['range',68,52]],living:[['tv',19,33],['shelf',40,45],['coffee',53,74],['sofa',78,74]],bedroom:[['bed',49,64],['lamps',20,50],['nightstands',73,66]],bath:[['vanity',49,68],['vmirror',41,26]]},
   m3:{living:[['sofa',19,82],['micro',68,46],['range',68,63],['fridge',75,48],['tv',82,32],['stools',53,85]],bedroom:[['bed',47,68],['lamps',20,51],['nightstands',16,75]],bath:[['vanity',73,82],['sconce',73,10],['vmirror',94,29]]},
   m4:{living:[['tv',88,40],['console',86,72],['sofa',20,72],['coffee',52,70],['pendants',55,28],['fridge',69,52],['range',56,47]],bedroom:[['bed',49,66],['lamps',20,48],['bart',62,31],['nightstands',88,62]],bath:[['vanity',25,80],['vmirror',19,28],['sconce',18,6]]},
   m5:{living:[['tv',10,37],['sofa',18,75],['hood',97,34],['rug',50,82]],bedroom:[['bed',43,74],['lamps',35,50],['bart',59,38],['nightstands',87,72]],bath:[['vanity',78,82],['vmirror',82,26]]},
@@ -1476,7 +1476,7 @@ const HOT={
   m9:{living:[['tv',14,62],['sofa',44,56],['coffee',46,69]],bedroom:[['bed',52,74],['bart',50,34],['lamps',22,50],['nightstands',84,64]]},
   m10:{living:[['tv',23,41],['sofa',23,74],['coffee',50,65],['pendants',61,32],['range',57,55]],bedroom:[['bed',49,68],['bart',65,27],['lamps',43,43],['nightstands',90,64]]},
   m11:{living:[['sofa',29,64],['coffee',47,76],['lart',38,40],['plant',58,52]],bedroom:[['bed',52,72],['bart',51,32],['lamps',27,47],['nightstands',78,60]]},
-  m12:{living:[['range',65,65]],bedroom:[['bed',55,57],['bart',40,21],['lamps',72,35],['nightstands',9,64]]}
+  m12:{living:[['sofa',28,70],['range',87,62]],bedroom:[['bed',55,57],['bart',40,21],['lamps',72,35],['nightstands',9,64]]}
 };
 const itemFor=k=>currentItems().find(i=>i.k===k);
 const hcard=el('div','hotcard'); hcard.id='hotcard'; hcard.hidden=true; hcard.setAttribute('role','dialog'); hcard.setAttribute('aria-label','Product suggestion'); document.body.appendChild(hcard);
