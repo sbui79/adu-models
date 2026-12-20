@@ -1,0 +1,104 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Stager Studio · Room concepts</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1480px;padding:3vw;background:#f6f5ef;color:#203e36;font:15px/1.5 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:normal clamp(32px,4vw,56px) Georgia;margin:0}header{margin-bottom:24px}main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px}aside,article{border:1px solid #dedfd6;background:#fffefa;border-radius:18px;padding:18px;min-width:0}article{align-self:start}button,select,textarea,.upload{font:inherit;color:inherit;background:#fffefa;border:1px solid #cdd4ca;border-radius:9px;padding:10px 14px;cursor:pointer}select,textarea{width:100%;margin:6px 0 14px}textarea{resize:vertical;cursor:text}button:hover,.upload:hover{border-color:#296857}button:disabled{opacity:.45;cursor:default}.primary,.upload{background:#205549;color:white;border-color:#205549}small,p,summary{font-size:13px;color:#576965}canvas{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:10px;touch-action:none;cursor:grab;margin:14px auto;background:#eeeae2}label,b{font-weight:600}.row button{font-size:13px;padding:8px 11px}.wide{width:100%}input[type=range]{accent-color:#205549;max-width:100%}#tips button{font-size:12px;padding:6px 9px;margin:3px 2px;background:#f3f4ec}#status{border-left:3px solid #b68a56;padding-left:10px}summary{cursor:pointer}#file{position:absolute;opacity:0;width:1px;height:1px}.upload:focus-within{outline:3px solid orange}@media(max-width:850px){main{grid-template-columns:1fr}header{margin:10px 0}article,aside{padding:12px}canvas{max-height:52vh}}
+</style>
+<header><h1>Stager Studio</h1><div class=row><label class=upload>Choose room photo<input id=file type=file accept="image/jpeg,image/png,image/webp"></label><button id=save>Save PNG</button></div></header>
+<main><article><div class=row><b id=scene>Sample room</b><div><button id=clear hidden>Remove photo</button> <button id=compare>Show before</button> <button id=undo>Undo</button></div></div>
+<canvas id=view width=1400 height=910 aria-label="Staging concept. Drag furniture to reposition it."></canvas>
+<div class=row><label>Piece <select id=piece style="width:auto;margin:0"></select></label><label>Size <input type=range min=35 max=180 id=size></label><button id=remove>Remove piece</button></div>
+<p>Drag a piece to move it. For the best fit, use a straight-on photo of an empty room. Your photo stays in this browser tab.</p></article>
+<aside><label>Room<select id=room><option>Living room</option><option>Bedroom</option><option>Office</option><option>Dining room</option></select></label>
+<label>Palette<select id=style><option>Warm neutral</option><option>Sage & oak</option><option>Coastal blue</option><option>Dark walnut</option><option>Terracotta</option></select></label>
+<label>Describe your changes<textarea id=brief rows=3 placeholder="Try a blue sofa, move the plant left and remove the rug."></textarea></label>
+<button id=apply class="primary wide">Update staging</button>
+<p id=status role=status>Start with the sample or choose a photo. A furniture layout appears automatically.</p>
+<div id=tips><button>Warmer</button><button>Less clutter</button><button>Add a plant</button><button>Blue sofa</button><button>Bigger rug</button><button>Move lamp right</button></div>
+<p><button id=layout>Try another layout</button> <button id=reset>Reset</button></p>
+<details><summary>What can I ask for?</summary><p>Use short requests separated by commas. Add, remove, resize or move a sofa, chair, bed, table, desk, rug, lamp, plant or art. Try left, right, center, up, down, smaller or larger. Colors include cream, green, blue, pink, black, gray, brown, red and yellow.</p></details>
+<p>Illustrated concept using preset layouts and keyword matching. It cannot detect walls, erase existing furniture or measure your room.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('view'),c=cv.getContext('2d'),P={
+rug:[.51,.92,.68],art:[.5,.41,.22],plant:[.84,.76,.14],lamp:[.17,.75,.115],sofa:[.49,.78,.49],bed:[.5,.86,.51],desk:[.51,.74,.43],chair:[.65,.85,.19],table:[.49,.885,.27]};
+const sets=['rug art lamp plant sofa table','rug art lamp plant bed','rug art plant desk chair','rug art plant lamp table chair'];
+const colors=['#d7bea3','#81947b','#7998ae','#70584a','#bf7455'],names={blue:'#537b99',green:'#62816b',sage:'#94a38b',pink:'#ce9692',black:'#353637',white:'#f5f2e9',cream:'#eee1c7',beige:'#d7bea3',brown:'#805944',gray:'#92938f',grey:'#92938f',red:'#a44437',yellow:'#d7a349',orange:'#d18442',navy:'#304761',purple:'#826888'};
+let state={room:0,style:0,items:[],sel:'sofa',alt:false},photo=null,before=false,historyList=[],drag=null,seq=0,H=650;
+function remember(){historyList.push(structuredClone(state));if(historyList.length>40)historyList.shift();before=false}
+function add(k){let [x,y,w]=P[k];let o={k,x,y,w,s:100};if(state.alt)o.x=1-x;if(k==='table'&&state.room===3)Object.assign(o,{w:.42,y:.8});state.items.push(o);return o}
+function build(){state.items=[];sets[state.room].split(' ').forEach(add);state.sel=['sofa','bed','desk','table'][state.room]}
+function tint(hex,d){return '#'+hex.slice(1).match(/../g).map(v=>Math.max(0,Math.min(255,parseInt(v,16)+d)).toString(16).padStart(2,'0')).join('')}
+function box(x,y,w,h,col,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()}
+function oval(x,y,a,b,col,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function grad(col,y,h){let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,tint(col,20));g.addColorStop(1,tint(col,-25));return g}
+function render(){
+ c.setTransform(cv.width/1000,0,0,cv.width/1000,0,0);H=1000*cv.height/cv.width;
+ if(photo)c.drawImage(photo,0,0,1000,H);else{
+ box(0,0,1000,H,grad('#eae4d9',0,H));box(0,.68*H,1000,H*.32,grad('#c7a786',H*.68,H*.32));
+ for(let i=-9;i<10;i++){c.beginPath();c.moveTo(500+i*78,H*.68);c.lineTo(500+i*145,H);c.strokeStyle='#88634255';c.stroke()}
+ box(0,H*.665,1000,10,'#fffaf0');box(60,55,195,295,'#fefcf6');box(69,64,177,277,grad('#d2e0dc',60,250));
+ for(let i=0;i<16;i++)oval(84+i*10,302+Math.sin(i)*13,17,25,'#91a68765');
+ box(150,60,8,285,'white');box(63,192,189,8,'white')}
+ if(before)return;
+ const wood=state.style===3?'#604332':'#a77b55',accent=colors[state.style];
+ for(let o of state.items){
+ const {k}=o,W=o.w*o.s/100*Math.min(1000,H/.57),x=o.x*1000,y=o.y*H,col=o.color||(['sofa','chair','bed','art'].includes(k)?accent:k==='plant'?'#517253':k==='desk'||k==='table'?wood:'#e6d8bc');
+ c.save();c.translate(x,y);c.scale(W/100,W/100);
+ if(k!=='art')oval(1,0,49,4,'#34231929');
+ if(k==='rug'){for(let j=0;j<3;j++)oval(0,-10,50-j*2,12-j*.65,[col,tint(col,-32),col][j]);for(let i=-8;i<=8;i++)box(-23,-10+i,46,.16,'#73502f40')}
+ if(k==='art'){box(-50,-68,100,68,wood);box(-48,-66,96,64,'#faf5e9');box(-43,-61,86,54,'#e4d9c7');oval(17,-45,10,10,'#c18260');box(-36,-46,37,39,col,[20,20,0,0]);box(-8,-29,44,22,tint(col,-40),[21,21,0,0])}
+ if(k==='sofa'||k==='chair'){let a=k==='chair'?1.85:1;c.scale(1,a);for(let i of [-43,39])box(i,-7,4,7,wood);box(-48,-38,96,33,grad(col,-38,33),5);
+ let n=k==='chair'?1:3;for(let i=0;i<n;i++){let left=-42+i*84/n;box(left,-39,84/n-.5,24,grad(col,-39,24),3);box(left,-17,84/n-.5,7,grad(col,-17,7),2)}
+ for(let i of [-50,41])box(i,-26,9,22,grad(col,-26,22),3);
+ c.rotate(.17);box(-39,-23,15,14,'#f5ebdb',2);c.rotate(-.34);box(25,-22,13,13,tint(accent,-45),2)}
+ if(k==='table'||k==='desk'){let h=k==='desk'||state.room===3?40:24;for(let i of [-43,39])box(i,-h,4,h,tint(col,-25));box(-50,-h-3,100,6,grad(col,-h-3,6),1);box(-10,-h-6,20,3,'#ede0c7');box(-8,-h-8,18,2,'#5b6f61');if(k==='desk'){box(-17,-h-28,34,21,'#383e40',1);box(-2,-h-9,4,6,'#666')}}
+ if(k==='bed'){box(-48,-61,96,52,grad(col,-61,52),5);box(-50,-32,100,31,tint(col,-32),2);box(-50,-40,100,32,grad('#f8f0df',-40,32),4);for(let i of [-44,1])box(i,-50,43,18,grad('#f3e7d5',-50,18),4);box(-50,-24,100,15,grad(col,-24,15),2)}
+ if(k==='lamp'){oval(0,-3,26,4,wood);box(-2,-157,4,155,wood);box(-44,-184,88,49,grad(col,-184,49),5);oval(0,-137,43,5,'#faedce')}
+ if(k==='plant'){for(let i=0;i<11;i++){let a=Math.sin(i*4)*32,b=-50-i*7;c.beginPath();c.moveTo(0,-20);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=1.5;c.stroke();oval(a,b,10,21,tint(col,i%3*15-10),a/32)}box(-21,-32,42,32,grad('#caa989',-32,32),6)}
+ c.restore();o.bounds=[x-W/2,y-W*({rug:.23,art:.68,plant:1.5,lamp:1.84,chair:.75,bed:.62,desk:.7,table:.5,sofa:.41}[k]),x+W/2,y+4]
+ }}
+function selected(){return state.items.find(o=>o.k===state.sel)}
+function sync(msg){$('room').selectedIndex=state.room;$('style').selectedIndex=state.style;$('piece').replaceChildren(...state.items.map(o=>new Option(o.k,o.k)));if(!selected())state.sel=state.items.at(-1)?.k;$('piece').value=state.sel;$('size').value=selected()?.s||100;$('remove').disabled=$('size').disabled=!selected()||before;$('undo').disabled=!historyList.length;$('compare').textContent=before?'Show staging':'Show before';if(msg)$('status').textContent=msg;render()}
+function apply(text){
+ remember();let done=[],unknown=[];
+ for(let part of text.toLowerCase().split(/[,.;\n]|\b(?:and|then|but)\b/)){
+ let t=part.trim().replace(/couch/g,'sofa').replace(/carpet/g,'rug').replace(/painting|picture/g,'art').replace(/tree/g,'plant').replace(/armchair/g,'chair');if(!t)continue;
+ let room=['living room','bedroom','office','dining room'].findIndex(v=>t.includes(v));if(room>=0){state.room=room;build();done.push('room')}
+ let palette=[/warm|neutral|japandi/,/organic|sage and oak/,/coastal|beach/,/walnut|moody|dark modern/,/terracotta/].findIndex(r=>r.test(t));if(palette>=0){state.style=palette;state.items.forEach(o=>delete o.color);done.push('palette')}
+ if(/less clutter|minimal|simplify/.test(t)){state.items=state.items.filter(o=>!['art','lamp'].includes(o.k));done.push('simplified');continue}
+ let k=t.match(/\b(rug|art|plant|lamp|sofa|bed|desk|chair|table)s?\b/)?.[1];
+ if(!k&&/\b(it|selected)\b/.test(t))k=state.sel;
+ if(!k){if(room<0&&palette<0)unknown.push(part);continue}
+ let o=state.items.find(a=>a.k===k);
+ if(/\b(remove|no|without|delete|lose|hide|get rid of)\b/.test(t)){state.items=state.items.filter(a=>a.k!==k);done.push('removed '+k);continue}
+ let color=Object.keys(names).find(n=>new RegExp('\\b'+n+'\\b').test(t));
+ if(o&&!color&&!/add|include|put|place|left|right|center|middle|up|down|higher|lower|small|big|large|shrink|grow|move/.test(t)){unknown.push(part);continue}
+ if(!o)o=add(k);state.sel=k;if(color)o.color=names[color];
+ if(/left/.test(t))o.x=Math.max(.1,o.x-.17);if(/right/.test(t))o.x=Math.min(.9,o.x+.17);if(/center|middle/.test(t))o.x=.5;
+ if(/\bup\b|higher/.test(t))o.y=Math.max(.1,o.y-.08);if(/down|lower/.test(t))o.y=Math.min(.99,o.y+.08);
+ o.s=Math.min(180,Math.max(35,o.s+(/small|shrink/.test(t)?-20:/big|large|grow/.test(t)?20:0)));done.push(k)
+ }
+ state.items.sort((a,b)=>(a.k==='rug'?0:a.k==='art'?1:2)-(b.k==='rug'?0:b.k==='art'?1:2));
+ if(!done.length){state=historyList.pop();sync('Try “blue sofa” or “remove the lamp”. See supported requests below.');return}
+ sync('Updated '+done.join(', ')+'.'+(unknown.length?' Unrecognized: '+unknown.join(', '):''));$('brief').value=''
+}
+$('apply').onclick=()=>apply($('brief').value);
+$('tips').onclick=e=>{if(e.target.tagName==='BUTTON')apply(e.target.textContent)};
+$('room').onchange=e=>{remember();state.room=e.target.selectedIndex;build();sync('New room layout applied.')};
+$('style').onchange=e=>{remember();state.style=e.target.selectedIndex;state.items.forEach(o=>delete o.color);sync('Palette applied to furniture.')};
+$('layout').onclick=()=>{remember();state.alt=!state.alt;for(let o of state.items)o.x=1-o.x;sync('Layout mirrored.')};
+$('undo').onclick=()=>{state=historyList.pop();before=false;sync('Last change undone.')};
+$('reset').onclick=()=>{remember();state.alt=false;state.style=0;build();sync('Room reset.')};
+$('piece').onchange=e=>{state.sel=e.target.value;sync()};
+$('remove').onclick=()=>apply('remove '+state.sel);
+$('size').oninput=e=>{if(!e.target.dataset.busy){remember();e.target.dataset.busy='1'}selected().s=+e.target.value;sync()};
+$('size').onchange=e=>delete e.target.dataset.busy;
+$('compare').onclick=()=>{before=!before;sync()};
+function pos(e){let r=cv.getBoundingClientRect(),s=Math.min(r.width/1000,r.height/H);return [(e.clientX-r.left-r.width/2)/s+500,(e.clientY-r.top-r.height/2)/s+H/2]}
+cv.onpointerdown=e=>{if(before)return;let [x,y]=pos(e),o=state.items.slice().reverse().find(({bounds:[l,t,r,b]})=>x>=l&&x<=r&&y>=t&&y<=b);if(!o)return;remember();state.sel=o.k;drag={o,x:x-o.x*1000,y:y-o.y*H};cv.setPointerCapture(e.pointerId);sync()};
+cv.onpointermove=e=>{if(!drag)return;let [x,y]=pos(e);drag.o.x=Math.min(.98,Math.max(.02,(x-drag.x)/1000));drag.o.y=Math.min(1,Math.max(.05,(y-drag.y)/H));render()};
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=()=>drag=null;
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=++seq;
+ try{if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>25000000)throw Error();let img=await createImageBitmap(f);if(id!==seq){img.close();return}photo?.close();photo=img;let scale=Math.min(1,2400/Math.max(img.width,img.height));cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));$('scene').textContent='Your room';$('clear').hidden=false;before=false;sync('Staging applied. Drag the pieces to match your floor and walls.')}catch{$('status').textContent='Choose a valid JPG, PNG or WebP up to 25 MB.'}};
+$('clear').onclick=()=>{seq++;photo?.close();photo=null;cv.width=1400;cv.height=910;$('clear').hidden=true;$('scene').textContent='Sample room';before=false;sync('Photo removed.')};
+$('save').onclick=()=>{let a=document.createElement('a');a.download=before?'before.png':'staging-concept.png';a.href=cv.toDataURL();a.click()};
+build();sync()
+</script></html>
