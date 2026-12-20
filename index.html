@@ -440,7 +440,9 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
 @media (max-width:820px){#stager .st-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="stager" aria-labelledby="h-stager">
-  <div class="sec-head"><div style="display:grid;gap:4px"><h2 id="h-stager">Stager studio</h2><span class="muted" style="font-size:.88rem">Drop pictures of furniture, appliances and decor, pick a paint color, then let the stager arrange the room.</span></div></div>
+  <div class="sec-head"><div style="display:grid;gap:4px"><h2 id="h-stager">Stager studio</h2><span class="muted" style="font-size:.88rem">Choose a room photo and describe the changes you want, or use the furniture board below.</span></div></div>
+  <div style="margin:0 0 20px"><a class="btn" href="stager-studio.html">Stage a room photo</a> <span class="muted">Realistic furniture previews · Photos stay on your device</span></div>
+  <h3>Furniture board</h3>
   <div class="st-grid">
     <div style="display:grid;gap:10px;min-width:0">
       <div class="st-drop" id="st-drop"><strong>Drag and drop pictures here</strong>, or <button class="btn ghost" type="button" id="st-pick" style="padding:6px 12px">choose pictures</button>. You can also paste an image. <div style="font-size:.8rem;margin-top:4px">Pictures stay on your device; nothing is uploaded. Use pictures you own or have the right to use.</div><input type="file" id="st-file" accept="image/*" multiple hidden></div>
