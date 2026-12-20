@@ -92,7 +92,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide(true)});docum
 <link rel="stylesheet" href="../model.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${PTAG}</head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="../calculator/">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a></nav></header>
+<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="../calculator/">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU Models</a> › <span>${esc(m.n)} ${m.sqft} sq ft</span></nav>
 <section class="hero">
@@ -133,7 +133,7 @@ fs.writeFileSync(path.join(SITE,'models/_pages.json'),JSON.stringify(pages,null,
 const EX=(await import('./extras.mjs')).buildExtras({O,SITE,BASE,esc,usd,PTAG,pages,urlOf,slug,dimsOf,TODAY,ITEMS:O.ITEMS,fill:O.fill});
 const PDFS=Object.fromEntries(EX.pdfs.map(p=>[p.id,p.file]));
 // sitemap + robots + 404
-const urls=[BASE,...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(path.join(SITE,'ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>BASE+'ideas/'+f),...EX.urls,...(fs.existsSync(path.join(SITE,'data/calculator_urls.json'))?JSON.parse(fs.readFileSync(path.join(SITE,'data/calculator_urls.json'),'utf8')):[]),BASE+'about.html',BASE+'contact.html',BASE+'privacy.html'];
+const urls=[BASE,...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(path.join(SITE,'ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>BASE+'ideas/'+f),...EX.urls,...(fs.existsSync(path.join(SITE,'data/calculator_urls.json'))?JSON.parse(fs.readFileSync(path.join(SITE,'data/calculator_urls.json'),'utf8')):[]),...(fs.existsSync(path.join(SITE,'renovation-ideas'))?[BASE+'renovation-ideas/',...fs.readdirSync(path.join(SITE,'renovation-ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>BASE+'renovation-ideas/'+f)]:[]),BASE+'about.html',BASE+'contact.html',BASE+'privacy.html'];
 fs.writeFileSync(path.join(SITE,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('built',pages.length,'pages;',urls.length,'sitemap urls');

@@ -25,7 +25,7 @@
 .adr-cover figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 58%}
 .adr figure figcaption{color:#fffdf8;background:#243b31;line-height:1.4;font-size:.82rem;padding:.65rem .85rem}
 .adr-cover figure figcaption{position:absolute;bottom:.8rem;left:.8rem;border-radius:4px}
-.adr-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.adr-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 .adr-path{display:grid;grid-template-rows:auto 1fr;color:var(--mark);border:1px solid var(--bdr);background:var(--white);border-radius:11px;overflow:hidden;text-decoration:none}
 .adr-path img{width:100%;height:auto;aspect-ratio:2.05;object-fit:cover;display:block;object-position:center 60%}
 .adr-path div{padding:1rem;display:grid;gap:.35rem}

@@ -43,7 +43,7 @@ const head=(o)=>`<!doctype html>
 <link rel="stylesheet" href="calc.css">
 <script type="application/ld+json">${JSON.stringify(o.ld)}</script>
 </head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a></nav></header>`;
+<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>`;
 
 function staticTable(c){
   const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',20);

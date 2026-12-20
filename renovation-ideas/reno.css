@@ -1,0 +1,103 @@
+/* Renovation-idea pages. Loaded after ../model.css; only adds what those pages need. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:600;font-size:.95rem}
+.idea-block{scroll-margin-top:72px}
+.idea-block h2 .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:2px 9px;margin-right:6px;font-size:.85em;vertical-align:.08em}
+.rfig{margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.rfig img{width:100%;border-radius:8px;max-height:78vh;object-fit:contain;background:var(--soft)}
+.itabwrap{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.itab{width:100%;border-collapse:collapse;font-size:1rem}
+.itab th,.itab td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.itab tr:last-child td{border-bottom:0}
+.itab td:nth-child(3){white-space:normal;min-width:7em}
+.itab .shopcell{white-space:nowrap}
+a.amz{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600;font-size:.95rem}
+a.amz:hover,a.amz:focus-visible,.jump a:hover{border-color:var(--accent)}
+.tips{padding-left:22px}.tips li{margin:6px 0}
+.disc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0}
+.pn a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.mcs.hub{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.mc{min-height:44px}
+@media(max-width:640px){
+  /* table rows become stacked cards on phones: no sideways scroll */
+  .itab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .itab,.itab tbody,.itab tr,.itab td{display:block;width:100%}
+  .itab tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .itab tr:last-child{border-bottom:0}
+  .itab td{border:0;padding:2px 0;display:grid;grid-template-columns:6.2em 1fr;gap:8px}
+  .itab td::before{content:attr(data-l);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+  .itab td:first-child{grid-template-columns:1fr;font-size:1.05rem;padding-bottom:4px}
+  .itab td:first-child::before{content:none}
+  .itab .shopcell{white-space:normal;padding-top:6px}
+  .itab .shopcell::before{content:none}
+  .itab td.shopcell{grid-template-columns:1fr}
+  a.amz{width:100%;justify-content:center}
+  .rfig img{max-height:none}
+}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs a{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft);min-height:44px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumbs span{position:absolute;left:6px;bottom:6px;background:rgba(23,32,29,.78);color:#fff;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:6px}
+.shopbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px 12px}
+.sgroup h3{margin:16px 0 4px}
+.slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.slist li div{display:grid;gap:1px;overflow-wrap:anywhere}
+.slist .mut{font-size:.88rem}
+.slist .mut a{display:inline-block;min-width:24px;text-align:center}
+@media(min-width:900px){.slist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media(max-width:640px){.slist a.amz{width:auto}}
+.thumbs.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---- 2026-12-19: AI pictures, numbered hover/tap markers, Linda's UX review ---- */
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:99;background:var(--surface);padding:10px 14px;border-radius:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+.hint{margin:4px 0 6px;font-size:.9rem;color:var(--muted)}
+/* markers: 32 px visible, white fill, dark ring, number = table row; 44 px tap area */
+.rfig .hot{width:32px;height:32px;background:#fff;color:var(--ink);border:2px solid var(--ink);font:700 15px/1 sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+.rfig .hot::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.rfig .hot.on,.rfig .hot:focus-visible{outline:3px solid var(--accent);outline-offset:2px;background:var(--accent);color:#fff;border-color:#fff}
+@media (max-width:640px),(pointer:coarse){.rfig .hot{width:32px;height:32px}}
+.rfig .hotwrap img{display:block}
+.hotcard .hc-buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+.hotcard.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-height:60vh;z-index:80}
+.lookcta{margin:6px 0}
+.shoplook{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+details.inpic{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:6px 0 10px}
+details.inpic>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:4px 14px;font-weight:700}
+details.inpic .itabwrap{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.itab td.no{width:2.2em;font-weight:700;color:var(--muted)}
+.itab .local{font-size:.9rem;color:var(--muted)}
+.pn .pnl{display:flex;gap:10px;align-items:center;max-width:48%;text-decoration:none}
+.pn .pnl img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pn .pnl span{display:grid;font-size:.9rem;color:var(--muted)}.pn .pnl b{color:var(--ink);font-size:1rem}
+.pn .pnl.next{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.mc.other{outline:2px dashed var(--line);outline-offset:-2px}
+.stickyshop{display:none}
+footer .note{margin:6px 0}
+@media (max-width:640px){
+  .stickyshop{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:center;align-items:center;min-height:48px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  body{padding-bottom:76px}
+  .pn .pnl{max-width:100%}.pn .pnl img{width:72px;height:54px}
+}
+/* marker layer must match the picture box exactly: shrink-wrap the image instead of letterboxing it */
+.rfig .hotwrap{position:relative;width:fit-content;max-width:100%;margin:0 auto;line-height:0}
+.rfig .hotwrap img{width:auto;max-width:100%;height:auto;max-height:78vh;object-fit:fill}
+@media(max-width:640px){.rfig .hotwrap img{max-height:none;width:100%}}
+/* hub on phones: 2 columns, shorter thumbnails (Linda re-check 8) */
+@media(max-width:640px){
+  .mcs.hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mcs.hub .mc{padding:6px}
+  .mcs.hub .mc img{aspect-ratio:16/10}
+  .mcs.hub .mc b{font-size:.92rem;line-height:1.25}
+  .mcs.hub .mc span{font-size:.78rem}
+}
+/* row numbers match the picture markers: same badge on desktop and on phones (Linda final check 5) */
+.itab .mk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);border:2px solid var(--ink);font:700 14px/1 sans-serif}
+@media(max-width:640px){
+  .itab tr{position:relative;padding-left:52px}
+  .itab td.no{position:absolute;left:12px;top:10px;width:auto;padding:0;display:block}
+}
