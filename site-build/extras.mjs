@@ -1,10 +1,11 @@
 // Extra pages: compare, quiz, shopping guides (rooms + gifts), printable checklists (PDF). Called from build_models.mjs.
-import fs from 'fs'; import path from 'path'; import {execSync} from 'child_process';
+import fs from 'fs'; import path from 'path'; import {execSync} from 'child_process'; import {NAV as MENU} from './nav.mjs';
 export function buildExtras(c){
   const {O,SITE,BASE,esc,usd,PTAG,pages,urlOf,slug,dimsOf,TODAY,ITEMS,fill}=c;
   const urls=[]; const CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const w=(rel,html)=>{const f=path.join(SITE,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);urls.push(BASE+rel);};
-  const NAV=p=>`<header class="bar"><a class="brand" href="${p}">ADU and Interior Designs</a><nav aria-label="Site"><a href="${p}#browse">12 models</a><a href="${p}compare.html">Compare</a><a href="${p}calculator/">Cost calculator</a><a href="${p}quiz.html">Quiz</a><a href="${p}guides/">Shopping guides</a><a href="${p}ideas/">Layout ideas</a><a href="${p}renovation-ideas/">Renovation ideas</a></nav></header>`;
+  const curOf=rel=>rel==='quiz.html'?'quiz':rel==='compare.html'?'compare':rel.startsWith('guides/')?'shop':null;
+  const NAV=(p,rel)=>MENU(p,curOf(rel||''));
   const FOOT=p=>`<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="${p}about.html">About</a> · <a href="${p}contact.html">Contact</a> · <a href="${p}privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>`;
   const shell=({title,desc,rel,depth,body,ld,og})=>{const p='../'.repeat(depth);const canon=BASE+rel;
     return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,14 +14,14 @@ export function buildExtras(c){
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${BASE}${og||'img/m1-ext.jpg'}"><meta property="og:url" content="${canon}">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="stylesheet" href="${p}model.css">${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}
-${PTAG}</head><body>${NAV(p)}<main>${(depth===1&&rel!=='guides/')?body.replace(/(<p class="lead">[\s\S]*?<\/p>)/,'$1<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Wayfair, Target and Home Depot buttons are plain search links.</p>'):body}</main>${FOOT(p)}</body></html>`;};
+${PTAG}</head><body>${NAV(p,rel)}<main>${(depth===1&&rel!=='guides/')?body.replace(/(<p class="lead">[\s\S]*?<\/p>)/,'$1<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links.</p>'):body}</main>${FOOT(p)}</body></html>`;};
   const crumbs=(p,label)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="${p}">ADU and Interior Designs</a> › <span>${esc(label)}</span></nav>`;
-  const links=(stores,q)=>[...stores].map(s=>{const [nm,f]=O.STORES[s];return `<a href="${esc(f(encodeURIComponent(q)))}" rel="${s==='a'?'sponsored ':''}noopener" target="_blank">${nm}</a>`;}).join('');
-  const DISC='<p class="mut small"><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Wayfair, Target and Home Depot buttons are plain search links. Prices and sizes are estimates and vary by product.</p>';
+  const links=(stores,q,k)=>O.storeKeys(stores).map(s=>{const [nm,f]=O.STORES[s];return `<a${s==='a'?' class="amz"':''} href="${esc(f(encodeURIComponent(q),k))}" rel="${s==='a'?'sponsored ':''}noopener" target="_blank">${nm}</a>`;}).join('');
+  const DISC='<p class="mut small"><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links. Prices and sizes are estimates and vary by product.</p>';
   // standard (balanced) tokens from the Modern Studio look
   const base=O.MODELS[0]; O.st.m=base.id; O.st.look=null; O.st.budget='balanced'; O.st.needs=new Set(); O.st.removed=new Set(); O.st.added=[];
   const tk=O.tokens();
-  const row=i=>`<li><div class="it"><b>${esc(i.name)}</b><span class="mut">${esc(i.size)}${i.fin?' · '+esc(i.fin):''}</span><span class="pl">${esc(O.PLACE[i.k]||'')}</span></div><div class="pr">${usd(i.low)}–${usd(i.high)}</div><div class="ln">${links(i.stores,i.q)}</div></li>`;
+  const row=i=>`<li><div class="it"><b>${esc(i.name)}</b><span class="mut">${esc(i.size)}${i.fin?' · '+esc(i.fin):''}</span><span class="pl">${esc(O.PLACE[i.k]||'')}</span></div><div class="pr">${usd(i.low)}–${usd(i.high)}</div><div class="ln">${links(i.stores,i.q,i.k)}</div></li>`;
   const mk=r=>({k:r[0],cat:r[1],room:r[2],name:r[3],size:fill(r[4],tk).replace(/^(\d+) inch/,'$1 in'),low:Math.round(r[5]/10)*10,high:Math.round(r[6]/10)*10,stores:r[7],fin:fill(r[8],tk).replace(/^./,x=>x.toUpperCase()),q:fill(r[9],tk),tier:r[10],need:r[11]||''});
   const all=ITEMS.map(mk);
   // ---------- shopping guides by room ----------
@@ -51,7 +52,7 @@ ${DISC}<p>Want this list sized to a specific home? <a href="../#browse">Pick one
   const GIFTKEYS=['throws','pillows','candles','baskets','boards','knives','platters','cocktail','bathset','doormat','planters','string','smartbulbs','soundmachine','wallclock','towels','glasses','canisters','pathlights','hooks','bathmat','lamps','plant','cookware','kettle'];
   const gifts=GIFTKEYS.map(k=>all.find(i=>i.k===k)).filter(Boolean);
   const bands=[['Under $30',g=>g.low<=30],['$30 to $75',g=>g.low>30&&g.low<=75],['$75 and up',g=>g.low>75]];
-  const gbody=`${crumbs('../','Housewarming gifts')}<h1>Housewarming gifts for a new backyard guest house</h1><p class="lead">Practical, pretty gifts for someone moving into an ADU, guest house or small home. Each one fits a small space and links to search results on Amazon, Wayfair and Target.</p>
+  const gbody=`${crumbs('../','Housewarming gifts')}<h1>Housewarming gifts for a new backyard guest house</h1><p class="lead">Practical, pretty gifts for someone moving into an ADU, guest house or small home. Each one fits a small space and links to search results on Amazon.</p>
 ${bands.map(([h,f])=>{const a=gifts.filter(f);return a.length?`<h3>${h}</h3><ul class="items">${a.map(row).join('')}</ul>`:''}).join('')}
 ${DISC}<p>Planning a whole home? See the <a href="../#browse">12 backyard ADU models</a> and their full furnishing lists.</p>`;
   const gdesc='Housewarming gift ideas for a new ADU, backyard guest house or small home: throws, kitchen tools, plants, lights and more, with sizes and estimated prices.';
