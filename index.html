@@ -149,6 +149,8 @@ textarea{min-height:84px;resize:vertical}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .links a{font:500 .78rem var(--f-body);text-decoration:none;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 9px;white-space:nowrap}
 .links a:hover{border-color:var(--accent)}
+.links a.amz,.hotcard .links a.amz{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.links a.amz:hover{filter:brightness(1.1)}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -242,6 +244,10 @@ footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
 .hotcard .links a{min-height:44px;display:inline-flex;align-items:center}
 .models .mcard img{display:none}
 .models .mcard{padding:10px 14px}
+/* Fix 3: plans-first home page */
+.adr h1{font-size:clamp(2rem,4.4vw,3.35rem);max-width:17ch;letter-spacing:-.03em}
+.adr-cover .adr-btn.adr-main{font-size:1.02rem;padding:.8rem 1.3rem;min-height:50px}
+.adr-cover p:not(.adr-tag){max-width:42ch}
 </style>
 <!-- Pinterest Tag -->
 <script>
@@ -257,19 +263,17 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
 
 <div class="wrap">
   <header class="adr" id="home">
-    <a class="adr-skip" href="#explore">Skip to room ideas</a>
+    <a class="adr-skip" href="#browse">Skip to the plans</a>
     <div class="adr-top">
       <a class="adr-brand" href="./"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M6 10v10h12V10M10 20v-5h4v5"/></svg></span>ADU and Interior Designs</a>
-      <nav aria-label="Main navigation">
-        <a href="#explore">Room ideas</a><a href="renovation-ideas/">Renovation ideas</a><a href="#featured-room">Shop a room</a><a href="#browse">ADU plans</a><a href="stager-studio.html">Stager Studio</a>
-      </nav>
+      <nav aria-label="Main navigation"><a href="./#browse">Plans</a><a href="quiz.html">Quiz</a><a href="guides/">Shop</a><a href="compare.html">Compare</a><a href="calculator/">Cost calculator</a><a href="ideas/">Layout ideas</a><a href="renovation-ideas/">Renovation ideas</a></nav>
     </div>
     <div class="adr-cover">
       <div class="adr-cover-copy">
-        <p class="adr-tag">Room ideas · ADUs · Planning tools</p>
-        <h1>Good design for the space you have.</h1>
-        <p>Find a room worth borrowing from, make a shopping list, or plan a backyard home from the ground up.</p>
-        <div class="adr-actions"><a class="adr-btn" href="#featured-room">Shop the living room</a><a class="adr-btn alt" href="#browse">Explore 12 ADU plans</a></div>
+        <p class="adr-tag">Backyard ADU plans · Furnished rooms · Shopping lists</p>
+        <h1>12 backyard ADU plans, furnished, with shopping lists</h1>
+        <p>Pick a one-bedroom plan from 420 to 650 sq ft, see every room furnished, and shop the whole list on Amazon. Not sure where to start? The quiz takes about a minute.</p>
+        <div class="adr-actions"><a class="adr-btn adr-main" href="quiz.html">Find your plan (1-min quiz)</a><a class="adr-btn alt" href="#browse">Browse the 12 plans</a></div>
       </div>
       <figure>
         <img src="redesign/farmhouse-cover.webp" width="1024" height="1024" alt="A compact farmhouse living room with a cream sofa, a round wood table and warm timber cabinetry" fetchpriority="high">
@@ -278,56 +282,14 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     </div>
   </header>
 
-  <section class="adr" id="explore" aria-labelledby="adr-explore-title">
-    <div class="adr-room-head">
-      <p class="adr-tag">Find a starting point</p>
-      <h2 id="adr-explore-title">What are you working on?</h2>
-    </div>
-    <div class="adr-paths">
-      <a class="adr-path" href="#featured-room"><img src="redesign/midcentury-room.webp" width="720" height="720" alt="" loading="lazy"><div><strong>Refresh a living room</strong><span>A compact, mid-century look with a shopping list.</span></div></a>
-      <a class="adr-path" href="ideas/compact-coffee-station.html"><img src="ideas/coffee-assets/corner.svg" width="620" height="484" alt="" loading="lazy"><div><strong>Set up a coffee station</strong><span>One corner, four essentials and a printable checklist.</span></div></a>
-      <a class="adr-path" href="renovation-ideas/"><img src="renovation-ideas/img/budget-kitchen-refresh/01.jpg" width="1200" height="951" alt="" loading="lazy"><div><strong>Browse renovation ideas</strong><span>30 room-by-room looks for kitchens, baths, offices and more, with every item to shop.</span></div></a>
-      <a class="adr-path" href="#browse"><img src="img/m4-ext.jpg" width="1024" height="960" alt="" loading="lazy"><div><strong>Plan a backyard home</strong><span>Compare 12 ADU concepts, layouts and dimensions.</span></div></a>
-    </div>
-  </section>
-
-  <section class="adr adr-room" id="featured-room" aria-labelledby="adr-room-title">
-    <div class="adr-room-head">
-      <p class="adr-tag">Shop the look</p>
-      <h2 id="adr-room-title">A warm mid-century living room</h2>
-      <p>A sage sofa and round walnut table give this small room a clear focal point without crowding the path to the kitchen.</p>
-    </div>
-    <div class="adr-guide">
-      <div>
-        <figure>
-          <img src="redesign/midcentury-room.webp" width="720" height="720" alt="Sage sofa with ochre cushions, a round walnut coffee table and two botanical prints beside a sunny window" loading="lazy">
-          <figcaption>Mid-Century Modern ADU · AI-generated concept</figcaption>
-        </figure>
-        <ul class="adr-palette" aria-label="Color palette">
-          <li><span style="--tone:#829b84" aria-hidden="true"></span>Sage</li><li><span style="--tone:#8e6044" aria-hidden="true"></span>Walnut</li><li><span style="--tone:#be8a36" aria-hidden="true"></span>Ochre</li><li><span style="--tone:#efe0cd" aria-hidden="true"></span>Warm ivory</li>
-        </ul>
-      </div>
-      <div>
-        <ul class="adr-list">
-          <li><div><h3>Compact sage sofa</h3><p>Start with a slim-arm sofa. Tape out its footprint before ordering.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=compact+sage+green+sofa&amp;tag=homedesign0bc-20">Amazon: sofas</a></li>
-          <li><div><h3>Round walnut coffee table</h3><p>Look for an open base and allow about 16–18 in. between the table and sofa.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=round+walnut+coffee+table&amp;tag=homedesign0bc-20">Amazon: tables</a></li>
-          <li><div><h3>Ochre pillow covers</h3><p>Try two covers in different textures before replacing the pillows you have.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=ochre+throw+pillow+covers&amp;tag=homedesign0bc-20">Amazon: pillows</a></li>
-          <li><div><h3>Framed botanical prints</h3><p>Hang a matched pair above the sofa for color without taking up floor space.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=framed+botanical+wall+art&amp;tag=homedesign0bc-20">Amazon: art</a></li>
-        </ul>
-        <p class="adr-note" style="margin-top:1rem">Paid links. As an Amazon Associate I earn from qualifying purchases. Amazon links open searches for similar pieces, not the exact items shown.</p>
-        <div class="adr-more"><a href="ideas/sofa-and-tv-in-a-12x14-living-room.html">See a living-room layout</a><a href="stager-studio.html">Stage a room photo</a></div>
-      </div>
-    </div>
+  <section id="browse" aria-labelledby="h-browse">
+    <div class="sec-head"><h2 id="h-browse">Browse the twelve models</h2><span class="muted" style="font-size:.88rem">Each has its own page with pictures, plan and furnishing list</span></div>
+    <div class="bgrid"><a class="bcard" href="models/modern-studio-480-sq-ft-adu.html"><img src="img/m1-ext.jpg" width="1024" height="576" alt="Modern Studio backyard ADU exterior, AI-generated concept image"><b>Modern Studio</b><span>480 sq ft · 20&#x27; × 24&#x27;</span></a><a class="bcard" href="models/cottage-600-sq-ft-adu.html"><img src="img/m2-ext.jpg" width="1024" height="608" alt="Cottage backyard ADU exterior, AI-generated concept image"><b>Cottage</b><span>600 sq ft · 20&#x27; × 30&#x27;</span></a><a class="bcard" href="models/l-shaped-560-sq-ft-adu.html"><img src="img/m3-ext.jpg" width="1024" height="528" alt="L-Shaped backyard ADU exterior, AI-generated concept image"><b>L-Shaped</b><span>560 sq ft · 28&#x27; × 29&#x27; L-shape</span></a><a class="bcard" href="models/farmhouse-650-sq-ft-adu.html"><img src="img/m4-ext.jpg" width="1024" height="960" alt="Farmhouse backyard ADU exterior, AI-generated concept image"><b>Farmhouse</b><span>650 sq ft · 26&#x27; × 25&#x27;</span></a><a class="bcard" href="models/contemporary-620-sq-ft-adu.html"><img src="img/m5-ext.jpg" width="1024" height="768" alt="Contemporary backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Contemporary</b><span>620 sq ft · 24&#x27; × 26&#x27;</span></a><a class="bcard" href="models/coastal-540-sq-ft-adu.html"><img src="img/m6-ext.jpg" width="1008" height="1024" alt="Coastal backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Coastal</b><span>540 sq ft · 22&#x27; × 24&#x27;</span></a><a class="bcard" href="models/craftsman-520-sq-ft-adu.html"><img src="img/m7-ext.jpg" width="1024" height="896" alt="Craftsman backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Craftsman</b><span>520 sq ft · 20&#x27; × 26&#x27;</span></a><a class="bcard" href="models/a-frame-480-sq-ft-adu.html"><img src="img/m8-ext.jpg" width="1024" height="944" alt="A-Frame backyard ADU exterior, AI-generated concept image" loading="lazy"><b>A-Frame</b><span>480 sq ft · 20&#x27; × 24&#x27;</span></a><a class="bcard" href="models/duplex-style-600-sq-ft-adu.html"><img src="img/m9-ext.jpg" width="1024" height="1024" alt="Duplex-Style backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Duplex-Style</b><span>600 sq ft · 20&#x27; × 30&#x27;</span></a><a class="bcard" href="models/barn-style-560-sq-ft-adu.html"><img src="img/m10-ext.jpg" width="1024" height="928" alt="Barn-Style backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Barn-Style</b><span>560 sq ft · 22&#x27; × 26&#x27;</span></a><a class="bcard" href="models/mid-century-modern-540-sq-ft-adu.html"><img src="img/m11-ext.jpg" width="1024" height="890" alt="Mid-Century Modern backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Mid-Century Modern</b><span>540 sq ft · 22&#x27; × 24&#x27;</span></a><a class="bcard" href="models/tiny-house-420-sq-ft-adu.html"><img src="img/m12-ext.jpg" width="1024" height="976" alt="Tiny House backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Tiny House</b><span>420 sq ft · 14&#x27; × 30&#x27;</span></a></div>
   </section>
 
   <nav class="adr adr-tools" aria-label="More planning tools">
     <a href="#models">Customize an ADU</a><a href="#blueprint">View floor plans</a><a href="#shop" id="nav-kids">Kids’ furnishings</a><a href="compare.html">Compare the models</a><a href="quiz.html">Take the layout quiz</a><a href="guides/">Shopping guides</a><a href="ideas/">Layout ideas</a><a href="#services">Services</a>
   </nav>
-
-  <section id="browse" aria-labelledby="h-browse">
-    <div class="sec-head"><h2 id="h-browse">Browse the twelve models</h2><span class="muted" style="font-size:.88rem">Each has its own page with pictures, plan and furnishing list</span></div>
-    <div class="bgrid"><a class="bcard" href="models/modern-studio-480-sq-ft-adu.html"><img src="img/m1-ext.jpg" width="1024" height="576" alt="Modern Studio backyard ADU exterior, AI-generated concept image"><b>Modern Studio</b><span>480 sq ft · 20&#x27; × 24&#x27;</span></a><a class="bcard" href="models/cottage-600-sq-ft-adu.html"><img src="img/m2-ext.jpg" width="1024" height="608" alt="Cottage backyard ADU exterior, AI-generated concept image"><b>Cottage</b><span>600 sq ft · 20&#x27; × 30&#x27;</span></a><a class="bcard" href="models/l-shaped-560-sq-ft-adu.html"><img src="img/m3-ext.jpg" width="1024" height="528" alt="L-Shaped backyard ADU exterior, AI-generated concept image"><b>L-Shaped</b><span>560 sq ft · 28&#x27; × 29&#x27; L-shape</span></a><a class="bcard" href="models/farmhouse-650-sq-ft-adu.html"><img src="img/m4-ext.jpg" width="1024" height="960" alt="Farmhouse backyard ADU exterior, AI-generated concept image"><b>Farmhouse</b><span>650 sq ft · 26&#x27; × 25&#x27;</span></a><a class="bcard" href="models/contemporary-620-sq-ft-adu.html"><img src="img/m5-ext.jpg" width="1024" height="768" alt="Contemporary backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Contemporary</b><span>620 sq ft · 24&#x27; × 26&#x27;</span></a><a class="bcard" href="models/coastal-540-sq-ft-adu.html"><img src="img/m6-ext.jpg" width="1008" height="1024" alt="Coastal backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Coastal</b><span>540 sq ft · 22&#x27; × 24&#x27;</span></a><a class="bcard" href="models/craftsman-520-sq-ft-adu.html"><img src="img/m7-ext.jpg" width="1024" height="896" alt="Craftsman backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Craftsman</b><span>520 sq ft · 20&#x27; × 26&#x27;</span></a><a class="bcard" href="models/a-frame-480-sq-ft-adu.html"><img src="img/m8-ext.jpg" width="1024" height="944" alt="A-Frame backyard ADU exterior, AI-generated concept image" loading="lazy"><b>A-Frame</b><span>480 sq ft · 20&#x27; × 24&#x27;</span></a><a class="bcard" href="models/duplex-style-600-sq-ft-adu.html"><img src="img/m9-ext.jpg" width="1024" height="1024" alt="Duplex-Style backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Duplex-Style</b><span>600 sq ft · 20&#x27; × 30&#x27;</span></a><a class="bcard" href="models/barn-style-560-sq-ft-adu.html"><img src="img/m10-ext.jpg" width="1024" height="928" alt="Barn-Style backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Barn-Style</b><span>560 sq ft · 22&#x27; × 26&#x27;</span></a><a class="bcard" href="models/mid-century-modern-540-sq-ft-adu.html"><img src="img/m11-ext.jpg" width="1024" height="890" alt="Mid-Century Modern backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Mid-Century Modern</b><span>540 sq ft · 22&#x27; × 24&#x27;</span></a><a class="bcard" href="models/tiny-house-420-sq-ft-adu.html"><img src="img/m12-ext.jpg" width="1024" height="976" alt="Tiny House backyard ADU exterior, AI-generated concept image" loading="lazy"><b>Tiny House</b><span>420 sq ft · 14&#x27; × 30&#x27;</span></a></div>
-  </section>
 
   <section id="models" aria-labelledby="h-models">
     <div class="sec-head"><h2 id="h-models">Pick a model to customize and shop</h2><span class="muted" style="font-size:.88rem">Same 12 homes as above · jump to <a href="#shop">the shop list</a></span></div>
@@ -418,12 +380,6 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     </div>
   </section>
 
-  <section id="stager" aria-labelledby="h-stager">
-    <div class="sec-head"><h2 id="h-stager">Stager Studio</h2></div>
-    <p class="muted">Choose a room photo, try different furniture layouts, and download before and after images. Your photo stays in your browser.</p>
-    <a class="btn" href="stager-studio.html">Stage a room photo</a>
-  </section>
-
   <section id="shop" aria-labelledby="h-shop">
     <div class="sec-head">
       <div style="display:grid;gap:4px"><h2 id="h-shop">Shop the look</h2><div class="yours" id="yours"></div></div>
@@ -436,8 +392,56 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
     </div>
     <div class="designer" id="designer" hidden></div>
     <div id="shop-list" style="display:grid;gap:10px"></div>
-    <p class="note">Photos are real, freely licensed pictures that show each kind of piece; they are not the exact products the store buttons find, and they do not change with the look you pick. Items without a photo show an illustration in your chosen finishes. Store buttons open a search for that kind of item in the finish shown, so you see current products and prices. Price ranges here are estimates. Amazon links on this page are affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you. The Wayfair, Target and Home Depot buttons are plain search links.</p>
+    <p class="note">Photos are real, freely licensed pictures that show each kind of piece; they are not the exact products the store buttons find, and they do not change with the look you pick. Items without a photo show an illustration in your chosen finishes. Store buttons open a search for that kind of item in the finish shown, so you see current products and prices. Price ranges here are estimates. Amazon links on this page are affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you. Home Depot buttons are plain search links.</p>
     <details class="credits" id="credits"><summary>Photo credits and licenses</summary><ul id="credit-list"></ul></details>
+  </section>
+
+  <section class="adr adr-room" id="featured-room" aria-labelledby="adr-room-title">
+    <div class="adr-room-head">
+      <p class="adr-tag">Shop the look</p>
+      <h2 id="adr-room-title">A warm mid-century living room</h2>
+      <p>A sage sofa and round walnut table give this small room a clear focal point without crowding the path to the kitchen.</p>
+    </div>
+    <div class="adr-guide">
+      <div>
+        <figure>
+          <img src="redesign/midcentury-room.webp" width="720" height="720" alt="Sage sofa with ochre cushions, a round walnut coffee table and two botanical prints beside a sunny window" loading="lazy">
+          <figcaption>Mid-Century Modern ADU · AI-generated concept</figcaption>
+        </figure>
+        <ul class="adr-palette" aria-label="Color palette">
+          <li><span style="--tone:#829b84" aria-hidden="true"></span>Sage</li><li><span style="--tone:#8e6044" aria-hidden="true"></span>Walnut</li><li><span style="--tone:#be8a36" aria-hidden="true"></span>Ochre</li><li><span style="--tone:#efe0cd" aria-hidden="true"></span>Warm ivory</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="adr-list">
+          <li><div><h3>Compact sage sofa</h3><p>Start with a slim-arm sofa. Tape out its footprint before ordering.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=compact+sage+green+sofa&amp;tag=homedesign0bc-20">Amazon: sofas</a></li>
+          <li><div><h3>Round walnut coffee table</h3><p>Look for an open base and allow about 16–18 in. between the table and sofa.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=round+walnut+coffee+table&amp;tag=homedesign0bc-20">Amazon: tables</a></li>
+          <li><div><h3>Ochre pillow covers</h3><p>Try two covers in different textures before replacing the pillows you have.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=ochre+throw+pillow+covers&amp;tag=homedesign0bc-20">Amazon: pillows</a></li>
+          <li><div><h3>Framed botanical prints</h3><p>Hang a matched pair above the sofa for color without taking up floor space.</p></div><a class="adr-btn" href="https://www.amazon.com/s?k=framed+botanical+wall+art&amp;tag=homedesign0bc-20">Amazon: art</a></li>
+        </ul>
+        <p class="adr-note" style="margin-top:1rem">Paid links. As an Amazon Associate I earn from qualifying purchases. Amazon links open searches for similar pieces, not the exact items shown.</p>
+        <div class="adr-more"><a href="ideas/sofa-and-tv-in-a-12x14-living-room.html">See a living-room layout</a><a href="stager-studio.html">Stage a room photo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="adr" id="explore" aria-labelledby="adr-explore-title">
+    <div class="adr-room-head">
+      <p class="adr-tag">Find a starting point</p>
+      <h2 id="adr-explore-title">What are you working on?</h2>
+    </div>
+    <div class="adr-paths">
+      <a class="adr-path" href="#featured-room"><img src="redesign/midcentury-room.webp" width="720" height="720" alt="" loading="lazy"><div><strong>Refresh a living room</strong><span>A compact, mid-century look with a shopping list.</span></div></a>
+      <a class="adr-path" href="ideas/compact-coffee-station.html"><img src="ideas/coffee-assets/corner.svg" width="620" height="484" alt="" loading="lazy"><div><strong>Set up a coffee station</strong><span>One corner, four essentials and a printable checklist.</span></div></a>
+      <a class="adr-path" href="renovation-ideas/"><img src="renovation-ideas/img/budget-kitchen-refresh/01.jpg" width="1200" height="951" alt="" loading="lazy"><div><strong>Browse renovation ideas</strong><span>30 room-by-room looks for kitchens, baths, offices and more, with every item to shop.</span></div></a>
+      <a class="adr-path" href="#browse"><img src="img/m4-ext.jpg" width="1024" height="960" alt="" loading="lazy"><div><strong>Plan a backyard home</strong><span>Compare 12 ADU concepts, layouts and dimensions.</span></div></a>
+    </div>
+  </section>
+
+  <section id="stager" aria-labelledby="h-stager">
+    <div class="sec-head"><h2 id="h-stager">Stager Studio</h2></div>
+    <p class="muted">Choose a room photo, try different furniture layouts, and download before and after images. Your photo stays in your browser.</p>
+    <a class="btn" href="stager-studio.html">Stage a room photo</a>
   </section>
 
   <section id="services" aria-labelledby="h-services">
@@ -463,6 +467,7 @@ document.addEventListener('click', function(ev){var a=ev.target.closest&&ev.targ
   </footer>
 </div>
 
+<script src="product-links.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -691,31 +696,37 @@ const ROOMNOTE={
   Outdoor:()=>'Treat the porch as one more room: two chairs, planters at the door and warm lighting at eye level.'
 };
 const CATS={all:'All',F:'Furniture',A:'Appliances',T:'Tech',D:'Decor and lighting',K:'Toys and games'};
+/* Store buttons. Only the stores listed in STORES are shown; Amazon is the main (filled) button.
+   Item rows below still carry the old store letters (a=Amazon, w=Wayfair, t=Target, h=Home Depot); a letter with no STORES entry is ignored.
+   To bring Wayfair back after the affiliate approval, add one line here (the site-build scripts read this same list), e.g.
+     w:['Wayfair',q=>'https://www.wayfair.com/keyword.php?keyword='+q+'<your affiliate params>'],
+   Real product pages: paste a checked, tagged Amazon URL into data/product-links.csv and run site-build/apply_product_links.py;
+   that fills product-links.js (PRODUCT_LINKS, keyed by item key) and replaces the search link for that item. */
+const AMZ_TAG='homedesign0bc-20';
 const STORES={
-  a:['Amazon',q=>'https://www.amazon.com/s?k='+q+'&tag=homedesign0bc-20'],
-  w:['Wayfair',q=>'https://www.wayfair.com/keyword.php?keyword='+q],
-  t:['Target',q=>'https://www.target.com/s?searchTerm='+q],
+  a:['Amazon',(q,k)=>(typeof PRODUCT_LINKS!=='undefined'&&k&&PRODUCT_LINKS[k])||('https://www.amazon.com/s?k='+q+'&tag='+AMZ_TAG)],
   h:['Home Depot',q=>'https://www.homedepot.com/s/'+q]
 };
+const storeKeys=s=>[...s].filter(c=>STORES[c]);
 // key, category, room, name, size, low, high, stores, finish, search, tier (0 must-have, 1 standard, 2 extra), need
 // {wood} {fabric} {metal} {accent} {appl} {cab} {style} {sofa} are filled from the chosen look and model.
 const ITEMS=[
-  ['sofa','F','Living','Sofa','{sofa}',550,1200,'awt','{fabric}, {wood} legs','{sofa} sofa {fabric} {wood} legs',0],
-  ['coffee','F','Living','Coffee table','About 44 × 22 in',110,260,'awt','{wood}','{wood} coffee table {style}',0],
-  ['console','F','Living','TV console','55 to 60 in',140,320,'awt','{wood}','{wood} tv console 60 inch {style}',0],
-  ['tv','T','Living','TV','55 in 4K',350,750,'awt','Slim bezel','55 inch 4k smart tv',0],
-  ['rug','D','Living','Area rug','6 × 9 ft',120,340,'awt','Neutral with {accent}','6x9 area rug {style} {accent}',1],
-  ['chair','F','Living','Accent chair','Lounge',180,420,'awt','{accent}','{accent} accent chair {style}',1],
-  ['shelf','F','Living','Bookshelf','5 shelves, 6 ft',90,220,'awt','{wood}','{wood} bookcase 5 shelf',1],
-  ['floorlamp','D','Living','Floor lamp','5 to 6 ft',50,130,'awt','{metal}','{metal} floor lamp {style}',1],
+  ['sofa','F','Living','Sofa','{sofa}',550,1200,'awt','{fabric}, {wood} legs','{sofa} sofa couch {fabric} {wood} legs small living room',0],
+  ['coffee','F','Living','Coffee table','About 44 × 22 in',110,260,'awt','{wood}','{wood} coffee table 44 inch {style}',0],
+  ['console','F','Living','TV console','55 to 60 in',140,320,'awt','{wood}','{wood} tv stand media console for 55 to 60 inch tv {style}',0],
+  ['tv','T','Living','TV','55 in 4K',350,750,'awt','Slim bezel','55 inch 4k smart led tv',0],
+  ['rug','D','Living','Area rug','6 × 9 ft',120,340,'awt','Neutral with {accent}','6x9 washable area rug low pile {style} {accent}',1],
+  ['chair','F','Living','Accent chair','Lounge',180,420,'awt','{accent}','{accent} upholstered accent armchair {style} small space',1],
+  ['shelf','F','Living','Bookshelf','5 shelves, 6 ft',90,220,'awt','{wood}','{wood} bookcase 5 tier 70 inch tall',1],
+  ['floorlamp','D','Living','Floor lamp','5 to 6 ft',50,130,'awt','{metal}','{metal} floor lamp 60 inch tall dimmable {style}',1],
   ['plant','D','Living','Faux plant','4 to 5 ft',40,95,'awt','In a planter','faux fiddle leaf fig tree 5 ft',1],
   ['lart','D','Living','Framed wall art','Set of 2',45,120,'awt','{accent} tones','framed wall art set of 2 {accent} {style}',2],
   ['speakers','T','Living','Bookshelf speakers','Powered pair',150,360,'at','{wood} or black','powered bookshelf speakers',2],
   ['fridge','A','Kitchen','Refrigerator','30 to 33 in, counter-depth',1100,2300,'awh','{appl}','counter depth refrigerator {appl} 33 inch',0],
   ['range','A','Kitchen','Range','30 in electric or induction',700,1600,'awh','{appl}','30 inch slide in electric range {appl}',0],
-  ['micro','A','Kitchen','Microwave','Countertop or over-range',110,380,'awt','{appl}','microwave {appl}',0],
-  ['cookware','D','Kitchen','Cookware set','10-piece',90,280,'awt','Stainless or ceramic','10 piece cookware set',0],
-  ['stools','F','Kitchen','Counter stools','Set of 2 or 3',110,300,'awt','{wood} and {metal}','counter stools set {wood} {metal} {style}',0],
+  ['micro','A','Kitchen','Microwave','Countertop or over-range',110,380,'awt','{appl}','{appl} countertop microwave oven 1.1 cu ft',0],
+  ['cookware','D','Kitchen','Cookware set','10-piece',90,280,'awt','Stainless or ceramic','10 piece nonstick cookware set pots and pans',0],
+  ['stools','F','Kitchen','Counter stools','Set of 2 or 3',110,300,'awt','{wood} and {metal}','counter height bar stools set of 2 {wood} {metal} {style}',0],
   ['hood','A','Kitchen','Range hood','30 in',180,480,'awh','{appl}','30 inch range hood {appl}',1],
   ['dishwasher','A','Kitchen','Dishwasher','18 or 24 in',450,950,'awh','{appl}','built in dishwasher {appl}',1],
   ['pendants','D','Kitchen','Pendant lights','Pair',60,180,'awt','{metal}','kitchen island pendant light {metal} {style}',1],
@@ -723,12 +734,12 @@ const ITEMS=[
   ['toaster','A','Kitchen','Toaster','2-slice',30,85,'awt','{appl}','2 slice toaster {appl}',1],
   ['espresso','A','Kitchen','Espresso machine','Countertop',150,480,'awt','{appl}','espresso machine {appl}',2],
   ['mixer','A','Kitchen','Stand mixer','5 qt',260,460,'awt','{accent}','5 quart stand mixer {accent}',2],
-  ['bed','F','Bedroom','Bed frame','Queen',230,560,'awt','{wood}','queen bed frame {wood} {style}',0],
-  ['mattress','F','Bedroom','Mattress','Queen, 10 to 12 in',300,900,'awt','Medium firm','queen mattress medium firm',0],
-  ['bedding','D','Bedroom','Bedding set','Queen',60,160,'awt','White with {accent}','queen duvet cover set {accent}',0],
-  ['nightstands','F','Bedroom','Nightstands','Pair',100,240,'awt','{wood}','{wood} nightstand set of 2',0],
-  ['lamps','D','Bedroom','Table lamps','Pair',40,110,'awt','{metal} base','table lamp set of 2 {metal} {style}',1],
-  ['dresser','F','Bedroom','Dresser','6-drawer',180,420,'awt','{wood}','6 drawer dresser {wood}',1],
+  ['bed','F','Bedroom','Bed frame','Queen',230,560,'awt','{wood}','queen platform bed frame with headboard {wood} {style}',0],
+  ['mattress','F','Bedroom','Mattress','Queen, 10 to 12 in',300,900,'awt','Medium firm','queen mattress 10 inch medium firm hybrid bed in a box',0],
+  ['bedding','D','Bedroom','Bedding set','Queen',60,160,'awt','White with {accent}','queen duvet cover set with pillow shams {accent} washable',0],
+  ['nightstands','F','Bedroom','Nightstands','Pair',100,240,'awt','{wood}','{wood} nightstand set of 2 with drawer bedside table',0],
+  ['lamps','D','Bedroom','Table lamps','Pair',40,110,'awt','{metal} base','bedside table lamp set of 2 {metal} base {style}',1],
+  ['dresser','F','Bedroom','Dresser','6-drawer',180,420,'awt','{wood}','6 drawer dresser {wood} bedroom chest of drawers',1],
   ['curtains','D','Bedroom','Curtains','2 panels, 84 in',35,100,'awt','Linen look','linen curtains 84 inch 2 panels',1],
   ['mirror','D','Bedroom','Wall mirror','Round or full length',60,160,'awt','{metal} frame','wall mirror {metal} frame',1],
   ['bart','D','Bedroom','Art over the bed','One large piece',50,140,'awt','{accent} landscape','large framed landscape wall art {accent}',2],
@@ -737,12 +748,12 @@ const ITEMS=[
   ['towels','D','Bath','Towel set','6-piece',30,70,'awt','White or {accent}','6 piece towel set {accent}',0],
   ['sconce','D','Bath','Vanity light','2 or 3 lights',50,150,'awh','{metal}','bathroom vanity light {metal}',1],
   ['bathmat','D','Bath','Bath mat','20 × 32 in',15,45,'awt','{accent}','bath mat {accent}',1],
-  ['wd','A','Entry','Washer and dryer','Stacked or all-in-one',1100,2400,'awh','White','stackable washer dryer set',0],
+  ['wd','A','Entry','Washer and dryer','Stacked or all-in-one',1100,2400,'awh','White','compact 24 inch stackable washer dryer set apartment',0],
   ['bench','F','Entry','Entry bench','36 in with shoe shelf',80,190,'awt','{wood}','{wood} entryway bench shoe storage',1],
   ['lock','T','Entry','Smart lock','Keypad deadbolt',90,250,'ath','{metal}','smart lock keypad deadbolt {metal}',1],
   ['thermostat','T','Entry','Smart thermostat','Wi-Fi',70,250,'ath','','smart thermostat wifi',1],
   ['doorbell','T','Entry','Video doorbell','Wired or battery',60,180,'ath','','video doorbell',2],
-  ['bistro','F','Outdoor','Patio set','2 chairs and a table',120,380,'awt','{metal} or wood','3 piece patio bistro set {style}',1],
+  ['bistro','F','Outdoor','Patio set','2 chairs and a table',120,380,'awt','{metal} or wood','3 piece outdoor patio bistro set small patio {style}',1],
   ['planters','D','Outdoor','Planters','Set of 2, large',50,150,'awt','{metal} or stone look','large outdoor planters set of 2',1],
   ['olights','D','Outdoor','Porch lights','Pair of sconces',60,180,'awh','{metal}','outdoor wall sconce {metal} set of 2',2],
   ['desk','F','Living','Desk','40 to 48 in',110,300,'awt','{wood}','{wood} writing desk 48 inch',0,'office'],
@@ -1134,7 +1145,7 @@ function renderShop(){
       const c=el('article','prod'+(i.added||i.need?' new':'')), top=el('div','tagrow');
       top.append(el('span',null,CATS[i.cat]||'Item'),el('span',null,i.added?'Added for you':i.need?NEEDS[i.need]:''));
       const links=el('div','links');
-      [...i.stores].forEach(s=>{const a=el('a',null,STORES[s][0]); a.href=STORES[s][1](encodeURIComponent(i.q)); a.target='_blank'; a.rel=(s==='a'?'sponsored noopener':'noopener'); links.appendChild(a);});
+      storeKeys(i.stores).forEach(s=>{const a=el('a',s==='a'?'amz':null,STORES[s][0]); a.href=STORES[s][1](encodeURIComponent(i.q),i.k); a.target='_blank'; a.rel=(s==='a'?'sponsored noopener':'noopener'); links.appendChild(a);});
       const body=el('div','body'); body.append(top,el('h3',null,i.name),el('span','fin',[i.size,i.fin].filter(Boolean).join(' · ')),el('span','price',`${usd(i.low)} to ${usd(i.high)} est.`));
       if(PLACE[i.k]&&!i.added) body.append(el('span','place',PLACE[i.k]));
       body.append(links); c.append(picture(i),body);
@@ -1309,7 +1320,7 @@ const HOT={
 const itemFor=k=>currentItems().find(i=>i.k===k);
 const hcard=el('div','hotcard'); hcard.id='hotcard'; hcard.hidden=true; hcard.setAttribute('role','dialog'); hcard.setAttribute('aria-label','Product suggestion'); document.body.appendChild(hcard);
 let hotOpen=null, hotTimer=null, hotPinned=false;
-function addStoreLinks(i,q,box){[...i.stores].forEach(s=>{const a=el('a',null,STORES[s][0]); a.href=STORES[s][1](encodeURIComponent(q)); a.target='_blank'; a.rel=(s==='a'?'sponsored noopener':'noopener'); box.appendChild(a);});}
+function addStoreLinks(i,q,box){storeKeys(i.stores).forEach(s=>{const a=el('a',s==='a'?'amz':null,STORES[s][0]); a.href=STORES[s][1](encodeURIComponent(q),q===i.q?i.k:null); a.target='_blank'; a.rel=(s==='a'?'sponsored noopener':'noopener'); box.appendChild(a);});}
 function hotCard(i){
   const w=el('div'), head=el('div','hc-head'), pic=picture(i); pic.classList.add('hc-pic');
   const t=el('div','hc-t'); t.append(el('span','hc-cat',CATS[i.cat]||'Item'),el('b',null,i.name),el('span','muted',[i.size,i.fin].filter(Boolean).join(' · ')),el('span','hc-price',`${usd(i.low)} to ${usd(i.high)} est.`));

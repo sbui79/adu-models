@@ -11,14 +11,15 @@ const data=JSON.parse(fs.readFileSync(path.join(ROOT,'data/cities.json'),'utf8')
 const city=s=>data.cities.find(c=>c.slug===s);
 
 /* Hand-worked examples (arithmetic written out so a person can check each line).
-   all_in cities: cost = sqft x $450 .. sqft x $550.   Rent: HUD FY2026 1-bedroom FMR x 12 (one figure, no range).
+   Oakland and Fremont (all_in, Alameda County): cost = sqft x $450 .. sqft x $550.
+   San Jose and Sunnyvale (all_in, Santa Clara County, aduscc.org/budget): cost = sqft x $400 .. sqft x $550.   Rent: HUD FY2026 1-bedroom FMR x 12 (one figure, no range).
    Payback = cost / (annual rent x (1 - allowance)); best uses the low cost, worst the high cost.
    San Jose and Sunnyvale: 2,982 x 12 = 35,784 ; Oakland and Fremont: 2,385 x 12 = 28,620 ; San Francisco: 2,977 x 12 = 35,724.
    San Francisco cost = sqft x $425 x (1 + 10% + 6%) .. sqft x $500 x (1 + 10% + 9%) = x1.16 .. x1.19.
    Row: [sqft, cost low, cost high, working, payback best/worst at 0%, payback best/worst at the 20% default allowance] */
-const SJ=[[420,189000,231000,'420x450; 420x550',5.3,6.5,6.6,8.1],   // 189000/35784=5.28 ; 231000/35784=6.46 ; /28627.2 = 6.60 ; 8.07
-          [560,252000,308000,'560x450; 560x550',7.0,8.6,8.8,10.8],  // 252000/35784=7.04 ; 308000/35784=8.61 ; 8.80 ; 10.76
-          [650,292500,357500,'650x450; 650x550',8.2,10.0,10.2,12.5]]; // 8.17 ; 9.99 ; 10.22 ; 12.49
+const SJ=[[420,168000,231000,'420x400; 420x550',4.7,6.5,5.9,8.1],   // 168000/35784=4.69 ; 231000/35784=6.46 ; /28627.2 = 5.87 ; 8.07
+          [560,224000,308000,'560x400; 560x550',6.3,8.6,7.8,10.8],  // 224000/35784=6.26 ; 308000/35784=8.61 ; 7.82 ; 10.76
+          [650,260000,357500,'650x400; 650x550',7.3,10.0,9.1,12.5]]; // 7.27 ; 9.99 ; 9.08 ; 12.49
 const OK=[[420,189000,231000,'',6.6,8.1,8.3,10.1],   // 189000/28620=6.60 ; 231000/28620=8.07 ; /22896 = 8.25 ; 10.09
           [560,252000,308000,'',8.8,10.8,11.0,13.5], // 8.81 ; 10.76 ; 11.01 ; 13.45
           [650,292500,357500,'',10.2,12.5,12.8,15.6]]; // 10.22 ; 12.49 ; 12.78 ; 15.61
@@ -44,15 +45,15 @@ for (const [slug,h] of Object.entries(H)) {
 }
 test('finish thirds split the sourced range (San Jose 600 sq ft)', () => {
   const c=city('san-jose');
-  // rate 450..550 split in thirds: 450-483.33, 483.33-516.67, 516.67-550
-  let r=core.estimate(c,600,'basic'); assert.deepEqual([r.cost.low,r.cost.high],[270000,290000]);
-  r=core.estimate(c,600,'standard'); assert.deepEqual([r.cost.low,r.cost.high],[290000,310000]);
-  r=core.estimate(c,600,'higher'); assert.deepEqual([r.cost.low,r.cost.high],[310000,330000]);
+  // rate 400..550 split in thirds: 400-450, 450-500, 500-550 (each third is $50)
+  let r=core.estimate(c,600,'basic'); assert.deepEqual([r.cost.low,r.cost.high],[240000,270000]);
+  r=core.estimate(c,600,'standard'); assert.deepEqual([r.cost.low,r.cost.high],[270000,300000]);
+  r=core.estimate(c,600,'higher'); assert.deepEqual([r.cost.low,r.cost.high],[300000,330000]);
 });
 test('expense allowance reduces rent before payback (San Jose 560, 20%)', () => {
   const r=core.estimate(city('san-jose'),560,'any',20);
-  // 252000/(35784x0.8)=8.80 ; 308000/(35784x0.8)=10.76
-  assert.equal(r.payback.yearsBestRounded,8.8); assert.equal(r.payback.yearsWorstRounded,10.8);
+  // 224000/(35784x0.8)=7.82 ; 308000/(35784x0.8)=10.76
+  assert.equal(r.payback.yearsBestRounded,7.8); assert.equal(r.payback.yearsWorstRounded,10.8);
 });
 test('unknown cost never becomes a number', () => {
   const r=core.estimate({cost_per_sqft:'unknown',rent:{low:1,high:2}},500,'any');
