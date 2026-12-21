@@ -23,14 +23,14 @@ cities:
     hud_area: "San Jose-Sunnyvale-Santa Clara, CA HMFA"
     hud_area_code: unknown
     cost_per_sqft:
-      low: 450
+      low: 400
       high: 550
       basis: all_in
-      scope: regional_reference
-      source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; San Jose publishes none that we could read)
-      source_url: https://adu.acgov.org/construct
-      checked_on: "2026-12-17"
-      note: "Not specific to San Jose. We could not open San Jose's own pages automatically, so a San Jose figure may exist and was not checked."
+      scope: county
+      source_name: Santa Clara County ADU Resource Center, "Budget" page (Santa Clara County Planning Collaborative and Cities Association; the page calls it "a very rough placeholder")
+      source_url: https://aduscc.org/budget/
+      checked_on: "2026-12-21"
+      note: "County-level figure for hard and soft costs (design and fees), not specific to San Jose, and the page shows no date (footer 2025). We could not open San Jose's own ADU pages automatically, so a San Jose figure may exist and was not checked."
     design_pct: not_needed
     city_fees_pct: not_needed
     fees:
@@ -149,14 +149,14 @@ cities:
     hud_area: "San Jose-Sunnyvale-Santa Clara, CA HMFA"
     hud_area_code: unknown
     cost_per_sqft:
-      low: 450
+      low: 400
       high: 550
       basis: all_in
-      scope: regional_reference
-      source_name: Alameda County ADU Resource Center, "Construct" page (nearest official Bay Area figure; Sunnyvale publishes its own ADU calculator that we could not read)
-      source_url: https://adu.acgov.org/construct
-      checked_on: "2026-12-17"
-      note: "Not specific to Sunnyvale. We could not open Sunnyvale's own pages automatically, so a Sunnyvale figure may exist and was not checked."
+      scope: county
+      source_name: Santa Clara County ADU Resource Center, "Budget" page (Santa Clara County Planning Collaborative and Cities Association; the page calls it "a very rough placeholder")
+      source_url: https://aduscc.org/budget/
+      checked_on: "2026-12-21"
+      note: "County-level figure for hard and soft costs (design and fees), not specific to Sunnyvale, and the page shows no date (footer 2025). Sunnyvale publishes its own ADU calculator that we could not read, so a Sunnyvale figure may exist and was not checked."
     design_pct: not_needed
     city_fees_pct: not_needed
     fees:
