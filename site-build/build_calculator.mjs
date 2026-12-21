@@ -43,7 +43,7 @@ const head=(o)=>`<!doctype html>
 <link rel="stylesheet" href="calc.css">
 <script type="application/ld+json">${JSON.stringify(o.ld)}</script>
 </head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>`;
+<header class="bar"><a class="brand" href="../">ADU and Interior Designs</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>`;
 
 function staticTable(c){
   const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',20);
@@ -73,7 +73,7 @@ function ctas(){
 }
 
 function footer(){
-  return `<footer><p>${esc(AI_LINE)}</p><p><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Some links on other pages of this site are affiliate links. This calculator has none.</p><p class="nav">ADU Models · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p></footer>`;
+  return `<footer><p>${esc(AI_LINE)}</p><p><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Some links on other pages of this site are affiliate links. This calculator has none.</p><p class="nav">ADU and Interior Designs · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p></footer>`;
 }
 
 function pageHtml(c){
@@ -82,8 +82,8 @@ function pageHtml(c){
   const desc=c?`Free ADU cost calculator for ${city}: pick one of 12 backyard ADU models, then see a build cost range, a conservative HUD-based rent range and payback. Planning estimate, not a quote.`
     :`Free ADU cost calculator for San Jose, Oakland, Fremont, Sunnyvale and San Francisco: pick one of 12 backyard ADU models and see a build cost range, rent range and payback. Planning estimate, not a quote.`;
   const canon=BASE+'calculator/'+(c?c.slug+'.html':'');
-  const ld=[{"@context":"https://schema.org","@type":"WebApplication","name":title,"description":desc,"url":canon,"applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"ADU Models","url":BASE}},
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ADU Models","item":BASE},{"@type":"ListItem","position":2,"name":"Cost calculator","item":BASE+'calculator/'},...(c?[{"@type":"ListItem","position":3,"name":city,"item":canon}]:[])]}];
+  const ld=[{"@context":"https://schema.org","@type":"WebApplication","name":title,"description":desc,"url":canon,"applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"ADU and Interior Designs","url":BASE}},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ADU and Interior Designs","item":BASE},{"@type":"ListItem","position":2,"name":"Cost calculator","item":BASE+'calculator/'},...(c?[{"@type":"ListItem","position":3,"name":city,"item":canon}]:[])]}];
   const h1=c?`ADU cost calculator for ${esc(city)}`:'Bay Area ADU cost calculator';
   const lead=c?`Pick a backyard ADU model and see what it might cost to build in ${esc(city)}, what it might rent for, and how long payback might take. Every number links to its source. Outside the Bay Area? These costs are among the highest in the US and will not match your area.`
     :'Pick a city and one of the 12 backyard ADU models. See a build cost range, a conservative rent range and a simple payback. Every number links to its source. Outside the Bay Area? These costs are among the highest in the US and will not match your area.';
@@ -96,7 +96,7 @@ function pageHtml(c){
 <li><b>Note:</b> ${esc(c.notes)}</li></ul></section>`:'';
   return `${head({title,desc,canon,ld})}
 <main>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU Models</a> › ${c?`<a href="./">Cost calculator</a> › <span>${esc(city)}</span>`:'<span>Cost calculator</span>'}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU and Interior Designs</a> › ${c?`<a href="./">Cost calculator</a> › <span>${esc(city)}</span>`:'<span>Cost calculator</span>'}</nav>
 <h1>${h1}</h1>
 <p class="lead">${lead}</p>
 ${controls(c)}

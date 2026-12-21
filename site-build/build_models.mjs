@@ -80,8 +80,8 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide(true)});docum
     [`Can I change the style or budget?`,`Yes. Open the interactive page to pick a different interior look, budget and household needs, and the furnishing list rewrites itself.`]
   ];
   const others=O.MODELS.filter(x=>x.id!==m.id).map(x=>{const [w,h]=dimsOf(path.join(SITE,`img/${x.id}-ext.jpg`));return `<a class="mc" href="${path.basename(urlOf(x))}"><img src="../img/${x.id}-ext.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(x.n)} backyard ADU exterior, concept image"><b>${esc(x.n)}</b><span class="mut">${x.sqft} sq ft · ${esc(x.dim)}</span></a>`;}).join('');
-  const ld=[{"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":canon,"primaryImageOfPage":{"@type":"ImageObject","url":BASE+img('ext'),"width":ew,"height":eh},"isPartOf":{"@type":"WebSite","name":"ADU Models","url":BASE}},
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ADU Models","item":BASE},{"@type":"ListItem","position":2,"name":`${m.n} ${m.sqft} sq ft`,"item":canon}]},
+  const ld=[{"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":canon,"primaryImageOfPage":{"@type":"ImageObject","url":BASE+img('ext'),"width":ew,"height":eh},"isPartOf":{"@type":"WebSite","name":"ADU and Interior Designs","url":BASE}},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ADU and Interior Designs","item":BASE},{"@type":"ListItem","position":2,"name":`${m.n} ${m.sqft} sq ft`,"item":canon}]},
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}];
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -92,9 +92,9 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide(true)});docum
 <link rel="stylesheet" href="../model.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${PTAG}</head><body>
-<header class="bar"><a class="brand" href="../">ADU Models</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="../calculator/">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>
+<header class="bar"><a class="brand" href="../">ADU and Interior Designs</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="../calculator/">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>
 <main>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU Models</a> › <span>${esc(m.n)} ${m.sqft} sq ft</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU and Interior Designs</a> › <span>${esc(m.n)} ${m.sqft} sq ft</span></nav>
 <section class="hero">
   <img class="heroimg" src="../${img('ext')}" width="${ew}" height="${eh}" alt="Exterior of the ${esc(m.n)} backyard ADU, ${esc(ext)}. AI-generated concept image." fetchpriority="high">
   <div class="herotxt">
@@ -124,7 +124,7 @@ ${PTAG}</head><body>
 <section id="faq"><h2>Questions</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section id="more"><h2>More backyard ADU models</h2><div class="mcs">${others}</div></section>
 </main>
-<footer><p>ADU Models · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>
+<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>
 ${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
   fs.writeFileSync(path.join(SITE,urlOf(m)),html);
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});

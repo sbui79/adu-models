@@ -1,4 +1,4 @@
-# ADU Models
+# ADU and Interior Designs
 
 Static site for the Adu Interior Designs Pinterest account: twelve backyard ADU concepts (420 to 650 sq ft) with floor plans, room pictures and furnishing lists.
 All pictures are AI-generated concept images; plans are concept plans for design inspiration, not for construction.
