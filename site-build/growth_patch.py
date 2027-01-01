@@ -56,7 +56,7 @@ AI_NOTE = "AI-generated concept images, not photos of real homes. Tap a picture 
 # ---------- layout idea pages ----------
 R = lambda s, n: ("reno", s, n)
 IDEAS = {  # slug: (room looks, small add-on pieces as (name, search), related ideas)
-"bed-in-a-10x10-bedroom": ([R("guest-and-multifunction-rooms",3), R("primary-bedroom-staging",1), R("guest-and-multifunction-rooms",4)],
+"bed-in-a-10x10-bedroom": ([R("guest-and-multifunction-rooms",4), R("primary-bedroom-staging",1), R("guest-and-multifunction-rooms",3)],
   [("Under-bed storage bins","under bed storage bins with lids"),("Queen sheet set","queen sheet set cotton"),("Blackout curtains, 84 in","blackout curtains 84 inch 2 panels")], ["closet-hanging-heights","curtain-rod-height","what-a-swing-door-costs"]),
 "sofa-and-tv-in-a-12x14-living-room": ([R("small-living-spaces",5), R("small-living-spaces",2), R("living-room-staging",3)],
   [("Throw pillow covers, set of 4","throw pillow covers 18x18 set of 4"),("Knit throw blanket","knit throw blanket for couch"),("Cord cover for a wall TV","tv cord cover wall")], ["rug-size-for-a-12x14-living-room","layers-of-light","gallery-wall-spacing"]),
