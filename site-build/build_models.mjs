@@ -1,6 +1,6 @@
 // Builds one static, crawlable page per ADU model + sitemap + robots + 404 + hub data.
 // Usage: node build_models.mjs <site-dir>   (site-dir = checkout of sbui79/adu-models)
-import fs from 'fs'; import vm from 'vm'; import path from 'path'; import {execSync} from 'child_process'; import {NAV} from './nav.mjs';
+import fs from 'fs'; import vm from 'vm'; import path from 'path'; import {execSync,execFileSync} from 'child_process'; import {NAV} from './nav.mjs';
 const SITE=path.resolve(process.argv[2]||'../adu-models');
 const BASE='https://sbui79.github.io/adu-models/';
 const TODAY=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
@@ -175,3 +175,5 @@ const urls=[BASE,...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(pat
 fs.writeFileSync(path.join(SITE,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('built',pages.length,'pages;',urls.length,'sitemap urls');
+// Last step: put back the shopping blocks, Save links and visit counting that the pages above are written without. A failure stops the build.
+execFileSync('python3',['-I',path.join(path.dirname(new URL(import.meta.url).pathname),'growth_patch.py'),'--root',SITE],{stdio:'inherit'});

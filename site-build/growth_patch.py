@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Traffic and shopping patch for the built pages. Safe to re-run: each added block sits between <!--g:name--> markers and is replaced, not stacked.
-Run from anywhere:  python3 -I site-build/growth_patch.py [--date YYYY-MM-DD]
-Run it again after site-build/build_models.mjs or a renovation rebuild, because those write pages without these blocks.
+Run from anywhere:  python3 -I site-build/growth_patch.py [--root SITE_DIR] [--date YYYY-MM-DD]
+site-build/build_models.mjs runs it as its last step. Run it by hand after a renovation rebuild, because that writes pages without these blocks.
 Needs macOS `sips` for the small look thumbnails (only made when missing). Standard library only, no network."""
 import glob, html, json, os, re, subprocess, sys
 from urllib.parse import quote
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+ROOT = os.path.abspath(sys.argv[sys.argv.index("--root") + 1]) if "--root" in sys.argv else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
 SITE = "https://sbui79.github.io/adu-models/"; BRAND = "ADU and Interior Designs"; TAG = "homedesign0bc-20"
 E = lambda s: html.escape(s, quote=True)
 read = lambda p: open(p, encoding="utf-8").read()
-changed = []
+before = {}  # page text before this run, so the final count lists only real changes
 PINS = json.load(open("data/pin-media.json"))  # tall 2:3 pin pictures already published in sbui79/adu-pins; Save links offer these instead of square pictures
 def write(p, t):
-    if not os.path.exists(p) or read(p) != t:
-        open(p, "w", encoding="utf-8").write(t); changed.append(p)
+    old = read(p) if os.path.exists(p) else None
+    before.setdefault(p, old)
+    if old != t:
+        open(p, "w", encoding="utf-8").write(t)
 def block(name, inner): return f"<!--g:{name}-->{inner}<!--/g:{name}-->"
 def strip(t, name): return re.sub(rf"<!--g:{name}-->.*?<!--/g:{name}-->", "", t, flags=re.S)
 def one(t, old, new):
@@ -258,4 +261,4 @@ if __name__ == "__main__":
     if "--date" in sys.argv:
         d, t = sys.argv[sys.argv.index("--date") + 1], read("sitemap.xml"); assert re.fullmatch(r"\d{4}-\d\d-\d\d", d)
         write("sitemap.xml", re.sub(r"(<loc>[^<]*/(?:models|ideas|guides|renovation-ideas)/[^<]*</loc><lastmod>)[^<]+", rf"\g<1>{d}", t))
-    print(len(changed), "files changed")
+    print(sum(read(p) != t for p, t in before.items()), "files changed")
