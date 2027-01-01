@@ -30,7 +30,7 @@ models.sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
 fs.writeFileSync(path.join(ROOT,'data/models.json'),JSON.stringify(models,null,1)+'\n');
 
 const DISCLAIMER='Planning estimate, not a quote. Building an ADU needs permit drawings from a licensed professional. Check with your city before you plan. Ranges, not promises.';
-const AI_LINE='All model pictures and plans on this site are AI-generated concept images and concept plans for design inspiration, not for construction.';
+const AI_LINE='All model pictures and plans on this site are concept images and concept plans for design inspiration, not for construction.';
 const slimCity=c=>({city:c.city,slug:c.slug,county:c.county,cost_per_sqft:c.cost_per_sqft,design_pct:c.design_pct,city_fees_pct:c.city_fees_pct,rent:c.rent,fees:c.fees});
 const embed=(defaultCity)=>JSON.stringify({dataAsOf:data.data_as_of,defaultCity:defaultCity||null,cities:data.cities.map(slimCity),models:models.map(m=>({key:m.key,name:m.name,sqft:m.sqft,url:m.url,checklist:m.checklist}))}).replace(/</g,'\\u003c');
 

@@ -54,7 +54,7 @@ def room_cards(title, intro, refs):
         else:
             c += f'<a class="roomcard" href="../models/{r[1]}#rooms"><img src="../img/{r[2]}.jpg" alt="" width="480" height="360" loading="lazy"><b>{E(r[3])}</b><span>{E(r[4])}</span></a>'
     return f'<section class="rooms3"><h2>{title}</h2><p class="mut small">{intro}</p><div class="roomcards">{c}</div></section>'
-AI_NOTE = "AI-generated concept images, not photos of real homes. Tap a picture to see every piece in it."
+AI_NOTE = "Concept images, not photos of real homes. Tap a picture to see every piece in it."
 
 # ---------- layout idea pages ----------
 R = lambda s, n: ("reno", s, n)
@@ -157,7 +157,7 @@ def idea_index():
     desc = "Nineteen small-space layout ideas with measurements: bed placement, sofa and TV spacing, kitchen aisles, rug sizes, curtain height and storage."
     body = f"""</head><body>{nav("ideas")}<main><nav class="crumbs" aria-label="Breadcrumb"><a href="../">{BRAND}</a> › <span>Layout ideas</span></nav><h1>Home decor and layout ideas</h1><p class="lead">One idea at a time, drawn to scale with common rules of thumb: layouts, rugs, curtains, lighting, storage and more for small homes and ADUs.</p>
 {out}
-<p class="mut small">Diagrams are concepts for design inspiration, not for construction. Pictures are AI-generated concept images. As an Amazon Associate I earn from qualifying purchases.</p></main>{FOOT}</body></html>
+<p class="mut small">Diagrams are concepts for design inspiration, not for construction. Pictures are concept images. As an Amazon Associate I earn from qualifying purchases.</p></main>{FOOT}</body></html>
 """
     write(p, head("ideas/", title, desc, SITE + "renovation-ideas/img/small-living-spaces/02.jpg", "website", ((BRAND,""),("Layout ideas","ideas/"))) + body)
 
@@ -228,7 +228,7 @@ def model(p):
     # save links: one per room picture and one for the plan
     def fig(m):
         f = m[0]; im = re.search(r'src="\.\./(img/[^"]+)"', f)[1]; label = re.sub(r" · .*", "", re.sub("<[^>]+>", "", re.search(r"<figcaption>(.*?)</figcaption>", f, re.S)[1]))
-        what = f"{name} ADU floor plan, {size}, with room sizes. Concept plan, not for construction." if "-plan" in im else f"{label} of the {name}, a {size} backyard ADU concept. AI-generated image with a furnishing list and sizes."
+        what = f"{name} ADU floor plan, {size}, with room sizes. Concept plan, not for construction." if "-plan" in im else f"{label} of the {name}, a {size} backyard ADU concept. Concept image with a furnishing list and sizes."
         return f.replace("</figure>", save(rel + ("#plan" if "-plan" in im else ""), PINS.get(os.path.basename(im)[:-4], im), what) + "</figure>")
     t = re.sub(r'<figure(?: class="planfig")?><div class="hotwrap".*?</figure>', fig, t, flags=re.S)
     li = ""
@@ -248,7 +248,7 @@ def reno(slug):
     for k, l in looks(slug).items():
         # the small jump pictures used to load the full-size files
         th = thumb(slug, k); t = re.sub(rf'(<a href="#idea-{k}"><img src=")[^"]+(")', rf'\g<1>{th.replace("renovation-ideas/", "")}\g<2>', t, count=1)
-        s = save(f"renovation-ideas/{slug}.html", PINS.get(f"{slug}#{k}", l["img"]), l["cap"].rstrip(".") + ". AI-generated concept image with every piece itemized.")
+        s = save(f"renovation-ideas/{slug}.html", PINS.get(f"{slug}#{k}", l["img"]), l["cap"].rstrip(".") + ". Concept image with every piece itemized.")
         t = re.sub(rf'(<p class="lookcta"><a class="shoplook" href="#look-{k}">.*?</a>)', lambda m: m[1] + block("save", s), t, count=1, flags=re.S)
     write(p, t)
 

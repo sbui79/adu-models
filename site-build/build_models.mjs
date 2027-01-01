@@ -31,7 +31,7 @@ for(const m of O.MODELS){
   const img=k=>`img/${m.id}-${k}.jpg`; const wh=k=>dimsOf(path.join(SITE,img(k)));
   const ext=O.EXTERIOR[m.id];
   const title=`${m.n} ADU: ${m.sqft} Sq Ft Backyard Home Plan and Furnishing List`;
-  const desc=`The ${m.n} is a ${m.sqft} sq ft, ${m.dim.replace(/'/g,'′')} one-bedroom backyard ADU concept with floor plan, room pictures and a room-by-room furnishing list. AI-generated concept images.`.replace(/′/g,"'");
+  const desc=`The ${m.n} is a ${m.sqft} sq ft, ${m.dim.replace(/'/g,'′')} one-bedroom backyard ADU concept with floor plan, room pictures and a room-by-room furnishing list. Concept images.`.replace(/′/g,"'");
   const canon=BASE+urlOf(m);
   const [ew,eh]=wh('ext');
   const rooms=m.rooms.map(([n,w,d])=>`<tr><td>${esc(n)}</td><td>${O.ftin(w)} × ${O.ftin(d)}</td><td class="num">${Math.round(w*d)}</td></tr>`).join('');
@@ -41,7 +41,7 @@ for(const m of O.MODELS){
       HC[k]={n:i.name,m:[i.size,i.fin].filter(Boolean).join(' · '),p:usd(i.low)+' to '+usd(i.high)+' est.',pl:O.PLACE[k]||'',l:O.storeKeys(i.stores).map(s=>[O.STORES[s][0],O.STORES[s][1](encodeURIComponent(i.q),i.k),s==='a'?'sponsored noopener':'noopener',s==='a'?'amz':''])};
       return `<button class="hot" type="button" data-k="${esc(k)}" style="left:${x}%;top:${y}%" aria-label="Show matching products for the ${esc(i.name.toLowerCase())}"><span>+</span></button>`;}).join('');
     const cap=w<500?`max-width:${w*2}px;`:'';
-    const alt=`${O.PIC[p]} of the ${m.n} backyard ADU, AI-generated concept image`;
+    const alt=`${O.PIC[p]} of the ${m.n} backyard ADU, concept image`;
     const im=`<img src="../${img(p)}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}">`;
     // The picture is a button (tap to enlarge); the + markers sit on top of it in .hotlayer and keep working in the enlarged view.
     return `<figure><div class="hotwrap" style="${cap}"><button class="enl" type="button" aria-label="Enlarge picture: ${esc(O.PIC[p])}">${im}</button>${btns?`<div class="hotlayer">${btns}</div>`:''}</div><figcaption>${esc(O.PIC[p])} · tap the picture to enlarge${btns?', tap a + to shop it':''}</figcaption></figure>`;}).join('');
@@ -111,7 +111,7 @@ if(location.hash.indexOf('#it-')===0)window.openItem(location.hash.slice(4));els
     [`How big is the ${m.n} ADU?`,`It is ${m.sqft} square feet on a ${m.dim} footprint, with one bedroom and one bathroom. Room sizes: ${m.rooms.map(([n,w,d])=>`${n} ${O.ftin(w)} × ${O.ftin(d)}`).join(', ')}.`],
     [`How much does it cost to furnish the ${m.n}?`,`The balanced furnishing list on this page adds up to roughly ${usd(lo)} to ${usd(hi)} (about ${usd(mid)} at the midpoint) for ${items.length} pieces across the home. Prices are estimates and vary by product and retailer.`],
     [`Can I build a home from this plan?`,`No. It is a concept plan for design inspiration and furniture planning, not a construction or permit document. Permit drawings need a licensed professional, and rules for backyard ADUs vary by city and county.`],
-    [`Are the pictures real photos?`,`No. The exterior and room pictures are AI-generated concept images and the plan is drawn in code from the model's footprint.`],
+    [`Are the pictures real photos?`,`No. The exterior and room pictures are concept images and the plan is drawn in code from the model's footprint.`],
     [`Can I change the style or budget?`,`Yes. Open the interactive page to pick a different interior look, budget and household needs, and the furnishing list rewrites itself.`]
   ];
   const others=O.MODELS.filter(x=>x.id!==m.id).map(x=>{const [w,h]=dimsOf(path.join(SITE,`img/${x.id}-ext.jpg`));return `<a class="mc" href="${path.basename(urlOf(x))}"><img src="../img/${x.id}-ext.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(x.n)} backyard ADU exterior, concept image"><b>${esc(x.n)}</b><span class="mut">${x.sqft} sq ft · ${esc(x.dim)}</span></a>`;}).join('');
@@ -131,7 +131,7 @@ ${NAV('../',null)}
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU and Interior Designs</a> › <span>${esc(m.n)} ${m.sqft} sq ft</span></nav>
 <section class="hero">
-  <img class="heroimg" src="../${img('ext')}" width="${ew}" height="${eh}" alt="Exterior of the ${esc(m.n)} backyard ADU, ${esc(ext)}. AI-generated concept image." fetchpriority="high">
+  <img class="heroimg" src="../${img('ext')}" width="${ew}" height="${eh}" alt="Exterior of the ${esc(m.n)} backyard ADU, ${esc(ext)}. Concept image." fetchpriority="high">
   <div class="herotxt">
     <p class="eyebrow">${esc(m.tag)}</p>
     <h1>The ${esc(m.n)}: a ${m.sqft} sq ft backyard ADU</h1>
@@ -142,7 +142,7 @@ ${NAV('../',null)}
     <p class="mut small">Estimated to furnish: about ${usd(lo)}–${usd(hi)} for the standard list below (the same list is used for every model; a smaller home may need fewer pieces).</p>
   </div>
 </section>
-<section id="rooms"><h2>Room pictures</h2><div class="gal">${gallery}</div><p class="mut small">AI-generated concept images, not photos of a built home.</p></section>
+<section id="rooms"><h2>Room pictures</h2><div class="gal">${gallery}</div><p class="mut small">Concept images, not photos of a built home.</p></section>
 <section id="top5" class="top5"><h2>Top 5 to buy first</h2><p class="mut">The five pieces that shape the home and are worth ordering early. The full list is further down.</p><ol class="t5">${top5}</ol><p class="mut small">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links and open a search for this kind of item in the finish shown, not one exact product. Prices are estimates.</p></section>
 <section id="plan"><h2>Floor plan and room sizes</h2>
   <div class="planrow">
@@ -162,7 +162,7 @@ ${NAV('../',null)}
 <section id="faq"><h2>Questions</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section id="more"><h2>More backyard ADU models</h2><div class="mcs">${others}</div></section>
 </main>
-<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>
+<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are concept images; plans are not for construction.</p></footer>
 ${LB}${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
   fs.writeFileSync(path.join(SITE,urlOf(m)),html);
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});

@@ -6,7 +6,7 @@ export function buildExtras(c){
   const w=(rel,html)=>{const f=path.join(SITE,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);urls.push(BASE+rel);};
   const curOf=rel=>rel==='quiz.html'?'quiz':rel==='compare.html'?'compare':rel.startsWith('guides/')?'shop':null;
   const NAV=(p,rel)=>MENU(p,curOf(rel||''));
-  const FOOT=p=>`<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="${p}about.html">About</a> · <a href="${p}contact.html">Contact</a> · <a href="${p}privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are AI-generated concept images; plans are not for construction.</p></footer>`;
+  const FOOT=p=>`<footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="${p}about.html">About</a> · <a href="${p}contact.html">Contact</a> · <a href="${p}privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are concept images; plans are not for construction.</p></footer>`;
   const shell=({title,desc,rel,depth,body,ld,og})=>{const p='../'.repeat(depth);const canon=BASE+rel;
     return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="p:domain_verify" content="556be4e3145e0a1281252e42b33db627"/><meta name='impact-site-verification' value='a941e5ab-d446-4764-b1ca-0a5f19848af3'>
@@ -126,7 +126,7 @@ ${sect('Bedroom essentials',top('Bedroom',6))}${sect('Living room essentials',to
   const trs=sorted.map(m=>`<tr><th scope="row"><a href="${urlOf(m)}">${esc(m.n)}</a></th><td class="num">${m.sqft}</td><td>${esc(m.dim)}</td><td>${room(m,'Living room')}</td><td>${room(m,'Bedroom')}</td><td>${room(m,'Kitchen')}</td><td>${esc(O.LOOKS[m.look].n)}</td><td>${esc(best[m.id]||'')}</td></tr>`).join('');
   const cb=`${crumbs('./','Compare models')}<h1>Compare all 12 backyard ADU models</h1><p class="lead">Size, footprint and room sizes side by side, from the 420 sq ft Tiny House to the 650 sq ft Farmhouse. Every model has one bedroom and one bathroom. Tap a name for its pictures, plan and furnishing list.</p>
 <div class="tablewrap"><table class="cmp"><thead><tr><th>Model</th><th>Sq ft</th><th>Footprint</th><th>Living room</th><th>Bedroom</th><th>Kitchen</th><th>Look</th><th>Good for</th></tr></thead><tbody>${trs}</tbody></table></div>
-<p class="mut small">Furnishing costs are similar across models because every home gets a full list: roughly ${usd(pages[0].lo)}–${usd(pages[0].hi)} for the balanced list on each page. Concept plans for design inspiration, not for construction. Pictures are AI-generated concept images.</p>
+<p class="mut small">Furnishing costs are similar across models because every home gets a full list: roughly ${usd(pages[0].lo)}–${usd(pages[0].hi)} for the balanced list on each page. Concept plans for design inspiration, not for construction. Pictures are concept images.</p>
 <p><a class="btn" href="quiz.html">Not sure? Take the 1-minute quiz</a></p>`;
   w('compare.html',shell({title:'Compare 12 Backyard ADU Models by Size, Footprint and Room Sizes',desc:'A side-by-side table of 12 backyard ADU concept models from 420 to 650 sq ft: footprint, living room, bedroom and kitchen sizes, style and best use.',rel:'compare.html',depth:0,body:cb}));
   // ---------- quiz ----------
@@ -150,7 +150,7 @@ function show(){const el=$('quiz');if(step>=Q.length){done();return;}const q=Q[s
  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans.push(q.a[+b.dataset.i][0]);step++;show();});}
 function done(){$('quiz').hidden=true;const [use,room,look,size]=ans;
  const sc=M.map(m=>({m,s:(USE[use][m.id]||0)+(ROOM[room][m.id]||0)+(m.look===look?4:0)+(SZ(m)===size?3:0)})).sort((a,b)=>b.s-a.s||a.m.sqft-b.m.sqft).slice(0,3);
- $('result').hidden=false;$('result').innerHTML='<h2>Your best matches</h2><div class="mcs">'+sc.map((x,i)=>'<a class="mc" href="'+x.m.url+'"><img src="img/'+x.m.id+'-ext.jpg" alt="'+x.m.n+' backyard ADU, AI-generated concept image" width="435" height="240"><b>'+(i?'':'Best match: ')+x.m.n+'</b><span>'+x.m.sqft+' sq ft · '+x.m.dim+'</span></a>').join('')+'</div><p class="mut small">A playful guide, not design or legal advice. Concept plans, not for construction; check your city\\'s ADU rules and setbacks.</p><p><button type="button" class="btn" id="again">Start over</button> <a class="btn ghost" href="compare.html">Compare all 12</a></p>';
+ $('result').hidden=false;$('result').innerHTML='<h2>Your best matches</h2><div class="mcs">'+sc.map((x,i)=>'<a class="mc" href="'+x.m.url+'"><img src="img/'+x.m.id+'-ext.jpg" alt="'+x.m.n+' backyard ADU, concept image" width="435" height="240"><b>'+(i?'':'Best match: ')+x.m.n+'</b><span>'+x.m.sqft+' sq ft · '+x.m.dim+'</span></a>').join('')+'</div><p class="mut small">A playful guide, not design or legal advice. Concept plans, not for construction; check your city\\'s ADU rules and setbacks.</p><p><button type="button" class="btn" id="again">Start over</button> <a class="btn ghost" href="compare.html">Compare all 12</a></p>';
  $('again').onclick=()=>{step=0;ans=[];$('result').hidden=true;$('quiz').hidden=false;show();};}
 show();
 </script>`;
