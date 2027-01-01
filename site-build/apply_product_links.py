@@ -4,7 +4,7 @@
 1. Open data/product-links.csv and paste a REAL, CHECKED Amazon product URL (with ?tag=homedesign0bc-20) into the last column.
 2. Run:  python3 site-build/apply_product_links.py          (from the site folder)
 3. Run:  node site-build/build_models.mjs .                 (rebuilds the model and guide pages)
-The home page reads product-links.js directly; the built pages bake the links in.
+The customizer reads product-links.js directly; the built pages bake the links in.
 
 A pasted URL replaces the Amazon search link for that item on every model, look and page, so pick a product that suits
 the item in general (neutral finish, common size). Rows left blank keep their search link.
@@ -17,7 +17,7 @@ TAG = 'homedesign0bc-20'
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 src = os.path.join(root, 'data', 'product-links.csv')
 out = os.path.join(root, 'product-links.js')
-keys = set(re.findall(r"\n  \['([a-z0-9]+)',", open(os.path.join(root, 'index.html'), encoding='utf8').read()))
+keys = set(re.findall(r"\n  \['([a-z0-9]+)',", open(os.path.join(root, 'customize.html'), encoding='utf8').read()))
 
 links, errors = {}, []
 for n, row in enumerate(csv.reader(open(src, encoding='utf8')), 1):

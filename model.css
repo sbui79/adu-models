@@ -112,3 +112,22 @@ details.room>:not(summary){margin-left:16px;margin-right:16px}
 details.room>.items{margin-bottom:14px}
 details.bpd{padding:0}details.bpd>summary{min-height:48px;display:flex;align-items:center;padding:8px 16px}details.bpd .bp{border-radius:0 0 12px 12px;border:0}
 .foldbar{margin:8px 0}.foldbar .btn{padding:8px 16px}
+/* Shared editorial palette and compact disclosure groups */
+:root{--bg:#fbf9f5;--surface:#fffefa;--ink:#28261f;--muted:#655f55;--line:#dedad1;--accent:#3b4936;--soft:#eeece3}
+body{font-family:'Helvetica Neue',Arial,sans-serif}
+.bar{padding:16px 4%;background:var(--bg);position:relative}
+.brand,h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em}
+.brand{font-size:1.5rem}h2{font-size:1.8rem}.bar nav a{color:var(--ink);font-size:14px}.bar nav a:hover{color:#974b2e}
+.btn,.ln a.amz,.pin-room{border-radius:40px}
+.pin-room{display:inline-flex;font:500 14px Arial,sans-serif;background:#b51e28;color:#fff;padding:12px 19px;text-decoration:none;align-items:center;justify-content:center;align-self:center;min-height:44px}
+.finance-note{color:var(--muted);font-size:14px;margin:10px 0}
+.optional-group>summary,details.inpic>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:15px 0;min-height:48px;font-weight:600}
+.optional-group>summary:after,details.inpic>summary:after{content:'+';font:22px Arial}
+.optional-group[open]>summary:after,details.inpic[open]>summary:after{content:'−'}
+.optional-group>summary::-webkit-details-marker{display:none}
+#top5,#ideas:has(.optional-group){background:transparent;padding:0 14px;border:1px solid var(--line);border-radius:12px}
+#rooms .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal .hot,.lbwrap .hot{border:1px solid white;background:#fffdf8ef;color:#28251d;width:28px;height:28px;box-shadow:0 0 0 4px #fff5,0 1px 7px #0004}
+.gal .hot:before,.lbwrap .hot:before{inset:-3px}
+.gal .hot.on,.lbwrap .hot.on{background:#914328;color:white}
+@media(max-width:780px){#rooms .gal{grid-template-columns:1fr}.bar nav{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:5px}.bar nav a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}}

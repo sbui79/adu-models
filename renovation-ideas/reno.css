@@ -101,3 +101,11 @@ footer .note{margin:6px 0}
   .itab tr{position:relative;padding-left:52px}
   .itab td.no{position:absolute;left:12px;top:10px;width:auto;padding:0;display:block}
 }
+.rfig figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 6px 2px;font-size:13px;line-height:1.4}
+.rfig figcaption a{flex:none}
+.rfig .hot{width:30px;height:30px;font-size:14px;color:#28231f;border:0;background:#fffdf7;box-shadow:0 0 0 4px #ffffff70,0 2px 7px #0005}
+.rfig .hot.on,.rfig .hot:hover{background:#944629;color:white}
+.rfig .hot:before{inset:-4px}
+.shopbox .sgroup{padding:0;margin:0}
+.idea-block h2 .num{font:500 14px/1.9 Arial;vertical-align:middle}
+@media(max-width:490px){.rfig .hot{width:26px;height:26px;font-size:13px}.rfig figcaption{flex-wrap:wrap}}

@@ -2,7 +2,7 @@
 // URLs already pasted in the CSV are kept. Usage: node export_top_items.mjs <site-dir>
 import fs from 'fs'; import vm from 'vm'; import path from 'path';
 const SITE=path.resolve(process.argv[2]||'..');
-const src=fs.readFileSync(path.join(SITE,'index.html'),'utf8').split('\n');
+const src=fs.readFileSync(path.join(SITE,'customize.html'),'utf8').split('\n');
 const s0=src.findIndex(l=>l.startsWith('const $=id=>document.getElementById')), s1=src.findIndex(l=>l.startsWith('/* ---------- item pictures'));
 const stub=new Proxy(function(){},{get:()=>stub,apply:()=>stub,set:()=>true});
 const ctx={document:stub,window:stub,console,location:{hash:''}}; vm.createContext(ctx);

@@ -4,7 +4,7 @@ import fs from 'fs'; import vm from 'vm'; import path from 'path'; import {execS
 const SITE=path.resolve(process.argv[2]||'../adu-models');
 const BASE='https://sbui79.github.io/adu-models/';
 const TODAY=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
-const src=fs.readFileSync(path.join(SITE,'index.html'),'utf8').split('\n');
+const src=fs.readFileSync(path.join(SITE,'customize.html'),'utf8').split('\n');
 const s0=src.findIndex(l=>l.startsWith('const $=id=>document.getElementById'));
 const s1=src.findIndex(l=>l.startsWith('/* ---------- item pictures'));
 const stub=new Proxy(function(){},{get:()=>stub,apply:()=>stub,set:()=>true});
@@ -48,7 +48,7 @@ for(const m of O.MODELS){
 const HC=${JSON.stringify(HC).replace(/</g,'\\u003c')},card=document.getElementById('hotcard');let open=null,tm=null,pin=false;
 function e(t,x,c){const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n}
 function hide(f){clearTimeout(tm);if(pin&&!f)return;card.hidden=true;open=null;pin=false;document.querySelectorAll('.hot.on').forEach(b=>b.classList.remove('on'))}
-function show(b,p){clearTimeout(tm);const d=HC[b.dataset.k];if(!d)return;if(open!==b){open=b;pin=false;card.textContent='';const x=e('button','×','hc-x');x.type='button';x.setAttribute('aria-label','Close');x.onclick=()=>hide(true);const h=e('div',null,'hc-head');const t=e('div',null,'hc-t');t.append(e('b',d.n),e('span',d.m,'mut'),e('span',d.p,'hc-price'));h.append(t,x);card.append(h);if(d.pl)card.append(e('p',d.pl,'hc-place'));card.append(e('div','Shop this kind of item','hc-lab'));const l=e('div',null,'ln');d.l.forEach(a=>{const n=e('a',a[0],a[3]||'');n.href=a[1];n.target='_blank';n.rel=a[2];l.append(n)});const sl=e('a','See it in the list','hc-see');sl.href='#it-'+b.dataset.k;sl.onclick=ev=>{ev.preventDefault();hide(true);window.closeLb&&window.closeLb(true);window.openItem&&window.openItem(b.dataset.k)};card.append(l,sl,e('p','Amazon buttons are affiliate links; I earn from qualifying purchases. Pictures show the kind of item, not an exact product.','hc-note'));card.hidden=false;document.querySelectorAll('.hot').forEach(y=>y.classList.toggle('on',y===b))}
+function show(b,p){clearTimeout(tm);const d=HC[b.dataset.k];if(!d)return;if(open!==b){open=b;pin=false;card.textContent='';const x=e('button','×','hc-x');x.type='button';x.setAttribute('aria-label','Close');x.onclick=()=>hide(true);const h=e('div',null,'hc-head');const t=e('div',null,'hc-t');t.append(e('b',d.n),e('span',d.m,'mut'),e('span',d.p,'hc-price'));h.append(t,x);card.append(h);if(d.pl)card.append(e('p',d.pl,'hc-place'));card.append(e('div','Shop this kind of item','hc-lab'));const l=e('div',null,'ln');d.l.forEach(a=>{const n=e('a',a[0],a[3]||'');n.href=a[1];n.target='_blank';n.rel=a[2];l.append(n)});const sl=e('a','See it in the list','hc-see');sl.href='#it-'+b.dataset.k;sl.onclick=ev=>{ev.preventDefault();hide(true);window.closeLb&&window.closeLb(true);window.openItem&&window.openItem(b.dataset.k)};card.append(l,sl,e('p','As an Amazon Associate I earn from qualifying purchases. Links show similar items.','hc-note'));card.hidden=false;document.querySelectorAll('.hot').forEach(y=>y.classList.toggle('on',y===b))}
 if(p)pin=true;const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-16);card.style.width=w+'px';card.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+'px';let top=r.bottom+10;if(top+card.offsetHeight>innerHeight-8)top=Math.max(8,r.top-card.offsetHeight-10);card.style.top=top+'px'}
 const later=()=>{clearTimeout(tm);tm=setTimeout(()=>hide(false),260)};
 window.bindHot=b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onmouseleave=later;b.onblur=later;b.onclick=ev=>{ev.stopPropagation();(open===b&&pin)?hide(true):show(b,true)}};window.hideHot=hide;
@@ -77,7 +77,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide(true)});docum
     ['Housewarming gifts','housewarming gift ideas','housewarming gifts for new home'],
   ];
   const ideaHtml=IDEAS.map(([h,d,qq])=>{const e=encodeURIComponent(qq);return `<div class="idea"><b>${esc(h)}</b><span class="mut">${esc(d)}</span><span class="ln">${O.storeKeys('a').map(s=>`<a class="amz" href="${esc(O.STORES[s][1](e,null))}" rel="sponsored noopener" target="_blank">${O.STORES[s][0]}</a>`).join('')}</span></div>`;}).join('');
-  // Top 5 to buy first: edit TOP5 to change the strip (keys come from ITEMS in index.html).
+  // Top 5 to buy first: edit TOP5 to change the strip (keys come from ITEMS in customize.html).
   const TOP5=[['mattress','Order first: it has to arrive and air out before the first night.'],['bed','Sets the bedroom layout; check the frame against the bedroom size above.'],['sofa','The biggest living room piece. Tape out its footprint before you order.'],['fridge','Large appliances often have the longest delivery wait and set the kitchen layout.'],['rug','Anchors the living room; choose it before the small decor.']];
   const top5=TOP5.map(([k,why])=>items.find(r=>r.k===k)?[items.find(r=>r.k===k),why]:null).filter(Boolean).map(([i,why],n)=>{
     const amz=O.storeKeys(i.stores).includes('a')?`<a class="amz" href="${esc(O.STORES.a[1](encodeURIComponent(i.q),i.k))}" rel="sponsored noopener" target="_blank" aria-label="Amazon: ${esc(i.name)}">Amazon</a>`:'';
@@ -162,7 +162,7 @@ ${NAV('../',null)}
 <section id="more"><h2>More backyard ADU models</h2><div class="mcs">${others}</div></section>
 </main>
 <footer><p>ADU and Interior Designs · concept images and plans for design inspiration · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p><p class="small">As an Amazon Associate I earn from qualifying purchases. Pictures are concept images; plans are not for construction.</p></footer>
-${LB}${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
+${LB}${hotJs}<script src="../calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="../studio/share.js" defer></script></body></html>`;
   fs.writeFileSync(path.join(SITE,urlOf(m)),html);
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});
 }
@@ -170,7 +170,7 @@ fs.writeFileSync(path.join(SITE,'models/_pages.json'),JSON.stringify(pages,null,
 const EX=(await import('./extras.mjs')).buildExtras({O,SITE,BASE,esc,usd,pages,urlOf,slug,dimsOf,TODAY,ITEMS:O.ITEMS,fill:O.fill});
 const PDFS=Object.fromEntries(EX.pdfs.map(p=>[p.id,p.file]));
 // sitemap + robots + 404
-const urls=[BASE,...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(path.join(SITE,'ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>BASE+'ideas/'+f),...EX.urls,...(fs.existsSync(path.join(SITE,'data/calculator_urls.json'))?JSON.parse(fs.readFileSync(path.join(SITE,'data/calculator_urls.json'),'utf8')):[]),...(fs.existsSync(path.join(SITE,'renovation-ideas'))?[BASE+'renovation-ideas/',...fs.readdirSync(path.join(SITE,'renovation-ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>BASE+'renovation-ideas/'+f)]:[]),BASE+'about.html',BASE+'contact.html',BASE+'privacy.html'];
+const urls=[BASE,BASE+"customize.html",...fs.readdirSync(path.join(SITE,"looks")).filter(f=>f.endsWith(".html")).map(f=>BASE+"looks/"+f),...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(path.join(SITE,'ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>BASE+'ideas/'+f),...EX.urls,...(fs.existsSync(path.join(SITE,'data/calculator_urls.json'))?JSON.parse(fs.readFileSync(path.join(SITE,'data/calculator_urls.json'),'utf8')):[]),...(fs.existsSync(path.join(SITE,'renovation-ideas'))?[BASE+'renovation-ideas/',...fs.readdirSync(path.join(SITE,'renovation-ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>BASE+'renovation-ideas/'+f)]:[]),BASE+'about.html',BASE+'contact.html',BASE+'privacy.html'];
 fs.writeFileSync(path.join(SITE,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('built',pages.length,'pages;',urls.length,'sitemap urls');
