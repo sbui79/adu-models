@@ -35,3 +35,10 @@ section[id]{scroll-margin-top:110px}
 @media(max-width:640px){.stickyshop{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;justify-content:center;align-items:center;min-height:48px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
   body:has(.stickyshop) footer{padding-bottom:84px}}
 main>.roomcards+h2{margin-top:30px}
+/* model pages: third picture column on wide screens, hero text level with the top of the picture */
+@media(min-width:900px){.gal{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+@media(min-width:760px){.hero:has(>.heroimg){align-items:start}}
+/* phones: the floor plan opens at a readable size, starting top left, and is dragged around */
+@media(max-width:640px){#lb{grid-template-columns:minmax(0,1fr)}
+  #lb .lb-body.pan{display:block;justify-items:start;align-self:stretch;overflow:auto;-webkit-overflow-scrolling:touch}
+  .lbwrap.pan{width:820px;max-width:none}.lbwrap.pan img{width:820px;max-width:none;max-height:none}}

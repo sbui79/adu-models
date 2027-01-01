@@ -132,9 +132,8 @@ def idea_page(slug):
     links = "".join(f'<a class="idea" href="{s}.html"><b>{E(n)}</b></a>' for s, n in names.items())
     body = f"""</head><body>{nav("ideas")}<main><nav class="crumbs" aria-label="Breadcrumb"><a href="../">{BRAND}</a> › <a href="./">Layout ideas</a> › <span>{E(h1)}</span></nav>
 <h1>{E(h1)}</h1><p class="lead">{E(lead)}</p>
-<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links that open a search for that kind of item.</p>
 <div class="ideatop"><figure class="diafig"><div class="dia">{svg}</div><figcaption>Concept diagram, drawn to scale</figcaption>{save(rel, img, title + ". " + desc + " Concept diagram of common rules of thumb, not for construction.")}</figure>
-<section id="shop" class="ideashop"><h2>Shop this layout</h2><ul class="items compact">{items}</ul></section></div>
+<section id="shop" class="ideashop"><h2>Shop this layout</h2><p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links that open a search for that kind of item.</p><ul class="items compact">{items}</ul></section></div>
 <section id="rules"><h2>Rules of thumb</h2>{rules}</section>
 {room_cards("See it in a finished room", AI_NOTE, rooms)}
 <section id="extras"><h2>Small pieces that finish it</h2><ul class="items compact two">{more}</ul></section>
@@ -198,6 +197,17 @@ def guide_index():
         t = t.replace(f'<a class="idea" href="{s}.html"><b>', f'<a class="idea pic" href="{s}.html"><img src="../{src}" alt="" width="480" height="360" loading="lazy"><b>')
     write(p, t)
 
+DISC = block("disc", '<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links.</p>')
+def after_heading(t, pat):
+    """Disclosure directly under the heading the shop bar lands on, above the first button."""
+    t, n = re.subn(pat, lambda m: m[1] + DISC, strip(t, "disc"), count=1); assert n == 1, pat
+    return t
+# phones: a picture without + markers (the floor plan) opens wider than the screen, to drag around
+LB_OLD = r"""body.textContent='';body.appendChild(c);cap.textContent=fig.querySelector('figcaption').textContent.split(' · ')[0]+(layer?' · tap a + to shop it':'');
+lb.hidden=false;"""
+LB_NEW = r"""body.textContent='';body.classList.toggle('pan',!layer);c.classList.toggle('pan',!layer);body.appendChild(c);cap.textContent=fig.querySelector('figcaption').textContent.split(' · ')[0]+(layer?' · tap a + to shop it':matchMedia('(max-width:640px)').matches?' · drag to see the whole '+(fig.classList.contains('planfig')?'plan':'picture'):'');
+lb.hidden=false;body.scrollTop=body.scrollLeft=0;"""
+
 # ---------- model pages ----------
 SMALL = ["throws","hooks","bathmat","canisters","towels","baskets","hangers","doormat"]
 def model(p):
@@ -210,11 +220,16 @@ def model(p):
                if f'href="../index.html#{mid}">Change the style' not in t else lambda m: m[0], t, count=1, flags=re.S)
     # floor plan before the shopping strip: visitors from floor plan pins see the plan, then what to buy for it
     plan = re.search(r'<section id="plan">.*?</section>\n?', t, re.S)[0]; t = t.replace(plan, ""); t = one(t, '<section id="top5"', plan + '<section id="top5"')
+    t = re.sub(r'(<figure class="planfig">(?:(?!</figure>).)*?<img [^>]*?) loading="lazy"', r"\1", t, count=1, flags=re.S)
+    t = after_heading(t, r'(<section id="top5"[^>]*><h2>[^<]*</h2>)')
+    t = t.replace("As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links and open a search for this kind of item in the finish shown, not one exact product. Prices are estimates.",
+                  "Amazon buttons open a search for this kind of item in the finish shown, not one exact product. Prices are estimates.")
+    if LB_NEW not in t: t = one(t, LB_OLD, LB_NEW)
     # save links: one per room picture and one for the plan
     def fig(m):
         f = m[0]; im = re.search(r'src="\.\./(img/[^"]+)"', f)[1]; label = re.sub(r" · .*", "", re.sub("<[^>]+>", "", re.search(r"<figcaption>(.*?)</figcaption>", f, re.S)[1]))
         what = f"{name} ADU floor plan, {size}, with room sizes. Concept plan, not for construction." if "-plan" in im else f"{label} of the {name}, a {size} backyard ADU concept. AI-generated image with a furnishing list and sizes."
-        return f.replace("</figure>", save(rel, PINS.get(os.path.basename(im)[:-4], im), what) + "</figure>")
+        return f.replace("</figure>", save(rel + ("#plan" if "-plan" in im else ""), PINS.get(os.path.basename(im)[:-4], im), what) + "</figure>")
     t = re.sub(r'<figure(?: class="planfig")?><div class="hotwrap".*?</figure>', fig, t, flags=re.S)
     li = ""
     for k in SMALL:
@@ -222,14 +237,14 @@ def model(p):
         li += f'<li><div class="it"><b>{m[1]}</b><span class="mut">{m[2]}</span></div><div class="ln">{m[3].replace(">Amazon</a>", f""" aria-label="{m[1]} on Amazon (opens in new tab)">Shop on Amazon</a>""")}</div></li>'
     small = f'<section id="small"><h2>Small finishing pieces</h2><p class="mut">Easy first buys in this home\'s colors. Amazon buttons are affiliate links and open a search for that kind of item.</p><ul class="items compact two">{li}</ul></section>'
     t = one(t, '<section id="furnish"', block("small", small) + '<section id="furnish"')
-    n = g1(r'<p class="lead">(\d+) pieces', t)
-    t = one(t, "</main>", "</main>" + block("sticky", f'<a class="stickyshop" href="#top5">Shop this home · {n} pieces</a>'))
+    t = one(t, "</main>", "</main>" + block("sticky", '<a class="stickyshop" href="#top5">Shop this home: start with 5</a>'))
     write(p, t)
 
 # ---------- renovation pages ----------
 def reno(slug):
     p = f"renovation-ideas/{slug}.html"; t = strip(read(p), "save"); t = social(p, t)
     t = t if "growth.css" in t else one(t, '<link rel="stylesheet" href="reno.css">', '<link rel="stylesheet" href="reno.css"><link rel="stylesheet" href="../growth.css">')
+    t = after_heading(t, r'(<section id="shop"><h2>[^<]*</h2>)')
     for k, l in looks(slug).items():
         # the small jump pictures used to load the full-size files
         th = thumb(slug, k); t = re.sub(rf'(<a href="#idea-{k}"><img src=")[^"]+(")', rf'\g<1>{th.replace("renovation-ideas/", "")}\g<2>', t, count=1)

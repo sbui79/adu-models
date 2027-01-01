@@ -36,6 +36,8 @@ const embed=(defaultCity)=>JSON.stringify({dataAsOf:data.data_as_of,defaultCity:
 
 const head=(o)=>`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- send only the site address as referrer: calculator addresses hold the visitor's choices, and pages linked from here report the referrer to Pinterest and GoatCounter -->
+<meta name="referrer" content="strict-origin">
 <meta name="p:domain_verify" content="556be4e3145e0a1281252e42b33db627"/><meta name='impact-site-verification' value='a941e5ab-d446-4764-b1ca-0a5f19848af3'>
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}"><link rel="canonical" href="${o.canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canon}">
