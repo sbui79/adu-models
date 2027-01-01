@@ -47,3 +47,9 @@ test('no_onload is set, and the query sent to GoatCounter keeps only campaign pa
   assert.equal(w.__aduSafeSearch('?model=cottage&sqft=600'),'');
   assert.equal(w.__aduSafeSearch('?Utm_Source=a&city=x'),'?Utm_Source=a');
 });
+
+test('referrer is sent without calculator choices',()=>{
+  const ref='https://sbui79.github.io/adu-models/calculator/oakland.html?city=oakland&model=cottage&sqft=600#r';
+  const w=load('/adu-models/models/cottage-600-sq-ft-adu.html','',{get_data(){return {r:ref,q:''}},count(){}});
+  w.aduTrack('amazon_click'); assert.equal(w.goatcounter.get_data({}).r,'https://sbui79.github.io/adu-models/calculator/oakland.html');
+});

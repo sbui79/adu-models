@@ -10,7 +10,6 @@ const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.ge
 const TODAY=process.env.BUILD_DATE||localDate(); // local date, not UTC
 const core=require(path.join(ROOT,'calculator/calc-core.js'));
 const data=JSON.parse(fs.readFileSync(path.join(ROOT,'data/cities.json'),'utf8'));
-const PTAG=fs.readFileSync(path.join(ROOT,'site-build/ptag.html'),'utf8');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const usd=core.usd, K=v=>usd(core.roundK(v));
 
@@ -30,12 +29,14 @@ models.sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
 fs.writeFileSync(path.join(ROOT,'data/models.json'),JSON.stringify(models,null,1)+'\n');
 
 const DISCLAIMER='Planning estimate, not a quote. Building an ADU needs permit drawings from a licensed professional. Check with your city before you plan. Ranges, not promises.';
-const AI_LINE='All model pictures and plans on this site are AI-generated concept images and concept plans for design inspiration, not for construction.';
+const AI_LINE='All model pictures and plans on this site are concept images and concept plans for design inspiration, not for construction.';
 const slimCity=c=>({city:c.city,slug:c.slug,county:c.county,cost_per_sqft:c.cost_per_sqft,design_pct:c.design_pct,city_fees_pct:c.city_fees_pct,rent:c.rent,fees:c.fees});
 const embed=(defaultCity)=>JSON.stringify({dataAsOf:data.data_as_of,defaultCity:defaultCity||null,cities:data.cities.map(slimCity),models:models.map(m=>({key:m.key,name:m.name,sqft:m.sqft,url:m.url,checklist:m.checklist}))}).replace(/</g,'\\u003c');
 
 const head=(o)=>`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- send only the site address as referrer: calculator addresses hold the visitor's choices, and pages linked from here report the referrer to Pinterest and GoatCounter -->
+<meta name="referrer" content="strict-origin">
 <meta name="p:domain_verify" content="556be4e3145e0a1281252e42b33db627"/><meta name='impact-site-verification' value='a941e5ab-d446-4764-b1ca-0a5f19848af3'>
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}"><link rel="canonical" href="${o.canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canon}">

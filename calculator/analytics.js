@@ -1,7 +1,9 @@
 /* Event hooks for the ADU calculator and model pages. Sends events to GoatCounter (no cookies) when its script is loaded.
    If GoatCounter is blocked or not loaded, everything still works and events are only kept in memory (window.__aduEvents).
-   Events: calc_start, calc_complete, calc_print, cta_kit_click, cta_model_click, cta_builder_click, cta_calc_click (model page button).
+   Events: calc_start, calc_complete, calc_print, cta_kit_click, cta_model_click, cta_builder_click, cta_calc_click (model page button),
+           save_click (Save to Pinterest), amazon_click (any Amazon button).
    Sent to GoatCounter: the event name plus the page path only, e.g. "calc_complete-calculator-san-jose". Event paths never start with "/".
+   The referring page address is sent without its query or fragment.
    Never sent: square feet, city/model choices, or any typed text. Those stay in memory (props) for tests only.
    Local testing: GoatCounter ignores localhost. Open any page with ?gclocal=1 to allow it (this file sets allow_local before count.js loads).
    Add ?adudebug=1 to see events in the console. Load this file BEFORE the GoatCounter count.js tag. */
@@ -33,7 +35,12 @@
     if (!gc || typeof gc.count !== 'function' || typeof gc.get_data !== 'function') return false;
     booted = true;
     var orig = gc.get_data;
-    gc.get_data = function (v) { var d = orig.call(gc, v); d.q = safeSearch(w.location.search); return d; };
+    gc.get_data = function (v) {
+      var d = orig.call(gc, v); d.q = safeSearch(w.location.search);
+      // The referrer can be one of our calculator addresses, with the visitor's choices in it: send it without query or fragment.
+      if (d.r) d.r = String(d.r).split(/[?#]/)[0];
+      return d;
+    };
     gc.count({ path: w.location.pathname }); // the pageview: explicit path, no query string
     return true;
   }
@@ -71,5 +78,8 @@
   w.document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest && e.target.closest('[data-adu-event]');
     if (el) w.aduTrack(el.getAttribute('data-adu-event'), {});
+    // Amazon buttons: count that one was tapped on this page. The product, search text and link are never sent.
+    var s = e.target && e.target.closest && e.target.closest('a[href^="https://www.amazon.com/"]');
+    if (s) w.aduTrack('amazon_click', {});
   }, true);
 })(window);

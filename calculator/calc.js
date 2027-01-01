@@ -99,7 +99,7 @@
     });
     if (s >= 750) { var big = el('li', 'Size warning: this size is 750 sq ft or more. The state rule that bars impact fees applies only below 750 sq ft, so impact fees may apply and are NOT included in these numbers. Ask your city.'); big.className = 'disclaimer'; ul.appendChild(big); }
     out.appendChild(ul);
-    var pr = el('p', 'Printed or saved ' + new Date().toISOString().slice(0, 10) + ' from ' + location.href.split('#')[0] + '. AI-generated concept images and plans on this site are for design inspiration, not for construction.', 'printonly small');
+    var pr = el('p', 'Printed or saved ' + new Date().toISOString().slice(0, 10) + ' from ' + location.href.split('#')[0] + '. Concept images and plans on this site are for design inspiration, not for construction.', 'printonly small');
     out.appendChild(pr);
 
     // CTAs
