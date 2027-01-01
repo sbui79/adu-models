@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Traffic and shopping patch for the built pages. Safe to re-run: each added block sits between <!--g:name--> markers and is replaced, not stacked.
-Run from anywhere:  python3 -I site-build/growth_patch.py [--analytics]
+Run from anywhere:  python3 -I site-build/growth_patch.py [--date YYYY-MM-DD]
 Run it again after site-build/build_models.mjs or a renovation rebuild, because those write pages without these blocks.
 Needs macOS `sips` for the small look thumbnails (only made when missing). Standard library only, no network."""
 import glob, html, json, os, re, subprocess, sys
@@ -234,7 +234,7 @@ def reno(slug):
         t = re.sub(rf'(<p class="lookcta"><a class="shoplook" href="#look-{k}">.*?</a>)', lambda m: m[1] + block("save", s), t, count=1, flags=re.S)
     write(p, t)
 
-# ---------- measurement (separate switch: changes what the privacy page must say) ----------
+# ---------- measurement: if pages are added here, privacy.html must name them ----------
 GC = '<script src="{d}calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 def analytics():
     fs = ["index.html","compare.html","quiz.html"] + [f for d in ("guides","ideas","renovation-ideas") for f in sorted(glob.glob(d + "/*.html"))]
@@ -254,7 +254,7 @@ if __name__ == "__main__":
     for p in ("index.html","compare.html","quiz.html","renovation-ideas/index.html"): write(p, social(p, read(p)))
     for p in ("index.html","ideas/compact-coffee-station.html"):  # affiliate links that were missing rel="sponsored"
         write(p, re.sub(r'(<a (?![^>]*rel=)[^>]*href="https://www\.amazon\.com/[^"]*"[^>]*)>', r'\1 rel="sponsored noopener" target="_blank">', read(p)))
-    if "--analytics" in sys.argv: analytics()
+    analytics()
     if "--date" in sys.argv:
         d, t = sys.argv[sys.argv.index("--date") + 1], read("sitemap.xml"); assert re.fullmatch(r"\d{4}-\d\d-\d\d", d)
         write("sitemap.xml", re.sub(r"(<loc>[^<]*/(?:models|ideas|guides|renovation-ideas)/[^<]*</loc><lastmod>)[^<]+", rf"\g<1>{d}", t))
