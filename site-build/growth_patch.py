@@ -20,7 +20,7 @@ def one(t, old, new):
     assert t.count(old) == 1, (t.count(old), old[:90]); return t.replace(old, new)
 def amazon(q): return f"https://www.amazon.com/s?k={quote(q)}&amp;tag={TAG}"
 def save(page, media, desc):
-    u = "https://www.pinterest.com/pin/create/button/?url=" + quote(SITE + page + ("&" if "?" in page else "?") + "utm_source=pinterest&utm_medium=social&utm_campaign=site-save", safe="") \
+    u = "https://www.pinterest.com/pin/create/button/?url=" + quote(SITE + page, safe="") \
         + "&media=" + quote(media if media.startswith("http") else SITE + media, safe="") + "&description=" + quote(desc[:480], safe="")
     return f'<a class="pinsave" data-adu-event="save_click" href="{E(u)}" target="_blank" rel="noopener nofollow" aria-label="Save to Pinterest: {E(desc.split(".")[0][:90])} (opens in new tab)">Save to Pinterest</a>'
 
