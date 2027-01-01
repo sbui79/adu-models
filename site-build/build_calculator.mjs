@@ -10,7 +10,6 @@ const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.ge
 const TODAY=process.env.BUILD_DATE||localDate(); // local date, not UTC
 const core=require(path.join(ROOT,'calculator/calc-core.js'));
 const data=JSON.parse(fs.readFileSync(path.join(ROOT,'data/cities.json'),'utf8'));
-const PTAG=fs.readFileSync(path.join(ROOT,'site-build/ptag.html'),'utf8');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const usd=core.usd, K=v=>usd(core.roundK(v));
 

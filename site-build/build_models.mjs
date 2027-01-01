@@ -20,7 +20,6 @@ const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 const slug=m=>`${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${m.sqft}-sq-ft-adu`;
 const urlOf=m=>`models/${slug(m)}.html`;
 const dimsOf=f=>{try{const o=execSync(`sips -g pixelWidth -g pixelHeight "${f}"`).toString();return [+/pixelWidth: (\d+)/.exec(o)[1],+/pixelHeight: (\d+)/.exec(o)[1]];}catch(e){return [600,400];}};
-const PTAG=fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname),'ptag.html'),'utf8');
 const ROOM_ORDER=['Living','Kitchen','Bedroom','Bath','Play','Entry','Outdoor','Extras'];
 fs.mkdirSync(path.join(SITE,'models'),{recursive:true});
 const pages=[];
@@ -126,7 +125,7 @@ if(location.hash.indexOf('#it-')===0)window.openItem(location.hash.slice(4));els
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="stylesheet" href="../model.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-${PTAG}</head><body>
+</head><body>
 ${NAV('../',null)}
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">ADU and Interior Designs</a> › <span>${esc(m.n)} ${m.sqft} sq ft</span></nav>
@@ -168,7 +167,7 @@ ${LB}${hotJs}<script src="../calculator/analytics.js"></script><script data-goat
   pages.push({id:m.id,n:m.n,sqft:m.sqft,dim:m.dim,url:urlOf(m),lo,hi});
 }
 fs.writeFileSync(path.join(SITE,'models/_pages.json'),JSON.stringify(pages,null,1));
-const EX=(await import('./extras.mjs')).buildExtras({O,SITE,BASE,esc,usd,PTAG,pages,urlOf,slug,dimsOf,TODAY,ITEMS:O.ITEMS,fill:O.fill});
+const EX=(await import('./extras.mjs')).buildExtras({O,SITE,BASE,esc,usd,pages,urlOf,slug,dimsOf,TODAY,ITEMS:O.ITEMS,fill:O.fill});
 const PDFS=Object.fromEntries(EX.pdfs.map(p=>[p.id,p.file]));
 // sitemap + robots + 404
 const urls=[BASE,...pages.map(p=>BASE+p.url),BASE+'ideas/',...fs.readdirSync(path.join(SITE,'ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>BASE+'ideas/'+f),...EX.urls,...(fs.existsSync(path.join(SITE,'data/calculator_urls.json'))?JSON.parse(fs.readFileSync(path.join(SITE,'data/calculator_urls.json'),'utf8')):[]),...(fs.existsSync(path.join(SITE,'renovation-ideas'))?[BASE+'renovation-ideas/',...fs.readdirSync(path.join(SITE,'renovation-ideas')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>BASE+'renovation-ideas/'+f)]:[]),BASE+'about.html',BASE+'contact.html',BASE+'privacy.html'];

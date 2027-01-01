@@ -1,7 +1,7 @@
 // Extra pages: compare, quiz, shopping guides (rooms + gifts), printable checklists (PDF). Called from build_models.mjs.
 import fs from 'fs'; import path from 'path'; import {execSync} from 'child_process'; import {NAV as MENU} from './nav.mjs';
 export function buildExtras(c){
-  const {O,SITE,BASE,esc,usd,PTAG,pages,urlOf,slug,dimsOf,TODAY,ITEMS,fill}=c;
+  const {O,SITE,BASE,esc,usd,pages,urlOf,slug,dimsOf,TODAY,ITEMS,fill}=c;
   const urls=[]; const CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const w=(rel,html)=>{const f=path.join(SITE,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);urls.push(BASE+rel);};
   const curOf=rel=>rel==='quiz.html'?'quiz':rel==='compare.html'?'compare':rel.startsWith('guides/')?'shop':null;
@@ -14,7 +14,7 @@ export function buildExtras(c){
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${BASE}${og||'img/m1-ext.jpg'}"><meta property="og:url" content="${canon}">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="stylesheet" href="${p}model.css">${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}
-${PTAG}</head><body>${NAV(p,rel)}<main>${(depth===1&&rel!=='guides/')?body.replace(/(<p class="lead">[\s\S]*?<\/p>)/,'$1<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links.</p>'):body}</main>${FOOT(p)}</body></html>`;};
+</head><body>${NAV(p,rel)}<main>${(depth===1&&rel!=='guides/')?body.replace(/(<p class="lead">[\s\S]*?<\/p>)/,'$1<p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links.</p>'):body}</main>${FOOT(p)}</body></html>`;};
   const crumbs=(p,label)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="${p}">ADU and Interior Designs</a> › <span>${esc(label)}</span></nav>`;
   const links=(stores,q,k)=>O.storeKeys(stores).map(s=>{const [nm,f]=O.STORES[s];return `<a${s==='a'?' class="amz"':''} href="${esc(f(encodeURIComponent(q),k))}" rel="${s==='a'?'sponsored ':''}noopener" target="_blank">${nm}</a>`;}).join('');
   const DISC='<p class="mut small"><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links. Prices and sizes are estimates and vary by product.</p>';

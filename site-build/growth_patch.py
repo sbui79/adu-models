@@ -100,7 +100,6 @@ def nav(active): # same header as every other page, taken from a guide page so i
     h = re.search(r'<header class="bar">.*?</header>', read("guides/index.html"), re.S)[0].replace(' aria-current="page"', "")
     return one(h, f'href="../{active}/"', f'href="../{active}/" aria-current="page"')
 FOOT = re.search(r"<footer>.*?</footer>", read("guides/index.html"), re.S)[0]
-PTAG = re.search(r"<!-- Pinterest Tag -->.*?<!-- end Pinterest Tag -->", read("guides/index.html"), re.S)[0]
 VERIFY = re.search(r'<meta name="p:domain_verify"[^>]*>', read("guides/index.html"))[0]
 def head(path, title, desc, img, kind="article", crumbs=()):
     url = SITE + path
@@ -114,7 +113,6 @@ def head(path, title, desc, img, kind="article", crumbs=()):
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="stylesheet" href="../model.css"><link rel="stylesheet" href="../growth.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{PTAG}
 """
 g1 = lambda p, t: re.search(p, t, re.S)[1]
 def idea_page(slug):
