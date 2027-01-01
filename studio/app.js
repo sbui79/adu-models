@@ -51,9 +51,9 @@ function render(){
   const terms=field.value.toLowerCase().trim().split(/\s+/);
   const rows=catalog.filter(([name,url,img,kind,words])=>showSaved?saved.has(url):terms.every(t=>(name+' '+kind+' '+words).toLowerCase().includes(t)));
   results.replaceChildren();
-  $('#status').textContent=showSaved?(rows.length?'Saved in this browser':'Tap a heart on a room or ADU to save it here.'):(rows.length?rows.length+' results':'Try another room, piece or plan size.');
+  $('#status').textContent=showSaved?(rows.length?'Saved in this browser':'Tap a heart on a room or ADU to save it here.'):(rows.length?rows.length+(rows.length===1?' result':' results'):'Try another room, piece or plan size.');
   for(const [name,url,img,kind] of rows){
-    const row=node('article'),a=node('a'),label=node('span',name);a.href=local(url);
+    const row=node('article'),a=node('a'),label=node('span',name.split(' · ')[0]);a.href=local(url);
     if(img){const image=node('img');image.loading='lazy';image.src=local(img);image.alt='';a.append(image)}
     label.append(node('small',kind));a.append(label);row.append(a);
     if(img&&/^(looks|models)\//.test(url)){

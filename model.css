@@ -131,3 +131,7 @@ body{font-family:'Helvetica Neue',Arial,sans-serif}
 .gal .hot:before,.lbwrap .hot:before{inset:-3px}
 .gal .hot.on,.lbwrap .hot.on{background:#914328;color:white}
 @media(max-width:780px){#rooms .gal{grid-template-columns:1fr}.bar nav{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:5px}.bar nav a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}}
+/* Preserve separate hit areas for adjacent objects in narrow ADU galleries. */
+.hotwrap:has(img[src$="/m2-living.jpg"]) .hot[data-k="plant"]{left:48%!important;top:63%!important}
+.hotwrap:has(img[src$="/m3-living.jpg"]) .hot[data-k="pendants"]{left:78%!important;top:24%!important}
+.hotwrap:has(img[src$="/m10-living.jpg"]) .hot[data-k="stools"]{left:64%!important;top:61%!important}
