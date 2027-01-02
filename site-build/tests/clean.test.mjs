@@ -35,3 +35,4 @@ test('177 model page markers, and each opens an item on its page',()=>{let n=0; 
   for(const f of all.filter(f=>f.startsWith('models/'))){const t=read(f); for(const [,k] of t.matchAll(/class="hot"[^>]*data-k="(\w+)"/g)){n++; assert.ok(t.includes(`id="it-${k}"`),f+' '+k);}} assert.equal(n,177);
   for(const [p,ks] of Object.entries({'m2-kitchen':'dishwasher','m6-living':'toaster curtains','m8-living':'coffeemaker','m9-living':'hood coffeemaker','m10-living':'dishwasher','m11-living':'coffeemaker','m12-living':'sidetable curtains dishwasher'})) for(const k of ks.split(' ')) assert.ok(at(p,k),p+' '+k);
   for(const [p,k] of [['m3-living','pendants'],['m7-living','pendants'],['m10-living','stools'],['m11-living','kettle'],['m12-living','stools'],['m1-bath','sconce']]) assert.ok(!at(p,k),p+' '+k);});
+test('plan pages open the five starter pieces',()=>{assert.match(read('studio/share.js'),/id==='top5'\)section\.querySelector\('details'\)\.open=true/);});
