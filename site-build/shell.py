@@ -13,7 +13,7 @@ def icon(name):
     return f'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{name}"/></svg>'
 symbols='<svg style="position:absolute;width:0;height:0" aria-hidden="true">'+''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k,v in icons.items())+'</svg>'
 brand='''<svg width="44" height="38" viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 38h46M7 38V17L24 4l18 13v21M15 38V20L32 7l16 12M24 38V23h10v15M24 4v9"/></svg>ADU <i>&amp;</i> Interiors'''
-MENU=[('Room ideas','#rooms'),('ADU plans','#browse'),('Shopping guides','guides/')]
+MENU=[('Room ideas','#rooms'),('ADU plans','#browse'),('Design Studio','design-studio/'),('Shopping guides','guides/')]
 TOOLS=[('Stage a room photo','stager-studio.html'),('Customize an ADU','customize.html'),('Find your plan','quiz.html'),('Compare ADUs','compare.html'),('Cost calculator','calculator/'),('Layout guides','ideas/')]
 FOOT=[('About','about.html'),('Contact','contact.html'),('Privacy','privacy.html'),('All room ideas','renovation-ideas/'),('Shopping guides','guides/')]
 def base(page):
@@ -27,7 +27,7 @@ def header(page):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="frame mast"><a class="brand" href="{p or './'}">{brand}</a>
 <nav id="nav" aria-label="Main">{links(MENU)}
-<details><summary>Design tools {icon('down')}</summary><div>{links(TOOLS)}</div></details></nav>
+<details><summary>More tools {icon('down')}</summary><div>{links(TOOLS)}</div></details></nav>
 <div class="actions"><button type="button" id="search" aria-label="Search designs">{icon('search')}</button><button type="button" id="saved" aria-label="Saved designs">{icon('heart')}<span>Saved</span><b hidden></b></button><button type="button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}</button></div></div></header><!--/shell:top-->'''
 def footer(page):
     p=base(page)

@@ -47,3 +47,5 @@
 @media(max-width:390px){:is(.site-head,.site-foot) .brand{font-size:21px}.site-head .actions{gap:2px}.site-head .mast .brand svg{width:28px}}
 @media(prefers-reduced-motion:reduce){:is(.site-head,.site-foot,#library) *{transition:none!important}}
 @media print{.skip,.site-head,.site-foot div,#library,#toast{display:none!important}}
+@media(min-width:961px) and (max-width:1250px){.site-head .mast{width:94%}.site-head nav{gap:17px;font-size:14px}.site-head .actions{gap:10px}.site-head .brand{font-size:24px}}
+@media(min-width:961px) and (max-width:1030px){.site-head #saved span{display:none}}

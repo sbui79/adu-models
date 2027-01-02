@@ -6,6 +6,13 @@ const local = path => new URL(path, root).href;
 const node = (tag,text) => { const el=document.createElement(tag); if(text)el.textContent=text;return el };
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const menu = $('#menu'), nav = $('#nav'), library = $('#library'), field = $('#library input'), results=$('#results'), status=$('#library-status');
+// Let previously built pages offer the new studio until their next full rebuild.
+if(!nav.querySelector('a[href$="design-studio/"]')){
+  const studio=node('a','Design Studio');studio.href=local('design-studio/');
+  nav.insertBefore(studio,nav.children[2]||null);
+  const label=nav.querySelector('summary')?.firstChild;
+  if(label?.nodeType===3)label.nodeValue='More tools ';
+}
 function closeMenu(){
   nav.classList.remove('show'); menu.setAttribute('aria-expanded',false); $('#nav details').open=false;
 }

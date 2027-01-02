@@ -13,7 +13,7 @@ def one(t, a, b): assert t.count(a) == 1, (t.count(a), a[:70]); return t.replace
 def cut(t, pat): m = re.search(pat, t, re.S); assert m, pat; return t.replace(m[0], "", 1), m[0]
 
 DISC = "As an Amazon Associate I earn from qualifying purchases."
-KINDS = {"models": "model", "ideas": "idea", "guides": "guide", "renovation-ideas": "reno", "calculator": "calc", "looks": "studio"}
+KINDS = {"models": "model", "ideas": "idea", "guides": "guide", "renovation-ideas": "reno", "calculator": "calc", "looks": "studio", "design-studio": "studio"}
 ROOTKIND = {"index.html": "studio", "customize.html": "cz", "stager-studio.html": "stager", "compare.html": "compare", "quiz.html": "quiz"}
 def kind(p):
     if p == "ideas/compact-coffee-station.html": return "coffee"

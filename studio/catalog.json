@@ -474,5 +474,47 @@
   "",
   "Design tool",
   ""
+ ],
+ [
+  "Style quiz",
+  "design-studio/style-quiz.html",
+  "studio/golden-hour.webp",
+  "Design Studio",
+  "Choose your favorite rooms and finishes for a personal palette and a matching design."
+ ],
+ [
+  "Room budget",
+  "design-studio/budget.html",
+  "studio/linen-bedroom-sm.webp",
+  "Design Studio",
+  "Pick a room and a spending limit. Swap pieces and adjust your plan as you go."
+ ],
+ [
+  "Furniture planner",
+  "design-studio/planner.html",
+  "studio/small-space-sm.webp",
+  "Design Studio",
+  "Draw a room to scale, move furniture and spot pieces that won’t fit."
+ ],
+ [
+  "Mood board",
+  "design-studio/mood-board.html",
+  "studio/green-kitchen-sm.webp",
+  "Design Studio",
+  "Combine room photos, furniture and color swatches into a board you can save or share."
+ ],
+ [
+  "Size calculators",
+  "design-studio/calculators.html",
+  "studio/fireside-sm.webp",
+  "Design Studio",
+  "Size a rug, hang curtains, test a dining table and more with eight quick calculators."
+ ],
+ [
+  "Design Studio",
+  "design-studio/",
+  "studio/library-office-sm.webp",
+  "Free design tools",
+  "style quiz furniture budget mood board calculators planner"
  ]
 ]
