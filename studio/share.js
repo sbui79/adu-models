@@ -28,6 +28,8 @@
   for(const id of ['top5','small','ideas']){
     const section=document.getElementById(id);
     if(section)fold(section,section.querySelector('h2'),id==='top5'?'Five pieces to start with':id==='small'?'Small finishing pieces':'More ideas by category');
+    // The five starter pieces stay open so some shopping links show without a tap.
+    if(section&&id==='top5')section.querySelector('details').open=true;
   }
   for(const block of document.querySelectorAll('.idea-block')){
     const list=block.querySelector('.inpic');
