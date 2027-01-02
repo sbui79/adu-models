@@ -96,10 +96,8 @@ IDEAS = {  # slug: (room looks, small add-on pieces as (name, search), related i
 "laundry-nook-clearances": ([R("laundry-and-utility-rooms",1), R("laundry-and-utility-rooms",4), R("laundry-and-utility-rooms",3)],
   [("Anti-vibration pads","washing machine anti vibration pads"),("Wall-mounted drying rack","wall mounted drying rack laundry"),("Slim rolling laundry cart","slim rolling laundry cart")], ["what-a-swing-door-costs","entry-drop-zone","closet-hanging-heights"]),
 }
-def nav(active): # same header as every other page, taken from a guide page so it can never drift
-    h = re.search(r'<header class="bar">.*?</header>', read("guides/index.html"), re.S)[0].replace(' aria-current="page"', "")
-    return one(h, f'href="../{active}/"', f'href="../{active}/" aria-current="page"')
-FOOT = re.search(r"<footer>.*?</footer>", read("guides/index.html"), re.S)[0]
+def nav(active): return '<header class="bar"></header>'  # the real header and footer come from shell.py, added by clean_patch.py at the end
+FOOT = "<footer></footer>"
 VERIFY = re.search(r'<meta name="p:domain_verify"[^>]*>', read("guides/index.html"))[0]
 def head(path, title, desc, img, kind="article", crumbs=()):
     url = SITE + path
@@ -214,8 +212,8 @@ def model(p):
     t = re.sub(r'<a class="pinsave".*?</a>', "", t, flags=re.S); t = social(p, css(t))
     name = g1(r"<h1>The (.*?): a", t); size = g1(r'<p class="chips"><span>(\d+ sq ft)</span>', t)
     mid = g1(r'class="heroimg" src="\.\./img/(m\d+)-ext\.jpg"', t); calc = re.search(r'<a class="btn ghost" data-adu-event="cta_calc_click".*?</a>', t)[0]
-    t = re.sub(r'<p class="cta">.*?</p>', f'<p class="cta"><a class="btn" href="#top5">Shop this home\'s furniture</a><a class="btn ghost" href="#plan">See the floor plan</a>{calc}</p>\n    <p class="small"><a href="../index.html#{mid}">Change the style or budget of this list</a></p>'
-               if f'href="../index.html#{mid}">Change the style' not in t else lambda m: m[0], t, count=1, flags=re.S)
+    t = re.sub(r'<p class="cta">.*?</p>', f'<p class="cta"><a class="btn" href="#top5">Shop this home\'s furniture</a><a class="btn ghost" href="#plan">See the floor plan</a>{calc}</p>\n    <p class="small"><a href="../customize.html#{mid}">Change the style or budget of this list</a></p>'
+               if f'href="../customize.html#{mid}">Change the style' not in t else lambda m: m[0], t, count=1, flags=re.S)
     # floor plan before the shopping strip: visitors from floor plan pins see the plan, then what to buy for it
     plan = re.search(r'<section id="plan">.*?</section>\n?', t, re.S)[0]; t = t.replace(plan, ""); t = one(t, '<section id="top5"', plan + '<section id="top5"')
     t = re.sub(r'(<figure class="planfig">(?:(?!</figure>).)*?<img [^>]*?) loading="lazy"', r"\1", t, count=1, flags=re.S)
@@ -253,7 +251,7 @@ def reno(slug):
 # ---------- measurement: if pages are added here, privacy.html must name them ----------
 GC = '<script src="{d}calculator/analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 def analytics():
-    fs = ["index.html","compare.html","quiz.html"] + [f for d in ("guides","ideas","renovation-ideas") for f in sorted(glob.glob(d + "/*.html"))]
+    fs = ["index.html","customize.html","compare.html","quiz.html"] + [f for d in ("guides","ideas","renovation-ideas") for f in sorted(glob.glob(d + "/*.html"))]
     for p in fs:
         t = read(p)
         if "goatcounter.com/count" not in t:
@@ -267,11 +265,13 @@ if __name__ == "__main__":
     for p in sorted(glob.glob("models/*.html")): model(p)
     for p in sorted(glob.glob("renovation-ideas/*.html")):
         if not p.endswith("index.html"): reno(os.path.basename(p)[:-5])
-    for p in ("index.html","compare.html","quiz.html","renovation-ideas/index.html"): write(p, social(p, read(p)))
-    for p in ("index.html","ideas/compact-coffee-station.html"):  # affiliate links that were missing rel="sponsored"
+    for p in ("index.html","customize.html","compare.html","quiz.html","renovation-ideas/index.html"): write(p, social(p, read(p)))
+    for p in ("customize.html","ideas/compact-coffee-station.html"):  # affiliate links that were missing rel="sponsored"
         write(p, re.sub(r'(<a (?![^>]*rel=)[^>]*href="https://www\.amazon\.com/[^"]*"[^>]*)>', r'\1 rel="sponsored noopener" target="_blank">', read(p)))
     analytics()
     if "--date" in sys.argv:
         d, t = sys.argv[sys.argv.index("--date") + 1], read("sitemap.xml"); assert re.fullmatch(r"\d{4}-\d\d-\d\d", d)
         write("sitemap.xml", re.sub(r"(<loc>[^<]*/(?:models|ideas|guides|renovation-ideas)/[^<]*</loc><lastmod>)[^<]+", rf"\g<1>{d}", t))
     print(sum(read(p) != t for p, t in before.items()), "files changed")
+    import subprocess  # shared header, footer and design go on last
+    subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean_patch.py"), "--root", os.getcwd()], check=True)

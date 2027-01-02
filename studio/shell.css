@@ -1,0 +1,49 @@
+/* Header, menu, search, Saved and footer, shared by every page. The HTML comes from site-build/shell.py, the behaviour from studio/app.js.
+   Everything is scoped to the four shell parts, so this file can sit beside any page's own stylesheet. */
+.site-head,.site-foot,#library,#toast{--paper:#fbf9f5;--ink:#28261f;--rust:#944629;--line:#dedad1;--muted:#686258;--serif:Georgia,'Times New Roman',serif;--pad:5.3vw;font:16px/1.5 'Helvetica Neue',Arial,sans-serif;letter-spacing:normal;color:var(--ink);text-align:left}
+:is(.site-head,.site-foot,#library) *{box-sizing:border-box}
+:is(.site-head,.site-foot,#library) :is(a,button,summary){color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+:is(.site-head,#library) button{font:inherit;background:none;border:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;filter:none}
+:is(.site-head,.site-foot,#library) :is(a,button,summary):focus-visible{outline:3px solid #d77547;outline-offset:4px}
+:is(.site-head,#library,#toast)[hidden],:is(.site-head,#library) [hidden]{display:none!important}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:0;top:-100px;z-index:20;background:white;color:#28261f;padding:15px}.skip:focus{left:0;top:0}
+.site-head{display:block;position:relative;z-index:5;margin:0;padding:0;max-width:none;background:var(--paper);border-bottom:1px solid #0001}
+.site-head .mast{display:flex;align-items:center;justify-content:space-between;gap:20px;height:82px;width:min(100% - 2 * var(--pad),1540px);margin:auto;padding:0;border:0}
+:is(.site-head,.site-foot) .brand{display:flex;align-items:center;min-height:0;padding:0;margin:0;font:400 clamp(25px,2vw,36px)/1.06 var(--serif);letter-spacing:-.055em;white-space:nowrap}
+.site-head .brand{font-size:clamp(25px,2vw,36px)}
+:is(.site-head,.site-foot) .brand svg{margin-right:11px;color:var(--rust);flex:none}:is(.site-head,.site-foot) .brand i{margin:0 .14em}
+.site-head nav,.site-head .actions{display:flex;align-items:center;gap:clamp(18px,2.6vw,50px);font-size:15px;font-weight:500;margin:0}
+.site-head nav :is(a,summary):hover,.site-head .actions button:hover,.site-foot a:hover{color:var(--rust)}
+.site-head nav a{display:inline;min-height:0;padding:0;border:0;font-size:inherit;font-weight:inherit}
+.site-head details{position:relative;background:none;border:0;border-radius:0;margin:0;padding:0}
+.site-head summary{display:flex;align-items:center;gap:6px;list-style:none;min-height:0;padding:0;font:inherit;justify-content:flex-start}.site-head summary::-webkit-details-marker{display:none}.site-head summary::after{content:none}
+.site-head summary .ico{width:15px}.site-head details[open]>summary .ico{transform:rotate(180deg)}
+.site-head nav details div{position:absolute;right:-24px;top:40px;padding:12px;background:var(--paper);box-shadow:0 10px 35px #1811072b;border-radius:12px;width:225px}
+.site-head nav details a{display:block;padding:10px 14px;border-radius:6px}.site-head nav details a:hover{background:#eeeae2}
+.site-head .actions{gap:18px}.site-head .actions button{gap:8px;height:44px;min-width:32px}.site-head .actions b{color:white;background:var(--rust);font-size:11px;padding:2px 6px;border-radius:100px}.site-head #menu{display:none}
+.site-head #saved:has(b:not([hidden])) .ico{color:var(--rust);fill:currentColor}
+.site-foot{display:block;width:auto;max-width:none;margin:0;background:#282b21;color:var(--paper);padding:46px 0;border:0}
+.site-foot .frame{width:min(100% - 2 * var(--pad),1540px);margin:auto}.site-foot .brand svg{color:#dcc3ab}
+.site-foot .frame>div{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;margin:22px 0}.site-foot .frame>div a{display:inline;padding:0;min-height:0;line-height:inherit}
+.site-foot p{font-size:14px;max-width:85ch;color:#dfdbd3;margin:0}.site-foot a:hover{color:#dfb897}
+/* Search and saved designs */
+#library{width:min(570px,94vw);max-height:82dvh;border:0;border-radius:20px;background:var(--paper);padding:28px}
+#library::backdrop{background:#17140e80}body:has(#library[open]){overflow:hidden}
+#library .line{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 20px}#library h2{margin:0;font:400 32px/1.06 var(--serif);letter-spacing:-.04em;color:inherit}
+#library .close,#library .save{width:40px;height:40px;border-radius:50%;background:var(--paper)}
+#library .save[aria-pressed=true] .ico,#library .save:hover .ico{color:var(--rust);fill:currentColor}
+#library input{font:inherit;color:inherit;background:#fff;padding:13px;border-radius:10px;border:1px solid #aaa59b;width:100%}
+#library p{max-width:none}#library-status{margin:16px 0;font-size:14px;color:var(--muted)}#results article,#results a{display:flex;align-items:center;gap:13px;min-height:60px}
+#results article{border-top:1px solid var(--line);padding:5px 0;background:none}#results a{flex:1}#results a:hover{color:var(--rust)}
+#results img{display:block;object-fit:cover;height:58px;width:74px;border-radius:6px}#results small{display:block;color:var(--muted);font-size:smaller}
+#toast{position:fixed;z-index:22;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#292b20;color:white;border-radius:24px}
+@media(max-width:1120px){.site-head,.site-foot,#library{--pad:4vw}.site-head nav{gap:20px;font-size:14px}}
+@media(max-width:960px){.site-head #menu{display:flex}.site-head nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:15px var(--pad) 24px;box-shadow:0 20px 26px #0002}.site-head nav.show{display:block}
+.site-head nav :is(a,summary),.site-head nav details a{display:flex;align-items:center;min-height:44px}.site-head nav details div{position:static;box-shadow:none;padding:0 8px;width:100%}.site-head .mast{height:70px}}
+@media(max-width:720px){.site-head,.site-foot,#library{--pad:5vw}.site-head .mast{height:66px;gap:4px}:is(.site-head,.site-foot) .brand{font-size:23px}:is(.site-head,.site-foot) .brand svg{width:33px;margin-right:7px}
+.site-head .actions{gap:6px}.site-head .actions .ico{width:21px}.site-head .actions span{display:none}.site-head .actions b{position:absolute;top:8px;margin-left:21px}
+#library{padding:19px}#library .line{gap:8px;flex-wrap:nowrap}#library h2{font-size:27px}}
+@media(max-width:390px){:is(.site-head,.site-foot) .brand{font-size:21px}.site-head .actions{gap:2px}.site-head .mast .brand svg{width:28px}}
+@media(prefers-reduced-motion:reduce){:is(.site-head,.site-foot,#library) *{transition:none!important}}
+@media print{.skip,.site-head,.site-foot div,#library,#toast{display:none!important}}

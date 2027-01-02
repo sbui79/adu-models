@@ -13,7 +13,7 @@
     img.dataset.pinUrl=url.href;
     const a=document.createElement('a');
     a.href='https://www.pinterest.com/pin/create/button/?'+new URLSearchParams({
-      url:url.href,media:img.src,description:title+'. '+img.alt+' · AI concept with affiliate links.'
+      url:url.href,media:img.src,description:title+'. '+img.alt+' · Concept image with affiliate links.'
     });
     a.className='pin-room';a.dataset.aduEvent='save_click';a.target='_blank';a.rel='noopener';a.textContent='Save to Pinterest';container.append(a);
   }
@@ -56,7 +56,8 @@
     const el=document.getElementById(location.hash.slice(1));
     if(!el)return;
     const list=el.closest('details')||el.querySelector(':scope > .optional-group');
-    if(list){list.open=true;el.scrollIntoView({block:'start'})}
+    if(list)list.open=true;
+    el.scrollIntoView({block:'start'}) // folding moved the page after the browser had jumped to the link
   }
   addEventListener('hashchange',reveal);reveal();
   document.addEventListener('click',e=>{

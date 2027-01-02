@@ -1,19 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 :root{--bg:#eef1ef;--surface:#fff;--ink:#17201d;--muted:#5b6762;--line:#d3d9d6;--accent:#2f6f62;--soft:#e1ebe7}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;line-height:1.15;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Helvetica Neue',Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;margin:0}
 h1{font-size:clamp(1.7rem,5.5vw,2.6rem);letter-spacing:-.01em}h2{font-size:1.5rem;margin:0 0 12px}h3{font-size:1.1rem;margin:18px 0 6px}
 a{color:var(--accent)}img{max-width:100%;height:auto;display:block}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{font:700 1.1rem 'Bricolage Grotesque',sans-serif;text-decoration:none;color:var(--ink)}
+.brand{font:700 1.1rem Georgia,serif;text-decoration:none;color:var(--ink)}
 .bar nav{display:flex;gap:14px;flex-wrap:wrap}.bar nav a{text-decoration:none;font-weight:500;font-size:.95rem}
 html,body{overflow-x:hidden}main{max-width:1040px;margin:0 auto;padding:16px 16px 40px}
 section{margin:32px 0}
 .crumbs{font-size:.85rem;color:var(--muted)}.crumbs a{color:var(--muted)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}
 .heroimg{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--soft);object-fit:cover}
-.eyebrow{font:500 .78rem 'IBM Plex Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.eyebrow{font:500 .78rem 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0}.chips span{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.85rem;font-weight:500}
 .lead{font-size:1.05rem;margin:8px 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
@@ -87,7 +86,7 @@ a.idea{text-decoration:none;color:inherit}a.idea:hover{border-color:var(--accent
 .hotlayer .hot{pointer-events:auto}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(12,18,16,.94);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px))}
 #lb[hidden]{display:none}
-.lb-x{justify-self:end;min-height:44px;min-width:44px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:#17201d;color:#fff;font:600 1rem 'IBM Plex Sans',sans-serif;cursor:pointer}
+.lb-x{justify-self:end;min-height:44px;min-width:44px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:#17201d;color:#fff;font:600 1rem 'Helvetica Neue',Arial,sans-serif;cursor:pointer}
 .lb-body{min-height:0;min-width:0;width:100%;display:grid;place-items:center;overflow:auto}
 .lbwrap{position:relative;width:fit-content;max-width:100%;line-height:0}
 .lbwrap img{width:auto;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);height:auto;border-radius:8px;background:#fff}
@@ -133,5 +132,3 @@ body{font-family:'Helvetica Neue',Arial,sans-serif}
 @media(max-width:780px){#rooms .gal{grid-template-columns:1fr}.bar nav{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:5px}.bar nav a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}}
 /* Preserve separate hit areas for adjacent objects in narrow ADU galleries. */
 .hotwrap:has(img[src$="/m2-living.jpg"]) .hot[data-k="plant"]{left:48%!important;top:63%!important}
-.hotwrap:has(img[src$="/m3-living.jpg"]) .hot[data-k="pendants"]{left:78%!important;top:24%!important}
-.hotwrap:has(img[src$="/m10-living.jpg"]) .hot[data-k="stools"]{left:64%!important;top:61%!important}
