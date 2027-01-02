@@ -137,7 +137,7 @@ ${NAV('../',null)}
     <p class="chips"><span>${m.sqft} sq ft</span><span>${esc(m.dim)}</span><span>1 bed</span><span>1 bath</span><span>${esc(L.n)} look</span></p>
     <p class="lead">${esc(m.d)}</p>
     <p class="mut small disc1">As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain search links.</p>
-    <p class="cta"><a class="btn" href="../index.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">Bay Area build cost estimate</a></p>
+    <p class="cta"><a class="btn" href="../customize.html#${m.id}">Customize and shop this home</a><a class="btn ghost" href="#furnish">See the furnishing list</a><a class="btn ghost" data-adu-event="cta_calc_click" href="../calculator/?model=${m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">Bay Area build cost estimate</a></p>
     <p class="mut small">Estimated to furnish: about ${usd(lo)}–${usd(hi)} for the standard list below (the same list is used for every model; a smaller home may need fewer pieces).</p>
   </div>
 </section>
@@ -152,7 +152,7 @@ ${NAV('../',null)}
 </section>
 <section id="furnish"><h2>Furnish the ${esc(m.n)}, room by room</h2>
   <p><a class="btn" href="../downloads/${slug(m)}-furnishing-checklist.pdf">Download the free printable checklist (PDF)</a></p>
-  <p class="lead">${items.length} pieces in the ${esc(L.n.toLowerCase())} look, roughly ${usd(lo)}–${usd(hi)} in total. Want a different style, a tighter budget or a kids' corner? <a href="../index.html#${m.id}">Customize this list</a>.</p>
+  <p class="lead">${items.length} pieces in the ${esc(L.n.toLowerCase())} look, roughly ${usd(lo)}–${usd(hi)} in total. Want a different style, a tighter budget or a kids' corner? <a href="../customize.html#${m.id}">Customize this list</a>.</p>
   <p class="foldbar"><button type="button" class="btn ghost" id="fold-all" data-open="0">Open all rooms</button></p>
   ${shop}
   <p class="mut small"><b>Affiliate disclosure:</b> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are affiliate links; Home Depot buttons are plain searches. Prices and sizes are estimates and vary by product.</p>

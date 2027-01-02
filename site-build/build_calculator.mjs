@@ -2,7 +2,7 @@
 // and the sitemap entries. Run AFTER build_city_data.py.
 // Usage (from the repo root): node site-build/build_calculator.mjs
 // Re-running gives the same output (apart from the sitemap lastmod date).
-import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
+import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {execFileSync} from 'child_process'; import {NAV} from './nav.mjs';
 const require=createRequire(import.meta.url);
 const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const BASE='https://sbui79.github.io/adu-models/';
@@ -17,7 +17,7 @@ const usd=core.usd, K=v=>usd(core.roundK(v));
 const models=[];
 for(const f of fs.readdirSync(path.join(ROOT,'models')).filter(f=>f.endsWith('-sq-ft-adu.html'))){
   const t=fs.readFileSync(path.join(ROOT,'models',f),'utf8');
-  const h=/<h1>The ([^:<]+): a (\d+) sq ft backyard ADU<\/h1>/.exec(t); const id=/index\.html#(m\d+)"/.exec(t);
+  const h=/<h1>The ([^:<]+): a (\d+) sq ft backyard ADU<\/h1>/.exec(t); const id=/class="heroimg" src="\.\.\/img\/(m\d+)-ext\.jpg"/.exec(t);
   if(!h||!id) throw new Error('cannot read model page '+f);
   const name=h[1].trim(), sqft=+h[2];
   const key=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -44,7 +44,7 @@ const head=(o)=>`<!doctype html>
 <link rel="stylesheet" href="calc.css">
 <script type="application/ld+json">${JSON.stringify(o.ld)}</script>
 </head><body>
-<header class="bar"><a class="brand" href="../">ADU and Interior Designs</a><nav aria-label="Site"><a href="../#browse">12 models</a><a href="../compare.html">Compare</a><a href="./">Cost calculator</a><a href="../quiz.html">Quiz</a><a href="../guides/">Shopping guides</a><a href="../ideas/">Layout ideas</a><a href="../renovation-ideas/">Renovation ideas</a></nav></header>`;
+${NAV('../','calc')}`;
 
 function staticTable(c){
   const rows=models.map(m=>{const r=core.estimate(c,m.sqft,'any',20);
@@ -111,7 +111,7 @@ ${c?staticTable(c):''}
 </main>
 ${footer()}
 <script type="application/json" id="adu-data">${embed(c&&c.slug)}</script>
-<script src="calc-core.js"></script><script src="analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="calc.js"></script>
+<script src="calc-core.js"></script><script src="analytics.js"></script><script data-goatcounter="https://adu-interiordesigns.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="calc.js"></script>
 </body></html>
 `;
 }
@@ -127,3 +127,5 @@ for(const u of urls){ x=x.replace('</urlset>',`<url><loc>${u}</loc><lastmod>${TO
 fs.writeFileSync(sm,x);
 fs.writeFileSync(path.join(ROOT,'data/calculator_urls.json'),JSON.stringify(urls,null,1)+'\n');
 console.log('built',urls.length,'calculator pages;',models.length,'models; sitemap urls added:',added);
+// shared header, footer and design (always last)
+execFileSync('python3',['-I',path.join(ROOT,'site-build/clean_patch.py'),'--root',ROOT],{stdio:'inherit'});

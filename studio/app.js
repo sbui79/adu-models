@@ -5,12 +5,12 @@ const root = new URL('../',document.currentScript.src);
 const local = path => new URL(path, root).href;
 const node = (tag,text) => { const el=document.createElement(tag); if(text)el.textContent=text;return el };
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
-const menu = $('#menu'), nav = $('#nav'), library = $('#library'), field = $('input'), results=$('#results');
+const menu = $('#menu'), nav = $('#nav'), library = $('#library'), field = $('#library input'), results=$('#results'), status=$('#library-status');
 function closeMenu(){
-  nav.classList.remove('show'); menu.setAttribute('aria-expanded',false); $('nav details').open=false;
+  nav.classList.remove('show'); menu.setAttribute('aria-expanded',false); $('#nav details').open=false;
 }
 menu.onclick=()=>{menu.setAttribute('aria-expanded',nav.classList.toggle('show'))};
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,nav')||e.target.closest('nav a'))closeMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#nav')||e.target.closest('#nav a'))closeMenu()});
 let notifyTimer;
 function notify(text){
   clearTimeout(notifyTimer);
@@ -51,7 +51,7 @@ function render(){
   const terms=field.value.toLowerCase().trim().split(/\s+/);
   const rows=catalog.filter(([name,url,img,kind,words])=>showSaved?saved.has(url):terms.every(t=>(name+' '+kind+' '+words).toLowerCase().includes(t)));
   results.replaceChildren();
-  $('#status').textContent=showSaved?(rows.length?'Saved in this browser':'Tap a heart on a room or ADU to save it here.'):(rows.length?rows.length+(rows.length===1?' result':' results'):'Try another room, piece or plan size.');
+  status.textContent=showSaved?(rows.length?'Saved in this browser':'Tap a heart on a room or ADU to save it here.'):(rows.length?rows.length+(rows.length===1?' result':' results'):'Try another room, piece or plan size.');
   for(const [name,url,img,kind] of rows){
     const row=node('article'),a=node('a'),label=node('span',name.split(' · ')[0]);a.href=local(url);
     if(img){const image=node('img');image.loading='lazy';image.src=local(img);image.alt='';a.append(image)}
@@ -66,17 +66,30 @@ function render(){
 async function panel(mode){
   closeMenu();hide();showSaved=mode;field.value='';field.hidden=mode;results.replaceChildren();
   $('#panel-title').textContent=mode?'Saved designs':'Search designs';
-  $('#status').textContent='Loading designs…';library.showModal();if(!mode)field.focus();
+  status.textContent='Loading designs…';library.showModal();if(!mode)field.focus();
   try{catalog ||= await (await fetch(local('studio/catalog.json'))).json();render()}
-  catch{$('#status').textContent='Could not load designs. Close and try again.'}
+  catch{status.textContent='Could not load designs. Close and try again.'}
 }
 $('#saved').onclick=()=>panel(true);$('#search').onclick=()=>panel(false);field.oninput=render;
 library.onclick=e=>{if(e.target===library||e.target.closest('.close,a'))library.close()};
 if(location.hash==='#saved')panel(true);
-all('.filters button').forEach(b=>b.onclick=()=>{
-  all('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+all('#browse .filters button').forEach(b=>b.onclick=()=>{
+  all('#browse .filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   all('[data-area]').forEach(tile=>tile.hidden=b.dataset.size!=='all'&&tile.dataset.area!==b.dataset.size)
 });
+// Homes or floor plans: the same 12 cards, so the size filters keep working. In plan view a card opens the home's floor plan.
+// index.html#floor-plans opens the page on the plans.
+const grid=$('#browse .plans'),views=all('#browse .view button');
+function view(plans){
+  grid.classList.toggle('show-plans',plans);
+  views.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.view==='plans')===plans));
+  grid.querySelectorAll('.tile>a').forEach(a=>{a.hash=plans?'plan':''});
+}
+if(grid&&views.length){
+  views.forEach(b=>b.onclick=()=>view(b.dataset.view==='plans'));
+  const open=()=>{if(location.hash==='#floor-plans'){view(true);$('#browse').scrollIntoView()}};
+  addEventListener('hashchange',open);open();
+}
 // Hotspots follow the source pixels through the responsive cover crop.
 const slides=all('.slide');
 let current=0;
@@ -108,7 +121,7 @@ if(slides.length){
   $('#next').onclick=()=>change(1);$('#prev').onclick=()=>change(-1);
   slides.forEach(s=>s.querySelector('img').addEventListener('load',position));position();
 }
-const tip=$('#tooltip');
+const tip=$('#tooltip')||node('div');
 let active=null,locked=false,timer;
 function hide(){
   clearTimeout(timer);
@@ -123,7 +136,7 @@ function show(b,lock=false){
   close.className='close';close.innerHTML=icon('close');close.setAttribute('aria-label','Close');
   close.onclick=()=>{b.focus({preventScroll:true});hide()};
   a.insertAdjacentHTML('beforeend',icon('out'));a.href=d.url;a.target='_blank';a.rel='sponsored noopener';
-  tip.replaceChildren(close,node('b',d.item),node('small',d.size),a,node('p','As an Amazon Associate I earn from qualifying purchases.'));
+  tip.replaceChildren(close,node('b',d.item),node('small',d.size),node('p','As an Amazon Associate I earn from qualifying purchases.'),a);
   const item=$('.item[data-number="'+d.number+'"]');if(item)item.classList.add('active');
   tip.style.cssText='';
   if(innerWidth>720){
@@ -167,7 +180,7 @@ all('.dot').forEach(b=>{
 tip.onmouseenter=()=>clearTimeout(timer);tip.onmouseleave=later;
 tip.onfocusout=e=>{if(!tip.contains(e.relatedTarget))hide()};
 document.addEventListener('click',e=>{if(!e.target.closest('.dot,#tooltip'))hide()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(active&&tip.contains(document.activeElement))active.focus({preventScroll:true});hide()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.contains(document.activeElement))(menu.offsetWidth?menu:$('#nav summary')).focus();closeMenu();if(active&&tip.contains(document.activeElement))active.focus({preventScroll:true});hide()}});
 addEventListener('scroll',()=>{if(innerWidth>720)hide()},{passive:true});
 addEventListener('resize',()=>{hide();position()});
 if($('#markers'))$('#markers').onclick=e=>{
