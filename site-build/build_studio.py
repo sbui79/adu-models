@@ -139,7 +139,7 @@ for l in looks:
     groups={}
     for j,(a,x,y,d,u) in enumerate(items,1):
         category='Furniture & fixtures'
-        for pattern,label in [('lamp|light|sconce|pendant|lantern|chandelier','Lighting'),('rug|pillow|cushion|throw|curtain','Textiles'),('vase|tree|planter|art|flower|tray|canvas|print|pampas','Decor & plants'),('speaker|monitor|tv|grill|hob|toaster','Appliances & tech')]:
+        for pattern,label in [(r'\b(sofas?|loveseat|coffee table|tv stand|bench)\b','Furniture & fixtures'),(r'\bwall art\b','Decor & plants'),('lamp|light|sconce|pendant|lantern|chandelier','Lighting'),('rug|pillow|cushion|throw|curtain','Textiles'),('vase|tree|planter|art|flower|tray|canvas|print|pampas','Decor & plants'),('speaker|monitor|tv|grill|hob|toaster','Appliances & tech')]:
             if re.search(pattern,a,re.I):
                 category=label
                 break

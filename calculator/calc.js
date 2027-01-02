@@ -57,7 +57,7 @@
     var out = $('result'); out.textContent = ''; $('live').textContent = '';
     var c = cityBy[st.city], s = sqft();
     if (!c || !s) {
-      out.appendChild(el('p', !c ? 'Step 1: pick a city to see its numbers.' : 'Step 2: pick a model (or enter your own size) to see the numbers.', 'empty'));
+      out.appendChild(el('p', !c ? 'Step 1: pick a city to see its numbers.' : 'Now pick a model (or enter your own size) to see the numbers.', 'empty'));
       $('ctas').hidden = true; return;
     }
     var r = core.estimate(c, s, st.finish, st.expense);

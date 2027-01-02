@@ -69,6 +69,7 @@ def add(t, block): # after the last room in the list, before the price note; sma
 
 def reno(t):
     t = t.replace("Concept image by our team, for inspiration", "Concept image, not a photo of a real home").replace("Concept images by our team for design inspiration", "Concept images, not photos of real homes, for design inspiration")
+    t = t.replace("Our team made these pictures; they are not photos of real homes, and the items in them are not specific products.", "These are concept pictures, not photos of real homes, and the items in them are not specific products.")
     t = t.replace('<p class="hint">Tap or hover a numbered marker to shop it</p>', f'<p class="hint">Tap a number to shop that piece. {DISC}</p>')
     # cards use the small pictures that already exist for each page
     def small(m):
