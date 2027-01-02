@@ -1,7 +1,8 @@
 /* Event hooks for the ADU calculator and model pages. Sends events to GoatCounter (no cookies) when its script is loaded.
    If GoatCounter is blocked or not loaded, everything still works and events are only kept in memory (window.__aduEvents).
    Events: calc_start, calc_complete, calc_print, cta_kit_click, cta_model_click, cta_builder_click, cta_calc_click (model page button),
-           save_click (Save to Pinterest), amazon_click (any Amazon button).
+           save_click (Save to Pinterest), amazon_click (any Amazon button),
+           tagroom_photo, tagroom_sample, tagroom_tag (first tag only), tagroom_save, tagroom_print (Tag your room; nothing about the photo or the pieces).
    Sent to GoatCounter: the event name plus the page path only, e.g. "calc_complete-calculator-san-jose". Event paths never start with "/".
    The referring page address is sent without its query or fragment.
    Never sent: square feet, city/model choices, or any typed text. Those stay in memory (props) for tests only.

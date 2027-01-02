@@ -69,7 +69,7 @@ def pages():
 <section class="browse"><h2>Start with a project</h2><div class="projects">'''
             for key,tool,title,info,src,short in tools[1:]:
                 s+=f'<a href="{key}.html"><div><img src="{src}" alt=""></div><h3>{tool}{shell.icon("out")}</h3><p>{info}</p></a>'
-            s+='''</div></section><section class="other"><h2>More planning tools</h2><div class="buttons"><a href="../stager-studio.html">Stage a room photo ↗</a><a href="../quiz.html">Find an ADU plan ↗</a><a href="../customize.html">Customize an ADU ↗</a><a href="../calculator/">Estimate building costs ↗</a></div></section>'''
+            s+='''</div></section><section class="other"><h2>More planning tools</h2><div class="buttons"><a href="../tag-your-room.html">Tag your room ↗</a><a href="../stager-studio.html">Stage a room photo ↗</a><a href="../quiz.html">Find an ADU plan ↗</a><a href="../customize.html">Customize an ADU ↗</a><a href="../calculator/">Estimate building costs ↗</a></div></section>'''
         else:
             tabs=''.join(f'<a href="{k}.html"'+(' aria-current="page"' if k==slug else '')+f'>{n}</a>' for k,n,*_ in tools)
             s+=f'''<div class="rail"><a href="./">{shell.icon("prev")} Design Studio</a><nav aria-label="Design Studio tools">{tabs}</nav></div>

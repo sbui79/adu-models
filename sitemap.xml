@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://sbui79.github.io/adu-models/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/budget.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/calculators.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/mood-board.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/planner.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/design-studio/style-quiz.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://sbui79.github.io/adu-models/tag-your-room.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://sbui79.github.io/adu-models/customize.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://sbui79.github.io/adu-models/looks/fireside.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://sbui79.github.io/adu-models/looks/golden-hour.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -97,10 +104,4 @@
 <url><loc>https://sbui79.github.io/adu-models/about.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://sbui79.github.io/adu-models/contact.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://sbui79.github.io/adu-models/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/style-quiz.html</loc></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/budget.html</loc></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/planner.html</loc></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/mood-board.html</loc></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/calculators.html</loc></url>
-<url><loc>https://sbui79.github.io/adu-models/design-studio/</loc></url>
 </urlset>
