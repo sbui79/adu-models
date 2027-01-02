@@ -1,5 +1,5 @@
 """Build the Design Studio pages from the site's shared navigation and room photography."""
-import json,sys
+import json,sys,hashlib
 from pathlib import Path
 from html import escape
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -17,6 +17,9 @@ def entries():
 def pages():
     folder=root/'design-studio'
     folder.mkdir(exist_ok=True)
+    def asset(name):
+        version=hashlib.sha256((folder/name).read_bytes()).hexdigest()[:10]
+        return f'{name}?v={version}'
     for slug,name,h1,desc,pic,label in [('index','Design Studio','Design Studio','Find your style, lay out your furniture and see how far your budget can go. Five free tools, no sign-up.','../renovation-ideas/img/home-offices-and-libraries/03.jpg','')]+tools:
         hub=slug=='index'
         path='design-studio/'+slug+'.html'
@@ -31,7 +34,7 @@ def pages():
 <link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-{shell.css(path)}<link rel="stylesheet" href="tools.css?v=2">{shell.js(path)}
+{shell.css(path)}<link rel="stylesheet" href="{asset('tools.css')}">{shell.js(path)}
 </head><body>{shell.header(path)}
 <main id="main" class="ds">'''
         if hub:
@@ -47,6 +50,6 @@ def pages():
             s+=f'''<div class="rail"><a href="./">{shell.icon("prev")} Design Studio</a><nav aria-label="Design Studio tools">{tabs}</nav></div>
 <h1>{h1}</h1><div id="workspace" data-tool="{slug}"><p>{desc}</p><noscript>Please enable JavaScript to use this tool.</noscript></div>
 <p id="message" role="status" hidden></p>
-<script src="core.js" defer></script><script src="shared.js" defer></script><script src="{slug}.js" defer></script>'''
+<script src="{asset('core.js')}" defer></script><script src="{asset('shared.js')}" defer></script><script src="{asset(slug+'.js')}" defer></script>'''
         (root/path).write_text(s+'</main>'+shell.footer(path)+'</body></html>\n')
 if __name__=='__main__':pages()
