@@ -1,10 +1,11 @@
 """Puts the shared header and footer (shell.py) and the clean page design (clean.css) on every page. Always the last build step; safe to re-run. Standard library only.
   python3 site-build/clean_patch.py [--root FOLDER]
-The home page and looks/ are made by build_studio.py; here they only get the current header and footer, so the two tools never undo each other.
+The home page and looks/ are made by build_studio.py; here they get the current header and footer, and the looks their show-one-group buttons, so the two tools never undo each other.
+Every script and style address gets a version (shell.stamp), so an update reaches visitors at once.
 Page addresses, titles, canonicals and structured data are not touched."""
 import glob, html, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
-import shell
+import shell, room_tags
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if "--root" in sys.argv: ROOT = os.path.abspath(sys.argv[sys.argv.index("--root") + 1])
 os.chdir(ROOT)
@@ -14,14 +15,14 @@ def cut(t, pat): m = re.search(pat, t, re.S); assert m, pat; return t.replace(m[
 
 DISC = "As an Amazon Associate I earn from qualifying purchases."
 KINDS = {"models": "model", "ideas": "idea", "guides": "guide", "renovation-ideas": "reno", "calculator": "calc", "looks": "studio", "design-studio": "studio"}
-ROOTKIND = {"index.html": "studio", "customize.html": "cz", "stager-studio.html": "stager", "compare.html": "compare", "quiz.html": "quiz"}
+ROOTKIND = {"index.html": "studio", "customize.html": "cz", "stager-studio.html": "stager", "compare.html": "compare", "quiz.html": "quiz", "tag-your-room.html": "tag"}
 def kind(p):
     if p == "ideas/compact-coffee-station.html": return "coffee"
     return KINDS[p.split("/")[0]] if "/" in p else ROOTKIND.get(p, "text")
 def frame(p, t):
     d = shell.base(p); k = kind(p)
     # stylesheets: the shared header first, clean.css last so it wins over the older ones
-    t = re.sub(r'<link rel="stylesheet" href="[^"]*\b(?:clean|shell)\.css">\n?', "", t)
+    t = re.sub(r'<link rel="stylesheet" href="[^"]*\b(?:clean|shell)\.css(?:\?v=\w+)?">\n?', "", t)
     css = f'{shell.css(p)}<link rel="stylesheet" href="{d}clean.css">'
     t = t.replace("</head>", css + "</head>", 1) if "</head>" in t else t.replace("</style>\n", "</style>\n" + css + "\n", 1); assert css in t, p
     # page type on <body>, so clean.css can adjust one kind of page
@@ -39,7 +40,7 @@ def frame(p, t):
         t, n = re.subn(r"<footer\b.*?</footer>", "<!--shell:end--><!--/shell:end-->", t, count=1, flags=re.S); assert n == 1, p
     t = shell.refresh(p, t)
     # scripts
-    t = re.sub(r'<script (?:defer )?src="[^"]*\b(?:clean|studio/app)\.js"></script>', "", t)
+    t = re.sub(r'<script (?:defer )?src="[^"]*\b(?:clean|studio/app)\.js(?:\?v=\w+)?"></script>', "", t)
     return one(t, "<!--/shell:end-->", f'<!--/shell:end-->{shell.js(p)}<script src="{d}clean.js"></script>')
 
 def model(t):
@@ -81,7 +82,9 @@ if __name__ == "__main__":
     n = 0
     for p in PAGES:
         o = t = read(p); k = kind(p); t = shell.refresh(p, t) if k == "studio" else frame(p, t)
-        if k == "model": t = model(t)
+        if k == "model": t = room_tags.model(model(t))
+        if p.startswith("looks/"): t = room_tags.look(t)
         if k == "reno": t = reno(t)
+        t = shell.stamp(p, t)
         if t != o: open(p, "w", encoding="utf8").write(t); n += 1
     print("shared design:", n, "of", len(PAGES), "pages changed")

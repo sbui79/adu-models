@@ -3,7 +3,7 @@ from pathlib import Path
 from design_tools import pages, entries
 from html import escape as esc
 from urllib.parse import urlencode, quote_plus
-import json, re, subprocess
+import json, re, subprocess, sys
 from shell import icon, header, footer, css  # shared header, search, Saved and footer: edit site-build/shell.py
 from lxml import html
 BASE='https://sbui79.github.io/adu-models/'
@@ -116,7 +116,7 @@ for m in models:
     home+=f'''<article class="tile" data-area="{size}"><a href="{m['url']}"><div><img loading="lazy" src="img/{m['id']}-ext.jpg" alt="{m['name']} backyard home"><img class="planpic" loading="lazy" src="img/thumbs/{m['id']}-plan.jpg" alt="{m['name']} floor plan"></div><h3>{m['name']}{icon('out')}</h3><span>{m['sqft']} sq ft · 1 bed · 1 bath</span></a>{saved(m['url'])}</article>'''
 home+=f'''</div><div class="endlinks"><a href="quiz.html" class="pill dark">Find your plan {icon('arrow')}</a><a class="more" href="customize.html">Customize a furnishing list {icon('arrow')}</a></div></div></section>
 <section class="block frame" id="explore"><div class="line"><h2>Plan your space</h2><a class="more" href="design-studio/">Open Design Studio {icon("arrow")}</a></div><div class="tools" id="services">'''
-for url,name,desc,id in [('stager-studio.html','Stage a room photo','Try a furniture arrangement in your own photo.','stager'),('calculator/','Estimate ADU costs','Explore a project budget for five Bay Area cities.','cost'),('ideas/','Get the layout right','Check rug sizes, desk clearances and more.','layout')]:
+for url,name,desc,id in [('tag-your-room.html','Tag your room','Mark the pieces in your own photo and get a shopping list.','tag'),('stager-studio.html','Stage a room photo','Try a furniture arrangement in your own photo.','stager'),('calculator/','Estimate ADU costs','Explore a project budget for five Bay Area cities.','cost'),('ideas/','Get the layout right','Check rug sizes, desk clearances and more.','layout')]:
     home+=f'<a href="{url}" id="{id}"><h3>{name}{icon("arrow")}</h3>{desc}</a>'
 Path('index.html').write_text(home+'</div></section>'+foot())
 catalog=[]
@@ -162,8 +162,10 @@ for folder in ['renovation-ideas','guides']:
         root=html.parse(str(f),html.HTMLParser(encoding='utf-8'))
         reno=folder=='renovation-ideas'
         add(root.xpath('//h1')[0].text_content(),str(f),'renovation-ideas/img/'+f.stem+'/01.jpg' if reno else '','Room collection' if reno else 'Guide')
-for name,u in [('Compare ADU plans','compare.html'),('Estimate building costs','calculator/'),('Layout ideas','ideas/'),('Find an ADU plan','quiz.html'),('Stage a room photo','stager-studio.html'),('Customize an ADU','customize.html')]:
+for name,u in [('Compare ADU plans','compare.html'),('Estimate building costs','calculator/'),('Layout ideas','ideas/'),('Find an ADU plan','quiz.html'),('Tag your room','tag-your-room.html'),('Stage a room photo','stager-studio.html'),('Customize an ADU','customize.html')]:
     add(name,u,'','Design tool')
 pages()
 catalog.extend(entries())
 Path('studio/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=1))
+# Last step: versions on script and style addresses, and the show-one-group buttons on the looks.
+subprocess.run([sys.executable,'-I','site-build/clean_patch.py'],check=True)

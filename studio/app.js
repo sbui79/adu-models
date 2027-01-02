@@ -74,7 +74,7 @@ async function panel(mode){
   closeMenu();hide();showSaved=mode;field.value='';field.hidden=mode;results.replaceChildren();
   $('#panel-title').textContent=mode?'Saved designs':'Search designs';
   status.textContent='Loading designs…';library.showModal();if(!mode)field.focus();
-  try{catalog ||= await (await fetch(local('studio/catalog.json'))).json();render()}
+  try{catalog ||= await (await fetch(local('studio/catalog.json'),{cache:'no-cache'})).json();render()}
   catch{status.textContent='Could not load designs. Close and try again.'}
 }
 $('#saved').onclick=()=>panel(true);$('#search').onclick=()=>panel(false);field.oninput=render;
@@ -158,7 +158,8 @@ function roomMarkers(){
   const img=scene.querySelector('img'),w=img.clientWidth,h=img.clientHeight;
   if(!w||!img.naturalWidth)return;
   const extra=Math.max(0,h*img.naturalWidth/img.naturalHeight-w);
-  const selected=all('.collection[open] details[open] .item').map(a=>a.dataset.number);
+  const group=(scene.dataset.show||'').split(',').filter(Boolean); // a button above the picture (pixel-layers/groups.js)
+  const selected=group.length?group:all('.collection[open] details[open] .item').map(a=>a.dataset.number);
   const visible=[];
   scene.querySelectorAll('.dot').forEach(b=>{
     const x=parseFloat(b.style.getPropertyValue('--x'))*(w+extra)/100-extra*.83;
@@ -173,6 +174,7 @@ if($('.feature')){
   $('.feature img').addEventListener('load',roomMarkers);
   addEventListener('resize',roomMarkers);
   all('.collection, .collection details').forEach(el=>el.addEventListener('toggle',roomMarkers));
+  document.addEventListener('pl:show',()=>{hide();$('.feature').classList.remove('clear');$('#markers').textContent='Hide markers';roomMarkers()});
   roomMarkers();
 }
 const hover=matchMedia('(hover:hover) and (pointer:fine)');
