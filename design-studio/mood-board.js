@@ -78,7 +78,10 @@ function choose(i){
  $('#choice').textContent='Tile '+(i+1)+' · '+photos[board.slots[i]][0];
  library();sources();
 }
-function change(){store('boardDraft',board);paint();choose(active)}
+function saveDraft(){
+ if(store('boardDraft',board)&&/^#(style-|v1-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+}
+function change(){saveDraft();paint();choose(active)}
 function swap(a,b){[board.slots[a],board.slots[b]]=[board.slots[b],board.slots[a]];active=b;change()}
 rects.forEach(([x,y,w,h],i)=>{
  const b=document.createElement('button');b.className='slot';b.dataset.tile=i;
@@ -117,11 +120,11 @@ function controls(){
  <details id="savedBoards"><summary>Saved on this device (${saved.length})</summary>${saved.map((s,i)=>`<div class="row"><button class="savedBoard" data-board="${i}">${esc(s.name)} ↗</button><button class="plain" data-delete="${i}" aria-label="Delete ${esc(s.name)}">Delete</button></div>`).join('')||'Name and save a board to return to it later.'}</details>
  <details><summary>Explore the pieces</summary><div id="sources"></div></details>`;
  $('#theme').onclick=()=>{board=newBoard(+$('#style').value);active=0;controls();change()};
- $('#style').onchange=e=>{board.style=+e.target.value;store('boardDraft',board);paint()};
+ $('#style').onchange=e=>{board.style=+e.target.value;saveDraft();paint()};
  $('#revert').onclick=()=>{board.colors=styles[board.style].colors.slice();controls();change()};
  $('#photos').onclick=()=>{tab=0;controls()};$('#objects').onclick=()=>{tab=1;controls()};
- all('.colors input').forEach((b,i)=>b.oninput=()=>{board.colors[i]=b.value;store('boardDraft',board);paint()});
- $('#title').oninput=e=>{board.name=e.target.value;store('boardDraft',board);paint()};
+ all('.colors input').forEach((b,i)=>b.oninput=()=>{board.colors[i]=b.value;saveDraft();paint()});
+ $('#title').oninput=e=>{board.name=e.target.value;saveDraft();paint()};
  $('#saveBoard').onclick=()=>{
   if(!board.name.trim())board.name='Board '+(saved.length+1);
   const next=[structuredClone(board),...saved];

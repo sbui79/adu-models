@@ -31,7 +31,7 @@ def pages():
 <link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-{shell.css(path)}<link rel="stylesheet" href="tools.css">{shell.js(path)}
+{shell.css(path)}<link rel="stylesheet" href="tools.css?v=2">{shell.js(path)}
 </head><body>{shell.header(path)}
 <main id="main" class="ds">'''
         if hub:
